@@ -5,9 +5,9 @@ import { FUNDING_LABEL, SIZE, fundingType, type FundingType } from "@/lib/study-
 const nf = new Intl.NumberFormat("en-US");
 
 const FUNDING_ORDER: { key: FundingType; fill: string }[] = [
-  { key: "industry", fill: "var(--warn)" },
-  { key: "other", fill: "var(--warn-soft)" },
-  { key: "public", fill: "var(--accent)" },
+  { key: "industry", fill: "var(--fund-maker)" },
+  { key: "other", fill: "var(--tier-3)" },
+  { key: "public", fill: "var(--tier-1)" },
   { key: "not-stated", fill: "var(--track)" },
 ];
 

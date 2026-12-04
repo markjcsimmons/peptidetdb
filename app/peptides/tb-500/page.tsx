@@ -63,7 +63,7 @@ function FragmentDiagram() {
             <span
               key={pos}
               className={`block h-4 w-4 rounded-full ${on ? "ring-2 ring-fg ring-offset-2 ring-offset-card" : ""}`}
-              style={{ background: on ? "var(--bead-c)" : pos % 2 ? "var(--bead-a)" : "var(--bead-b)", opacity: on ? 1 : 0.45 }}
+              style={{ background: on ? "var(--tier-3)" : pos % 2 ? "var(--tier-1)" : "var(--tier-2)", opacity: on ? 1 : 0.45 }}
             />
           );
         })}

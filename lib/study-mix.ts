@@ -6,13 +6,13 @@ import type { Study, StudyKind } from "./studies";
  * segment is also named and counted in the legend, so colour is never the only signal.
  */
 export const MIX_GROUPS: { key: string; label: string; term: string; kinds: StudyKind[]; fill: string }[] = [
-  { key: "pooled", term: "meta-analysis", label: "Meta-analyses & systematic reviews", kinds: ["meta-analysis", "systematic-review"], fill: "var(--accent)" },
+  { key: "pooled", term: "meta-analysis", label: "Meta-analyses & systematic reviews", kinds: ["meta-analysis", "systematic-review"], fill: "var(--tier-1)" },
   {
     key: "controlled",
     term: "rct",
     label: "Controlled human trials",
     kinds: ["human-controlled"],
-    fill: "var(--mix-controlled)",
+    fill: "var(--tier-2)",
   },
   {
     key: "uncontrolled",
@@ -22,7 +22,7 @@ export const MIX_GROUPS: { key: string; label: string; term: string; kinds: Stud
     fill: "var(--mix-uncontrolled)",
   },
   { key: "review", term: "narrative-review", label: "Narrative reviews", kinds: ["review"], fill: "var(--track)" },
-  { key: "lab", term: "preclinical", label: "Animal, cell & lab studies", kinds: ["animal", "in-vitro", "lab-analysis"], fill: "var(--warn)" },
+  { key: "lab", term: "preclinical", label: "Animal, cell & lab studies", kinds: ["animal", "in-vitro", "lab-analysis"], fill: "var(--tier-3)" },
 ];
 
 export function mixCounts(studies: Study[]) {

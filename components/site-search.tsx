@@ -147,28 +147,45 @@ function SearchIcon({ size = 18 }: { size?: number }) {
   );
 }
 
+/** The large field on the home page. Submitting it opens the dialog with the results; without scripts it leads to the A–Z index. */
+export function HeroSearch() {
+  return (
+    <form
+      action="/peptides/a-z"
+      role="search"
+      data-md-skip
+      onSubmit={(e) => {
+        e.preventDefault();
+        const q = String(new FormData(e.currentTarget).get("q") ?? "");
+        window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: q }));
+      }}
+      className="flex min-h-16 w-full max-w-[36rem] items-center gap-3 rounded-[14px] border-2 border-fg bg-card pl-4 pr-1.5 shadow-[0_5px_0_0_var(--fg)] focus-within:border-accent sm:pl-5"
+    >
+      <SearchIcon size={20} />
+      <label htmlFor="hero-search" className="sr-only">
+        Search a peptide, goal, product or study
+      </label>
+      <input
+        id="hero-search"
+        name="q"
+        type="search"
+        autoComplete="off"
+        placeholder="Peptide, goal or product"
+        className="min-h-12 min-w-0 flex-1 bg-transparent text-lg placeholder:text-muted focus-visible:outline-none"
+      />
+      <button type="submit" className="inline-flex min-h-12 items-center rounded-tile bg-accent px-4 font-semibold text-on-accent hover:opacity-90 sm:px-5">
+        Search
+      </button>
+    </form>
+  );
+}
+
 /** A button that opens the search dialog; a plain link to the A–Z index without scripts. */
-export function SearchTrigger({ variant }: { variant: "header" | "hero" }) {
+export function SearchTrigger() {
   const open = (e: React.MouseEvent) => {
     e.preventDefault();
     window.dispatchEvent(new Event(OPEN_EVENT));
   };
-  if (variant === "hero") {
-    return (
-      <a
-        href="/peptides/a-z"
-        onClick={open}
-        role="button"
-        aria-haspopup="dialog"
-        data-md-skip
-        className="flex min-h-14 w-full max-w-[34rem] items-center gap-3 rounded-tile border border-line bg-card px-4 text-left text-soft shadow-sm hover:border-accent"
-      >
-        <SearchIcon size={20} />
-        <span className="min-w-0 flex-1 truncate">Search a peptide, goal, product or study</span>
-        <kbd className="hidden rounded border border-line px-1.5 text-caption text-muted sm:inline">/</kbd>
-      </a>
-    );
-  }
   return (
     <a
       href="/peptides/a-z"
@@ -176,11 +193,11 @@ export function SearchTrigger({ variant }: { variant: "header" | "hero" }) {
       role="button"
       aria-haspopup="dialog"
       aria-label="Search the site"
-      className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-tile text-sm font-medium text-muted hover:text-fg lg:min-w-0 lg:border lg:border-line lg:px-3"
+      className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-tile border border-line text-sm font-medium text-soft hover:border-accent hover:text-accent xl:min-w-0 xl:px-3"
     >
       <SearchIcon />
-      <span className="hidden lg:inline">Search</span>
-      <kbd className="hidden rounded border border-line px-1 text-caption lg:inline">⌘K</kbd>
+      <span className="hidden xl:inline">Search</span>
+      <kbd className="hidden rounded border border-line px-1 font-mono text-xs xl:inline">⌘K</kbd>
     </a>
   );
 }
@@ -203,10 +220,11 @@ export function SiteSearch() {
       .catch(() => setFailed(true));
   }, [index, failed]);
 
-  const open = useCallback(() => {
+  const open = useCallback((e?: Event) => {
     const d = dialog.current;
     if (!d || d.open) return;
     load();
+    if (e instanceof CustomEvent && e.detail) setQ(e.detail);
     d.showModal();
     input.current?.select();
   }, [load]);

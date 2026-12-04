@@ -3,9 +3,9 @@
  * decoration; the dashed "lock and key" and the amber ripples are schematic, not data.
  * Two sizes of each: `Compact` for cards (320 wide), full for the article (640 wide).
  */
-const A = { fill: "var(--bead-a)" };
-const B = { fill: "var(--bead-b)" };
-const C = { fill: "var(--bead-c)" };
+const A = { fill: "var(--tier-1)" };
+const B = { fill: "var(--tier-2)" };
+const C = { fill: "var(--tier-3)" };
 const TEXT_SM = { fill: "var(--muted)", fontFamily: "var(--font-body), sans-serif" } as const;
 const TEXT_LG = { fill: "var(--fg)", fontFamily: "var(--font-body), sans-serif" } as const;
 const STROKE_MUTED = "var(--muted)";
@@ -21,8 +21,8 @@ export function SignalDiagram() {
       <path d="M388 66 L494 66" stroke={STROKE_MUTED} strokeWidth="2.5" strokeLinecap="round" fill="none" />
       <path d="M484 57 L496 66 L484 75" stroke={STROKE_MUTED} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       <circle cx="568" cy="66" r="10" style={C} />
-      <circle cx="568" cy="66" r="24" fill="none" stroke="var(--bead-c)" strokeWidth="2.5" opacity="0.7" />
-      <circle cx="568" cy="66" r="38" fill="none" stroke="var(--bead-c)" strokeWidth="2.5" opacity="0.4" />
+      <circle cx="568" cy="66" r="24" fill="none" stroke="var(--tier-3)" strokeWidth="2.5" opacity="0.7" />
+      <circle cx="568" cy="66" r="38" fill="none" stroke="var(--tier-3)" strokeWidth="2.5" opacity="0.4" />
       <text x="116" y="126" textAnchor="middle" fontSize="14" fontWeight="600" style={TEXT_LG}>
         The peptide
       </text>
@@ -46,8 +46,8 @@ export function SignalDiagramCompact() {
       <path d="M196 58 L238 58" stroke={STROKE_MUTED} strokeWidth="2" strokeLinecap="round" fill="none" />
       <path d="M232 52 L240 58 L232 64" stroke={STROKE_MUTED} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
       <circle cx="282" cy="58" r="7" style={C} />
-      <circle cx="282" cy="58" r="16" fill="none" stroke="var(--bead-c)" strokeWidth="2" opacity="0.7" />
-      <circle cx="282" cy="58" r="25" fill="none" stroke="var(--bead-c)" strokeWidth="2" opacity="0.4" />
+      <circle cx="282" cy="58" r="16" fill="none" stroke="var(--tier-3)" strokeWidth="2" opacity="0.7" />
+      <circle cx="282" cy="58" r="25" fill="none" stroke="var(--tier-3)" strokeWidth="2" opacity="0.4" />
       <text x="74" y="104" textAnchor="middle" fontSize="12" style={TEXT_SM}>
         Peptide
       </text>

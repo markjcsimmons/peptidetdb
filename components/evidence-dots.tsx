@@ -1,33 +1,39 @@
 import Link from "next/link";
 import { LEVEL_LABEL, TOPICS, TOPIC_SLUGS, type Level, type TopicRating } from "@/lib/topics";
 import { LEVEL_ORDER } from "@/components/evidence-meter";
+import { TIERS, tierOf, type Tier } from "@/lib/evidence-tier";
+
+const DOT_SIZE = { sm: "h-2.5 w-2.5", md: "h-3 w-3", lg: "h-3.5 w-3.5 sm:h-4 sm:w-4" };
+export type DotSize = keyof typeof DOT_SIZE;
 
 /**
- * Wherever several rated uses are shown together, each use is one dot and a stronger colour means stronger human evidence.
- * "Mixed" and "limited" share a shade because they differ in kind, not depth. Uses we have not assessed get no dot.
- * Always decorative: the words or counts beside the dots say the same thing.
+ * One dot in a tier's colour: the stronger the colour, the stronger the human evidence. Always decorative: the words or
+ * counts beside it say the same thing.
  */
-export const STEPS: { label: string; levels: Level[]; dot: string }[] = [
-  { label: "Consistent human trials", levels: ["consistent"], dot: "bg-accent" },
-  { label: "Mixed or limited trials", levels: ["mixed", "limited"], dot: "bg-mix-controlled" },
-  { label: "Mostly animal studies", levels: ["preclinical"], dot: "bg-mix-uncontrolled" },
-  { label: "No human trials found", levels: ["none"], dot: "border-[1.5px] border-mix-controlled" },
-];
+export function EvidenceDot({ tier, size = "md", title }: { tier: Tier; size?: DotSize; title?: string }) {
+  return <span aria-hidden title={title} className={`inline-block shrink-0 rounded-full ${DOT_SIZE[size]} ${tier.dot}`} />;
+}
 
-export const DOT = "inline-block h-2 w-2 shrink-0 rounded-full sm:h-2.5 sm:w-2.5";
+/** A tier in words, on its own colour. */
+export function EvidencePill({ tier, children }: { tier: Tier; children?: React.ReactNode }) {
+  return (
+    <span className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold ${tier.pill}`}>{children ?? tier.label}</span>
+  );
+}
 
 /** Every benefit rating on the site (safety is not a benefit, so it is left out). */
 export const ALL = TOPIC_SLUGS.filter((t) => TOPICS[t].measures === "benefit").flatMap((t) => TOPICS[t].ratings);
-export const COUNTS = STEPS.map((s) => ({ ...s, n: ALL.filter((r) => s.levels.includes(r.level)).length }));
+export const COUNTS = TIERS.map((s) => ({ ...s, n: ALL.filter((r) => s.levels.includes(r.level)).length }));
 export const RATED = { uses: COUNTS.reduce((n, c) => n + c.n, 0), consistent: COUNTS[0].n };
 
-export function EvidenceDots({ ratings }: { ratings: Pick<TopicRating, "level">[] }) {
-  const sorted = ratings.map((r) => r.level).sort((a, b) => LEVEL_ORDER.indexOf(a) - LEVEL_ORDER.indexOf(b));
+/** A dot per rated use, strongest first. */
+export function EvidenceDots({ ratings, size = "sm" }: { ratings: Pick<TopicRating, "level">[]; size?: DotSize }) {
+  const sorted: Level[] = ratings.map((r) => r.level).sort((x, y) => LEVEL_ORDER.indexOf(x) - LEVEL_ORDER.indexOf(y));
   return (
-    <span aria-hidden className="flex flex-wrap gap-1">
+    <span aria-hidden className={`flex flex-wrap ${size === "lg" ? "gap-1.5" : "gap-1"}`}>
       {sorted.map((level, i) => {
-        const step = STEPS.find((s) => s.levels.includes(level));
-        return step ? <span key={i} title={LEVEL_LABEL[level]} className={`${DOT} ${step.dot}`} /> : null;
+        const tier = tierOf(level);
+        return tier ? <EvidenceDot key={i} tier={tier} size={size} title={LEVEL_LABEL[level]} /> : null;
       })}
     </span>
   );

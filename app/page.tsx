@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ALL, COUNTS, DOT, DotRow, EvidenceDots, RATED } from "@/components/evidence-dots";
+import { ALL, COUNTS, EvidenceDot, EvidenceDots, RATED } from "@/components/evidence-dots";
+import { GoalGrid } from "@/components/goal-grid";
 import { POPULAR, SEARCHES_DATED } from "@/components/popular-data";
 import { rating } from "@/components/profile-facts";
+import { LEVEL_HINT } from "@/lib/topics";
 import { SITE } from "@/lib/site";
 import { STUDIES } from "@/lib/studies";
 import { COMMITTEE, LEGAL_REVIEWED } from "@/lib/legal-status";
@@ -13,9 +15,9 @@ import { ALL_GRADES } from "@/lib/grades";
 import { BENEFITS, KIND_LABEL, KIND_ORDER, kindOf } from "@/lib/product-finder";
 import { PRODUCT_FACTS } from "@/lib/product-match";
 import { GOALS, goalRatings } from "@/lib/guides";
-import { CARD } from "@/components/ui";
-import { SearchTrigger } from "@/components/site-search";
-import { LATEST_UPDATE, recent, summarise } from "@/lib/updates";
+import { CautionPill, Eyebrow } from "@/components/ui";
+import { HeroSearch } from "@/components/site-search";
+import { LATEST_UPDATE, recent, tally } from "@/lib/updates";
 
 // Title and description come from the layout defaults; this adds the canonical so ?utm= and other
 // variants of the homepage are not treated as separate pages.
@@ -129,21 +131,20 @@ const CHECKLIST: { q: string; why: string }[] = [
   { q: "Who paid for it?", why: "Company ties do not make a result wrong, but they should be stated." },
 ];
 
-function FinderLink({ href, label, n }: { href: string; label: string; n: number }) {
-  return (
-    <li>
-      <Link
-        href={href}
-        className="flex min-h-11 items-center gap-2 rounded-tile border border-line px-3.5 text-sm hover:border-accent hover:text-accent"
-      >
-        {label} <span className="tabular-nums text-muted">{n}</span>
-      </Link>
-    </li>
-  );
+/** Counts of a page's or goal's rated uses, for "x of y". */
+function score(ratings: { level: string }[]) {
+  const rated = ratings.filter((r) => r.level !== "unassessed");
+  return { good: rated.filter((r) => r.level === "consistent").length, total: rated.length };
 }
+
+const SECTION = "mt-16 scroll-mt-6 md:mt-20";
+const PANEL = "min-w-0 rounded-panel border border-line bg-card p-5 sm:p-8";
+/** Two columns that stack when there is no room for both, at any text size. */
+const TWO = "grid grid-cols-[repeat(auto-fit,minmax(min(25rem,100%),1fr))]";
 
 export default function HomePage() {
   const recommended = COMMITTEE.filter((c) => c.result === "Recommended").length;
+  const [before, after] = SITE.tagline.split("actually");
 
   return (
     <div>
@@ -169,159 +170,233 @@ export default function HomePage() {
         }}
       />
 
-      {/* First screen: what the site found, search, every goal, the key to the dots and what changed lately */}
-      <section className="grid grid-cols-1 items-center gap-x-12 gap-y-4 md:grid-cols-[minmax(0,1fr)_19rem] lg:grid-cols-[minmax(0,1fr)_25rem]">
-        <div>
-          <h1 className="text-4xl font-bold">{SITE.tagline}</h1>
-          <p className="mt-2 max-w-[36rem] text-soft [text-wrap:pretty]">
-            We rated {RATED.uses} uses of peptides against the published research. {RATED.consistent} have consistent results in
-            human trials.
-          </p>
+      {/* First screen: the question, search, and what the ratings add up to */}
+      <section className={`band -mt-8 border-b border-line bg-card sm:-mt-10`}>
+        <div className={`${TWO} items-center gap-x-14 gap-y-10 py-10 lg:py-14`}>
+          <div>
+            <Eyebrow>Evidence ratings · Updated {formatDate(LATEST_UPDATE)}</Eyebrow>
+            <h1 className="mt-4 text-display font-bold">
+              {before}
+              <span className="text-accent">actually</span>
+              {after}
+            </h1>
+            <p className="mb-6 mt-4 max-w-[34ch] text-xl text-soft [text-wrap:pretty]">
+              We rated {RATED.uses} uses of peptides against the published research.
+            </p>
+            <HeroSearch />
+            <p className="mt-6 flex flex-wrap items-center gap-2 text-sm" data-md-skip>
+              <span className="mr-1 text-muted">Popular:</span>
+              {QUICK.map((p) => (
+                <Link
+                  key={p.href}
+                  href={p.href}
+                  className="inline-flex min-h-9 items-center rounded-full border border-line bg-bg px-3.5 font-medium text-soft hover:border-accent hover:text-accent max-md:min-h-11"
+                >
+                  {p.label}
+                </Link>
+              ))}
+            </p>
+          </div>
+          <div className="rounded-panel border border-line bg-bg p-5 sm:p-7">
+            <p className="flex flex-wrap items-end gap-x-4 gap-y-2">
+              <span className="whitespace-nowrap">
+                <span className="text-stat font-extrabold tracking-[-0.05em] text-accent">{RATED.consistent}</span>{" "}
+                <span className="text-4xl font-bold tracking-[-0.03em] text-muted">/ {RATED.uses}</span>
+              </span>{" "}
+              <span className="max-w-[16ch] font-semibold leading-snug">uses have consistent results in human trials</span>
+            </p>
+            <div className="mt-5">
+              <EvidenceDots ratings={ALL} size="lg" />
+            </div>
+            <ul className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(13.5rem,100%),1fr))] gap-x-8 gap-y-2 text-sm">
+              {COUNTS.map((c) => (
+                <li key={c.label} className="flex items-center gap-2.5">
+                  <EvidenceDot tier={c} />
+                  <span className="flex-1">{c.label}</span>
+                  <span className="sr-only">: </span>
+                  <span className="font-mono font-semibold">{c.n}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 rounded-tile border border-line bg-card px-4 py-3 text-sm leading-snug text-soft">
+              Nothing gets our top rating: no use has large, independent trials that have been repeated.{" "}
+              <Link href="/science/methodology" className="link font-semibold">
+                How ratings are set
+              </Link>
+            </p>
+          </div>
         </div>
-        <SearchTrigger variant="hero" />
       </section>
-      <p className="mt-2 flex flex-wrap gap-x-5 md:mt-1" data-md-skip>
-        {QUICK.map((p) => (
-          <Link key={p.href} href={p.href} className="inline-flex min-h-9 items-center text-sm text-accent hover:underline">
-            {p.label}
-          </Link>
-        ))}
-      </p>
 
-      <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_19rem]">
-        <section id="evidence" aria-labelledby="evidence-title" className="scroll-mt-6 rounded-card border border-line bg-card p-5 md:col-span-2 lg:col-span-1">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 id="evidence-title" className="text-lg font-bold">
-              Do peptides work? Pick a goal
-            </h2>
-            <Link href="/peptides/by-goal" className="link shrink-0 text-sm">
-              Compare all
-            </Link>
-          </div>
-          <p className="text-sm text-muted">One dot for each use we rated. The stronger the colour, the stronger the human evidence.</p>
-          <ul className="mt-2 grid grid-cols-1 gap-x-8 md:grid-cols-2">
-            {GOALS.map((g) => (
-              <DotRow key={g.id} href={g.guide} name={g.label} ratings={goalRatings(g)} />
-            ))}
-          </ul>
-        </section>
-        <section aria-labelledby="all-uses" className="rounded-card border border-line bg-card p-5">
-          <h2 id="all-uses" className="text-lg font-bold">
-            {RATED.uses} uses, one dot each
-          </h2>
-          <div className="mt-3 [&>span]:gap-1.5">
-            <EvidenceDots ratings={ALL} />
-          </div>
-          <ul className="mt-3">
-            {COUNTS.map((c) => (
-              <li key={c.label} className="flex items-center gap-2.5 py-1 text-sm">
-                <span aria-hidden className={`${DOT} ${c.dot}`} />
-                <span className="flex-1">{c.label}</span>
-                <span className="sr-only">: </span>
-                <span className="font-semibold tabular-nums">{c.n}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-2 text-caption text-muted">
-            Nothing gets our top rating: no use has large, independent trials that have been repeated.{" "}
-            <Link href="/science/methodology" className="link">
-              How ratings are set
-            </Link>
-          </p>
-        </section>
-        <section aria-labelledby="popular" className="rounded-card border border-line bg-card p-5">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 id="popular" className="text-lg font-bold">
+      <section aria-labelledby="dots" className="mt-10">
+        <h2 id="dots" className="sr-only">
+          How to read the dots
+        </h2>
+        {/* The 1px gaps over a grey background draw the dividers, however the cells wrap. */}
+        <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {COUNTS.map((c) => (
+            <li key={c.label} className="bg-card p-5">
+              <span className="flex items-center gap-2.5">
+                <EvidenceDot tier={c} size="lg" />
+                <strong>{c.label}</strong>
+              </span>
+              <span className="sr-only">: </span>
+              <span className="mt-2 block text-sm leading-normal text-muted">{c.levels.map((l) => LEVEL_HINT[l]).join(" ")}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 max-w-[50rem] text-sm text-muted">{SITE.disclosure}</p>
+      </section>
+
+      <section id="evidence" className={SECTION}>
+        <GoalGrid
+          goals={GOALS.map((g) => ({
+            id: g.id,
+            href: g.guide,
+            name: g.label,
+            ...score(goalRatings(g)),
+            dots: <EvidenceDots ratings={goalRatings(g)} size="md" />,
+          }))}
+        >
+          <Eyebrow>By goal</Eyebrow>
+          <h2 className="mt-2 text-section font-bold">Do peptides work? Pick a goal</h2>
+          <p className="mt-2 text-muted">One dot for each use we rated. The stronger the colour, the stronger the human evidence.</p>
+        </GoalGrid>
+      </section>
+
+      <div className={`${SECTION} grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_20rem] lg:grid-cols-[minmax(0,1fr)_24rem]`}>
+        <section aria-labelledby="popular" className={PANEL}>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+            <h2 id="popular" className="text-3xl font-bold">
               Most searched
             </h2>
-            <Link href="/peptides/most-popular-peptides" className="link shrink-0 text-sm">
+            <Link href="/peptides/most-popular-peptides" className="link-solo text-sm font-semibold">
               See all {POPULAR.length}
             </Link>
           </div>
-          <ul className="mt-2 grid grid-cols-1 gap-x-8 lg:grid-cols-2">
-            {POPULAR.slice(0, 6).map((e) => (
-              <DotRow
-                key={e.id}
-                href={`/peptides/most-popular-peptides#${e.id}`}
-                name={e.name}
-                ratings={e.ratings.map(([t, subject]) => rating(t, subject))}
-              />
-            ))}
-          </ul>
-          <p className="mt-2 text-caption text-muted">Popular does not mean proven. US searches, {formatDate(SEARCHES_DATED)}.</p>
+          <ol className="mt-2">
+            {POPULAR.slice(0, 6).map((e, i) => {
+              const ratings = e.ratings.map(([t, subject]) => rating(t, subject));
+              const { good, total } = score(ratings);
+              return (
+                <li key={e.id} className="border-t border-line-soft">
+                  <Link
+                    href={`/peptides/most-popular-peptides#${e.id}`}
+                    className="group flex min-h-14 flex-wrap items-center gap-x-4 gap-y-1 py-3"
+                  >
+                    <span aria-hidden data-md-skip className="w-6 font-mono text-caption text-muted">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="flex-1 text-lg font-bold group-hover:text-accent">{e.name}</span>
+                    <span className="sr-only">: </span>
+                    {total > 0 && (
+                      <span className="max-sm:order-last max-sm:w-full max-sm:pl-10 sm:w-40">
+                        <EvidenceDots ratings={ratings} size="md" />
+                      </span>
+                    )}
+                    <span className="w-24 text-right font-mono text-sm font-semibold">
+                      {total ? `${good} of ${total}` : "Not rated"}
+                      {total > 0 && <span className="sr-only"> rated uses with consistent human trials</span>}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+          <p className="mt-3 text-sm text-muted">Popular does not mean proven. US searches, {formatDate(SEARCHES_DATED)}.</p>
         </section>
-        <section aria-labelledby="this-week" className="rounded-card border border-line bg-card p-5 md:col-span-2 lg:col-span-1">
-          <h2 id="this-week" className="text-lg font-bold">
+        <section aria-labelledby="updates" className="flex min-w-0 flex-col rounded-panel bg-accent p-5 text-on-accent sm:p-8">
+          <Eyebrow className="text-on-accent-soft">Month to {formatDate(LATEST_UPDATE)}</Eyebrow>
+          <h2 id="updates" className="mt-2 text-3xl font-bold">
             Latest updates
           </h2>
-          <p className="mt-1 text-sm text-soft">
-            Month to {formatDate(LATEST_UPDATE)}: {summarise(LATEST)}.{" "}
-            <Link href="/whats-new" className="link">
-              See what&rsquo;s new
-            </Link>
-          </p>
+          <ul className="my-6 grid grid-cols-2 gap-x-4 gap-y-5">
+            {tally(LATEST).map((t) => (
+              <li key={t.label}>
+                <span className="block text-4xl font-extrabold leading-none tracking-[-0.03em]">{t.n}</span>{" "}
+                <span className="mt-1.5 block text-sm leading-snug text-on-accent-soft">{t.label}</span>
+              </li>
+            ))}
+          </ul>
+          <Link href="/whats-new" className="mt-auto inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+            See what&rsquo;s new
+          </Link>
         </section>
       </div>
-      <p className="mt-4 max-w-[46rem] px-1 text-sm text-muted">{SITE.disclosure}</p>
 
       {/* Products: each benefit opens the finder with it picked */}
-      <section id="products" className={`${CARD} mt-12 scroll-mt-6`}>
-        <h2 className="text-2xl font-bold">Looking for a product?</h2>
-        <div className="mt-2 grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-2">
+      <section id="products" className={`band border-y border-accent-line bg-accent-soft ${SECTION}`}>
+        <div className={`${TWO} gap-x-14 gap-y-8 py-12 lg:py-16`}>
           <div>
-            <p className="text-soft [text-wrap:pretty]">
-              We graded {ALL_GRADES.length} over-the-counter peptide and collagen products on their lab reports, labels and
-              claims, and matched each claim to the human evidence for its ingredient.
+            <Eyebrow>Product finder</Eyebrow>
+            <h2 className="mt-2 text-section font-bold">{ALL_GRADES.length} over-the-counter products, checked against the evidence</h2>
+            <p className="mt-4 max-w-prose text-lg text-soft [text-wrap:pretty]">
+              We graded peptide and collagen products on their lab reports, labels and claims, and matched each claim to the human
+              evidence for its ingredient.
             </p>
-            <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <Link href="/products" className="inline-flex min-h-11 items-center rounded-tile bg-accent px-5 font-medium text-on-accent hover:opacity-90">
+            <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Link href="/products" className="inline-flex min-h-[3.25rem] items-center rounded-xl bg-fg px-6 font-semibold text-bg hover:opacity-90">
                 Open the product finder
               </Link>
-              <Link href="/grading-rubric" className="link-solo">
+              <Link href="/grading-rubric" className="link-solo font-semibold">
                 How we grade products
               </Link>
             </p>
-            <p className="mt-5 max-w-prose text-sm text-muted [text-wrap:pretty]">
+            <p className="mt-6 max-w-prose text-sm text-soft [text-wrap:pretty]">
               A listing is not a recommendation, and no trial has compared these brands with each other. We take no payment or
               affiliate commission from any brand. The products include Pürblack&rsquo;s, graded by the same rules.
             </p>
           </div>
-          <div>
-            <h3 className="text-sm font-semibold">By benefit</h3>
-            <ul className="mt-2 flex flex-wrap gap-2">
+          <div className="self-start rounded-panel border border-accent-line bg-card p-5 sm:p-7">
+            <h3 className="text-sm font-bold">Browse by benefit</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
               {BENEFITS.map((b) => (
-                <FinderLink
-                  key={b.id}
-                  href={`/products?benefit=${b.id}`}
-                  label={b.label}
-                  n={ALL_GRADES.filter((g) => b.areas.some((a) => g.claimAreas.includes(a))).length}
-                />
+                <li key={b.id}>
+                  <Link
+                    href={`/products?benefit=${b.id}`}
+                    className="flex min-h-11 items-center gap-2.5 rounded-tile border border-line px-3.5 text-sm font-medium hover:border-accent hover:text-accent"
+                  >
+                    {b.label}{" "}
+                    <span className="rounded-md bg-accent-soft px-1.5 py-0.5 font-mono text-xs font-semibold text-accent">
+                      {ALL_GRADES.filter((g) => b.areas.some((a) => g.claimAreas.includes(a))).length}
+                    </span>
+                  </Link>
+                </li>
               ))}
             </ul>
-            <h3 className="mt-5 text-sm font-semibold">By type</h3>
-            <ul className="mt-2 flex flex-wrap gap-2">
+            <h3 className="mt-6 text-sm font-bold">Browse by type</h3>
+            <ul className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(min(8.5rem,100%),1fr))] gap-2.5">
               {KIND_ORDER.map((k) => (
-                <FinderLink
-                  key={k}
-                  href={`/products?type=${k}`}
-                  label={KIND_LABEL[k]}
-                  n={ALL_GRADES.filter((g) => kindOf(PRODUCT_FACTS[g.id]) === k).length}
-                />
+                <li key={k}>
+                  <Link
+                    href={`/products?type=${k}`}
+                    className="flex h-full flex-col rounded-xl border border-line p-4 hover:border-accent hover:text-accent"
+                  >
+                    <span className="text-3xl font-extrabold tracking-[-0.02em]">
+                      {ALL_GRADES.filter((g) => kindOf(PRODUCT_FACTS[g.id]) === k).length}
+                    </span>{" "}
+                    <span className="text-sm font-medium leading-snug">{KIND_LABEL[k]}</span>
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>
         </div>
       </section>
 
-      <section id="basics" className="mt-14 scroll-mt-6">
-        <h2 className="text-2xl font-bold">New to peptides?</h2>
-        <ul className="mt-5 grid grid-cols-1 gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-          {BASICS.map((b) => (
-            <li key={b.href} className="flex flex-col">
-              <h3 className="text-lg font-bold">{b.q}</h3>
-              <p className="mt-1 text-sm text-soft [text-wrap:pretty]">{b.a}</p>
+      <section id="basics" className={SECTION}>
+        <Eyebrow>Start here</Eyebrow>
+        <h2 className="mt-2 text-section font-bold">New to peptides?</h2>
+        <ul className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(14.5rem,100%),1fr))] gap-x-8 border-t-2 border-fg">
+          {BASICS.map((b, i) => (
+            <li key={b.href} className="flex flex-col pb-3 pt-5">
+              <span aria-hidden data-md-skip className="font-mono text-sm font-semibold text-accent">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="mt-2 text-2xl font-bold">{b.q}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-soft [text-wrap:pretty]">{b.a}</p>
               <p className="mt-auto pt-2">
-                <Link href={b.href} className="link-solo">
+                <Link href={b.href} className="link-solo text-sm font-semibold">
                   {b.more}
                 </Link>
               </p>
@@ -330,10 +405,40 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="flex min-w-0 flex-col gap-6">
-        <section id="legal" aria-labelledby="legal-title" className={`${CARD} scroll-mt-6`}>
-          <h2 id="legal-title" className="text-2xl font-bold">
+      <section aria-labelledby="judge" className={`band bg-band text-white ${SECTION}`}>
+        <div className="py-12 lg:py-16">
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+            <h2 id="judge" className="text-section font-bold">
+              How to judge a peptide claim
+            </h2>
+            <Link href="/science/methodology" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+              Read the methodology
+            </Link>
+          </div>
+          <ol className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(min(11.5rem,100%),1fr))] gap-3.5">
+            {CHECKLIST.map((c, i) => (
+              <li key={c.q} className="rounded-card border border-band-line bg-band-card p-5">
+                <span
+                  aria-hidden
+                  data-md-skip
+                  className="grid h-9 w-9 place-items-center rounded-full bg-band-accent font-mono text-sm font-semibold text-band"
+                >
+                  {i + 1}
+                </span>
+                <h3 className="mt-3 text-lg font-bold leading-snug">{c.q}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-band-soft">{c.why}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <div className={`${TWO} gap-5 ${SECTION}`}>
+        <section id="legal" aria-labelledby="legal-title" className={`${PANEL} flex scroll-mt-6 flex-col`}>
+          <p>
+            <CautionPill>Status checked {formatDate(LEGAL_REVIEWED)}</CautionPill>
+          </p>
+          <h2 id="legal-title" className="mt-4 text-3xl font-bold">
             Are peptides legal?
           </h2>
           <p className="mt-3 text-soft [text-wrap:pretty]">
@@ -344,70 +449,50 @@ export default function HomePage() {
             In July 2026 an FDA advisory committee considered seven of them for the compounding bulks list, and according to
             news reports it recommended {recommended}. We found no final FDA action as of {formatDate(LEGAL_REVIEWED)}.
           </p>
-          <p className="mt-2">
-            <Link href="/peptides/legal-status" className="link-solo">
+          <p className="mt-auto pt-3">
+            <Link href="/peptides/legal-status" className="link-solo font-semibold">
               Legal status, with sources and dates
             </Link>
           </p>
         </section>
 
-        <section aria-labelledby="questions" className={`${CARD} min-w-0`}>
-          <h2 id="questions" className="text-2xl font-bold">
+        <section aria-labelledby="questions" className={PANEL}>
+          <h2 id="questions" className="text-3xl font-bold">
             Common questions
           </h2>
-          <div className="mt-5 border-b border-line">
-          {FAQ.map((f) => (
-            <details key={f.q} className="group border-t border-line">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold leading-snug [&::-webkit-details-marker]:hidden">
-                <span>{f.q}</span>
-                <svg
-                  className="shrink-0 text-muted transition-transform group-open:rotate-180"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M6 9l6 6 6-6" />
-                </svg>
-              </summary>
-              <p className="max-w-prose pb-5 text-soft">{f.a}</p>
-            </details>
-          ))}
+          <div className="mt-4 border-b border-line-soft">
+            {FAQ.map((f) => (
+              <details key={f.q} className="group border-t border-line-soft">
+                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold leading-snug hover:text-accent [&::-webkit-details-marker]:hidden">
+                  <span>{f.q}</span>
+                  <svg
+                    className="shrink-0 text-muted transition-transform group-open:rotate-180"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </summary>
+                <p className="max-w-prose pb-5 text-soft">{f.a}</p>
+              </details>
+            ))}
           </div>
           <p className="mt-2">
-            <Link href="/peptides" className="link-solo">
+            <Link href="/peptides" className="link-solo font-semibold">
               More questions, answered
-            </Link>
-          </p>
-        </section>
-        </div>
-
-        <section aria-labelledby="judge" className={`${CARD} min-w-0`}>
-          <h2 id="judge" className="text-2xl font-bold">
-            How to judge a peptide claim
-          </h2>
-          <ul className="mt-5 border-b border-line">
-            {CHECKLIST.map((c) => (
-              <li key={c.q} className="border-t border-line py-3">
-                <p className="font-semibold leading-snug">{c.q}</p>
-                <p className="mt-0.5 text-muted">{c.why}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-2">
-            <Link href="/science/methodology" className="link-solo">
-              Read the methodology
             </Link>
           </p>
         </section>
       </div>
 
-      <p className="mt-16 max-w-prose text-soft">
+      <p className="mt-10 max-w-prose text-sm text-muted">
         All {STUDIES.length} study summaries are{" "}
         <Link href="/data" className="link">
           free to download

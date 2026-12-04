@@ -25,7 +25,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label="Toggle dark theme"
       title="Toggle dark theme"
-      className="inline-flex h-11 w-11 items-center justify-center rounded-tile text-muted hover:text-fg"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-tile border border-line text-soft hover:border-accent hover:text-accent"
     >
       <svg className="theme-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />

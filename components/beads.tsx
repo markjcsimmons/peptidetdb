@@ -2,9 +2,9 @@
  * Bead graphics: one bead per amino acid. Colours alternate for decoration only; they do not stand
  * for particular amino acids. Colours come from CSS variables so dark mode follows automatically.
  */
-const A = { fill: "var(--bead-a)" };
-const B = { fill: "var(--bead-b)" };
-const C = { fill: "var(--bead-c)" };
+const A = { fill: "var(--tier-1)" };
+const B = { fill: "var(--tier-2)" };
+const C = { fill: "var(--tier-3)" };
 
 /** Hero illustration: a chain of 15 beads, the length reported for BPC-157. */
 const POINTS: [number, number][] = [
@@ -39,7 +39,7 @@ export function BeadChainHero() {
       <polyline
         points={POINTS.map((p) => p.join(",")).join(" ")}
         fill="none"
-        stroke="var(--bead-a)"
+        stroke="var(--tier-1)"
         strokeWidth="3"
         strokeLinejoin="round"
         strokeLinecap="round"
@@ -62,7 +62,7 @@ export function BeadRow({ n, size = 14, gap = 4, muted = false, className = "" }
           style={{
             width: size,
             height: size,
-            background: muted ? "var(--muted)" : i % 2 === 0 ? "var(--bead-a)" : "var(--bead-b)",
+            background: muted ? "var(--muted)" : i % 2 === 0 ? "var(--tier-1)" : "var(--tier-2)",
           }}
         />
       ))}

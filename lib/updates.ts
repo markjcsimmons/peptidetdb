@@ -416,8 +416,8 @@ export const UPDATE_DAYS: UpdateDay[] = (() => {
 
 export const LATEST_UPDATE = UPDATE_DAYS[0].date;
 
-/** One-line count for a day or a span, e.g. "2 new pages, 9 studies, 1 correction". */
-export function summarise(items: Update[]): string {
+/** Counts by kind, in words, leaving out kinds with none. */
+export function tally(items: Update[]): { n: number; label: string }[] {
   const n = (k: UpdateKind) => items.filter((i) => i.kind === k).length;
   const parts: [number, string, string][] = [
     [n("page"), "new page", "new pages"],
@@ -427,9 +427,13 @@ export function summarise(items: Update[]): string {
     [n("legal"), "legal status check", "legal status checks"],
     [n("correction"), "correction", "corrections"],
   ];
-  return parts
-    .filter(([c]) => c > 0)
-    .map(([c, one, many]) => `${c} ${c === 1 ? one : many}`)
+  return parts.filter(([c]) => c > 0).map(([c, one, many]) => ({ n: c, label: c === 1 ? one : many }));
+}
+
+/** One-line count for a day or a span, e.g. "2 new pages, 9 studies, 1 correction". */
+export function summarise(items: Update[]): string {
+  return tally(items)
+    .map((t) => `${t.n} ${t.label}`)
     .join(", ");
 }
 

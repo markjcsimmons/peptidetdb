@@ -9,6 +9,18 @@ const PILL: Record<Tone, string> = {
   neutral: "bg-line text-fg",
 };
 
+/** Small uppercase label above a heading. */
+export function Eyebrow({ children, className = "text-accent" }: { children: ReactNode; className?: string }) {
+  return <p className={`font-mono text-caption font-medium uppercase tracking-[0.07em] ${className}`}>{children}</p>;
+}
+
+/** A dated caution: "Status checked November 18, 2026". */
+export function CautionPill({ children }: { children: ReactNode }) {
+  return (
+    <span className="inline-block rounded-md bg-warn-soft px-2 py-1 font-mono text-caption font-semibold text-warn">{children}</span>
+  );
+}
+
 /** A short status label. Always carries text, so colour is never the only signal. */
 export function Pill({ tone, children }: { tone: Tone; children: ReactNode }) {
   return (
@@ -48,7 +60,7 @@ export function Callout({
     <section className={`rounded-card p-5 sm:p-6 ${CALLOUT[tone]} ${className}`}>
       {label && (
         <Heading
-          className={`mb-2 text-caption font-semibold ${CALLOUT_LABEL[tone]}`}
+          className={`mb-2 font-mono text-caption !font-medium uppercase !tracking-[0.07em] ${CALLOUT_LABEL[tone]}`}
         >
           {label}
         </Heading>
@@ -70,7 +82,7 @@ export function SectionHead({
 }) {
   return (
     <>
-      {eyebrow && <p className="mb-3 text-caption font-semibold text-accent">{eyebrow}</p>}
+      {eyebrow && <Eyebrow className="mb-3 text-accent">{eyebrow}</Eyebrow>}
       <h2 className="text-3xl font-bold">{title}</h2>
       {intro && <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">{intro}</p>}
     </>
@@ -87,7 +99,7 @@ export function ShortAnswer({ children, className = "" }: { children: ReactNode;
       <h2 id="short-answer" className="sr-only">
         Short answer
       </h2>
-      <p aria-hidden className="mb-2 text-caption font-semibold text-accent">
+      <p aria-hidden className="mb-2 font-mono text-caption font-medium uppercase tracking-[0.07em] text-accent">
         Short answer
       </p>
       <PhoneClamp fade="from-card">{children}</PhoneClamp>

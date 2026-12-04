@@ -14,30 +14,29 @@ export const OG_SIZE = { width: 1200, height: 630 };
 
 const C = {
   bg: "#ffffff",
-  fg: "#13232a",
-  soft: "#34474e",
-  muted: "#56686e",
-  line: "#dde5e6",
-  track: "#c5d1d3",
-  accent: "#0f5562",
-  warn: "#835411",
+  fg: "#0f2328",
+  soft: "#2e4248",
+  muted: "#4b5e64",
+  line: "#dce3e4",
+  track: "#c9d3d5",
+  accent: "#0b5d52",
   card: "#ffffff",
 };
 
 const FILL: Record<string, string> = {
   pooled: C.accent,
-  controlled: "#5f9aa3",
-  uncontrolled: "#b4d0d4",
+  controlled: "#5db8a6",
+  uncontrolled: "#a8dacf",
   review: C.track,
-  lab: C.warn,
+  lab: "#f0c56e",
 };
 
-const SPREAD: { level: Level; short: string }[] = [
-  { level: "consistent", short: "Consistent" },
-  { level: "mixed", short: "Mixed" },
-  { level: "limited", short: "Limited" },
-  { level: "preclinical", short: "Mostly animal" },
-  { level: "none", short: "No human trials found" },
+const SPREAD: { level: Level; short: string; dot: React.CSSProperties }[] = [
+  { level: "consistent", short: "Consistent", dot: { background: "#0b5d52" } },
+  { level: "mixed", short: "Mixed", dot: { background: "#5db8a6" } },
+  { level: "limited", short: "Limited", dot: { background: "#5db8a6" } },
+  { level: "preclinical", short: "Mostly animal", dot: { background: "#f0c56e" } },
+  { level: "none", short: "No human trials found", dot: { border: "4px solid #7f9196" } },
 ];
 
 function Spread({ ratings }: { ratings: TopicRating[] }) {
@@ -62,7 +61,7 @@ function Spread({ ratings }: { ratings: TopicRating[] }) {
                       width: 26,
                       height: 26,
                       borderRadius: 13,
-                      background: s.level === "preclinical" || s.level === "none" ? C.warn : C.accent,
+                      ...s.dot,
                     }}
                   />
                 ))

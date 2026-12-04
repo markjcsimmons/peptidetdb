@@ -1,5 +1,6 @@
 import { LEVEL_HINT, LEVEL_LABEL, type Level, type TopicPage } from "@/lib/topics";
 import { Pill, type Tone } from "@/components/ui";
+import { tierOf } from "@/lib/evidence-tier";
 
 /** Strongest first. Used to pick a topic's best-supported rating and to order the legend. */
 export const LEVEL_ORDER: Level[] = ["consistent", "mixed", "limited", "preclinical", "none", "unassessed"];
@@ -34,7 +35,7 @@ export function EvidenceMeter({ level, size = "md", labelled = true }: { level: 
         <span
           key={i}
           className={`h-1.5 rounded-full ${METER_SIZE[size]} ${
-            i === 4 ? "border border-dashed border-track" : i < fill ? "bg-accent" : "bg-line"
+            i === 4 ? "border border-dashed border-track" : i < fill ? (level === "none" ? "bg-tier-4" : tierOf(level)?.dot) : "bg-line"
           }`}
         />
       ))}

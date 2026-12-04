@@ -32,19 +32,21 @@ export const SITE = {
 
 export const NAV = [
   { href: "/peptides/by-goal", label: "By goal" },
-  { href: "/products", label: "Products" },
   { href: "/peptides/a-z", label: "Peptides A–Z" },
+  { href: "/products", label: "Products" },
   { href: "/science", label: "Studies" },
   { href: "/peptides/legal-status", label: "Legal status" },
+  { href: "/science/methodology", label: "Methodology" },
 ];
 
 export const FOOTER_LINKS = [
-  { href: "/whats-new", label: "What's new" },
-  { href: "/about", label: "About" },
-  { href: "/editorial-policy", label: "Editorial policy" },
-  { href: "/corrections", label: "Corrections" },
-  { href: "/grading-rubric", label: "Grading rubric" },
-  { href: "/data", label: "Data" },
-  { href: "/glossary", label: "Glossary" },
   { href: "/science/methodology", label: "Methodology" },
+  { href: "/corrections", label: "Corrections log" },
+  { href: "/data", label: "Download study summaries" },
+  { href: "/whats-new", label: "What's new" },
+  { href: "/grading-rubric", label: "How we grade products" },
+  { href: "/peptides/legal-status", label: "Legal status" },
+  { href: "/editorial-policy", label: "Editorial policy" },
+  { href: "/glossary", label: "Glossary" },
+  { href: "/about", label: "About" },
 ];
