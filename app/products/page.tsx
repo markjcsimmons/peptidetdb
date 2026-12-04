@@ -3,10 +3,9 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { JsonLd } from "@/components/json-ld";
-import { CARD } from "@/components/ui";
 import { DisclosureNote } from "@/components/disclosure-note";
 import { EvidenceMeter } from "@/components/evidence-meter";
-import { BandPill } from "@/components/product-grades";
+import { BandName } from "@/components/product-grades";
 import { ProductRow, STEP, claimsFor } from "@/components/product-row";
 import { ProductFinder, type FinderRow } from "@/components/product-finder";
 import { ALL_GRADES, SHEETS_PAGE, isPurblack, result, type BandLabel, type Group } from "@/lib/grades";
@@ -144,8 +143,8 @@ export default function ProductsPage() {
       <section id="how-to-read" className="mt-14 scroll-mt-6">
         <h2 className="text-3xl font-bold leading-[1.15]">How to read the list</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">Each product has two separate ratings:</p>
-        <ul className="mt-5 grid max-w-4xl gap-3 sm:grid-cols-2">
-          <li className={`${CARD} !p-5`}>
+        <ul className="mt-5 grid max-w-4xl gap-x-12 gap-y-8 sm:grid-cols-2">
+          <li className="border-t border-line pt-4">
             <strong className="block">Evidence behind the claim</strong>{" "}
             <span className="mt-1 block text-sm text-soft [text-wrap:pretty]">
               How strong the human research is for the product&rsquo;s <em>ingredient</em>, for each benefit the maker
@@ -154,7 +153,7 @@ export default function ProductsPage() {
             {/* A key to the meters; it means nothing without them, so the markdown skips it. */}
             <span
               data-md-skip
-              className="mt-4 grid gap-x-4 gap-y-2 border-t border-line pt-4 text-caption text-soft lg:grid-cols-2"
+              className="mt-4 grid gap-x-4 gap-y-2 text-caption text-soft lg:grid-cols-2"
             >
               {EVIDENCE_KEY.map((k) => (
                 <span key={k.level} className="flex items-center gap-2">
@@ -164,7 +163,7 @@ export default function ProductsPage() {
               ))}
             </span>
           </li>
-          <li className={`${CARD} !p-5`}>
+          <li className="border-t border-line pt-4">
             <strong className="block">Documentation grade</strong>{" "}
             <span className="mt-1 block text-sm text-soft [text-wrap:pretty]">
               A score out of 100 for how well the maker backs up what it sells: lab reports, certification, the label,
@@ -176,7 +175,7 @@ export default function ProductsPage() {
             </span>{" "}
             <ul
               aria-label="Grade bands"
-              className="mt-4 grid gap-x-4 gap-y-2 border-t border-line pt-4 text-caption text-soft lg:grid-cols-2"
+              className="mt-4 grid gap-x-4 gap-y-2 text-caption text-soft lg:grid-cols-2"
             >
               {BANDS.map((b) => (
                 <li key={b.label} className="flex items-center gap-2">
@@ -184,7 +183,7 @@ export default function ProductsPage() {
                     {b.range.replace(" to ", "–")}
                     <span className="sr-only">:</span>
                   </span>{" "}
-                  <BandPill band={b.label as BandLabel} />
+                  <BandName band={b.label as BandLabel} />
                 </li>
               ))}
             </ul>

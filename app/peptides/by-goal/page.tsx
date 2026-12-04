@@ -104,7 +104,7 @@ export default function ByGoalPage() {
         <p className="mt-2 max-w-prose text-sm text-muted">
           Each card shows the best and the least-supported option on that page, never only the best.
         </p>
-        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
           {GOALS.map((g) => (
             <GoalTile key={g.id} goal={g} />
           ))}
@@ -132,7 +132,7 @@ export default function ByGoalPage() {
               {s.title}
             </h2>
             <p className="mt-2 max-w-prose text-sm text-muted">{s.intro}</p>
-            <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-5 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
               {guides.map((g) => (
                 <li key={g.path}>
                   <Link

@@ -23,7 +23,7 @@ export function TopicCard({ slug, compact = false }: { slug: Topic; compact?: bo
   if (compact) {
     // Overview-list version: the title and the best-supported rating only; the topic page has the rest.
     return (
-      <Link href={`/science/topics/${slug}`} className="block rounded-card border border-line bg-card p-5 hover:border-accent">
+      <Link href={`/science/topics/${slug}`} className="block border-t border-line pb-2 pt-4 hover:text-accent">
         <h3 className="text-lg font-bold leading-tight">{t.title}</h3>
         {best && (
           <div className="mt-3">

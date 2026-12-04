@@ -51,7 +51,7 @@ export function ProductsForGoal({
     dates.length > 1 ? `${formatDate(dates[0])} to ${formatDate(dates[dates.length - 1])} (each sheet shows its date)` : formatDate(dates[0]);
 
   return (
-    <section className="mt-14 rounded-panel border border-line bg-card px-4 py-6 sm:p-8" aria-labelledby="products-heading">
+    <section className="mt-14 border-t-4 border-accent pt-6" aria-labelledby="products-heading">
       <p className="text-caption font-semibold text-accent">Products · separate from the ranking</p>
       <h2 id="products-heading" className="mt-2 text-3xl font-bold leading-[1.15]">
         {title}

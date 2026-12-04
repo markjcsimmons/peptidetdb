@@ -143,9 +143,9 @@ export default function WhatDoPeptidesDoPage() {
         </div>
       </section>
 
-      <section className="mt-14 rounded-card border border-line bg-card p-7">
-        <h2 className="text-xl font-bold">Keep going</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+      <section className="mt-14">
+        <h2 className="text-2xl font-bold">Keep going</h2>
+        <div className="mt-4 grid gap-x-8 sm:grid-cols-3">
           {[
             { href: "/peptides/are-peptides-steroids", label: "Are peptides steroids?" },
             { href: "/peptides/oral-marine-peptides", label: "Do oral marine peptides work?" },
@@ -154,7 +154,7 @@ export default function WhatDoPeptidesDoPage() {
             <Link
               key={l.href}
               href={l.href}
-              className="flex min-h-14 items-center rounded-tile border border-line bg-bg px-[18px] py-3 font-medium hover:border-accent"
+              className="flex min-h-12 items-center border-t border-line py-3 font-medium hover:text-accent"
             >
               {l.label}
             </Link>

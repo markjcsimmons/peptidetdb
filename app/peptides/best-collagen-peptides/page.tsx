@@ -233,7 +233,7 @@ export default function BestCollagenPeptidesPage() {
         </p>
         <ScoringRules />
         <h3 className="mt-10 text-2xl font-bold leading-tight">Scoring sheets</h3>
-        <div className="mt-4 grid gap-4">
+        <div className="mt-4 border-b border-line">
           {ranked("collagen").map((g) => (
             <ScoringSheet key={g.id} g={g} />
           ))}
@@ -328,7 +328,7 @@ export default function BestCollagenPeptidesPage() {
           third-party oversight, but it is not a report for the lot you hold, so these brands cannot show you numbers for
           your container the way Group 1 can.
         </p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-x-10 gap-y-4 sm:grid-cols-2">
           {CERTIFIED.map((p) => (
             <section key={p.id} id={p.id} className={CARD}>
               <h3 className="text-xl font-bold leading-tight">{p.brand}</h3>
@@ -366,7 +366,7 @@ export default function BestCollagenPeptidesPage() {
         </p>
         <div className="mt-6 grid gap-4">
           {UNVERIFIED.map((p) => (
-            <section key={p.id} id={p.id} className="rounded-card border border-line bg-card p-5">
+            <section key={p.id} id={p.id} className={CARD}>
               <h3 className="text-lg font-bold leading-tight">
                 {p.brand} <span className="font-medium text-muted">{p.product}</span>
               </h3>

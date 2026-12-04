@@ -8,9 +8,10 @@ import { CARD, ShortAnswer } from "@/components/ui";
 import { LEVEL_LABEL, TOPICS, type Level, type TopicRating } from "@/lib/topics";
 import { STUDIES, TOPIC_LABEL, type Topic } from "@/lib/studies";
 import { PEPTIDE_STATUS, STATUS_CHECKED, STATUS_LABEL } from "@/lib/peptide-status";
-import { EvidenceMeter, LEVEL_ORDER, RatingBadge, levelTone } from "@/components/evidence-meter";
+import { LEVEL_ORDER, RatingBadge } from "@/components/evidence-meter";
 import { StatusChip } from "@/components/profile-facts";
 import { PageKindLabel, RelatedGoals } from "@/components/guide-links";
+import { GelTable } from "@/components/gel-table";
 import { PageContents } from "@/components/page-contents";
 import { POPULAR, SEARCHES_DATED, type PopularEntry } from "@/components/popular-data";
 
@@ -68,17 +69,6 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
 const words = (n: number) => WORDS[n] ?? String(n);
 const names = (rs: { name: string }[]) => list(rs.map((r) => lc(r.name)));
-
-function LevelWords({ level }: { level: Level }) {
-  return (
-    <>
-      <EvidenceMeter level={level} size="sm" labelled={false} />
-      <span className={`mt-1.5 block text-sm font-semibold leading-snug ${levelTone(level) === "warn" ? "text-warn" : "text-accent"}`}>
-        {LEVEL_LABEL[level]}
-      </span>
-    </>
-  );
-}
 
 export default function MostPopularPeptidesPage() {
   const rows = resolve();
@@ -172,60 +162,31 @@ export default function MostPopularPeptidesPage() {
 
       <section className="mt-14">
         <h2 className="text-3xl font-bold leading-[1.15]">The list</h2>
-        <div className="mt-6 overflow-hidden rounded-card border border-line bg-card">
-          <table className="w-full text-left text-sm">
-            <caption className="px-5 pb-1 pt-5 text-left text-caption font-semibold text-muted sm:px-6">
-              At a glance: ordered by searches, not by evidence
-            </caption>
-            <thead className="text-muted">
-              <tr>
-                <th scope="col" className="w-12 px-3 py-2 pl-5 font-medium sm:pl-6">
-                  Rank
-                </th>
-                <th scope="col" className="px-3 py-2 font-medium">
-                  Peptide
-                </th>
-                <th scope="col" className="px-3 py-2 text-right font-medium">
-                  Searches a month
-                </th>
-                <th scope="col" className="hidden w-[34%] px-3 py-2 pr-5 font-medium sm:table-cell sm:pr-6">
-                  Best-supported use
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.id} className="border-t border-line">
-                  <td className="px-3 py-3 pl-5 align-top font-bold sm:pl-6">
-                    {r.rank}
-                    {r.tied && <span className="block text-caption font-medium text-muted">(tied)</span>}
-                  </td>
-                  <td className="px-3 py-3 align-top">
-                    <a href={`#${r.id}`} className="link font-medium">
-                      {r.name}
-                    </a>
-                    <span className="mt-2 block sm:hidden" data-md-skip>
-                      {r.best ? <LevelWords level={r.best.level} /> : <span className="text-sm text-muted">Not rated</span>}
-                    </span>
-                  </td>
-                  <td className="px-3 py-3 text-right align-top tabular-nums">{fmt(r.searches)}</td>
-                  <td className="hidden px-3 py-3 pr-5 align-top sm:table-cell sm:pr-6">
-                    {r.best ? <LevelWords level={r.best.level} /> : <span className="text-sm text-muted">Not rated</span>}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <GelTable
+          ranked
+          rows={rows.map((r) => ({
+            name: r.name,
+            href: `#${r.id}`,
+            rank: String(r.rank),
+            levels: r.resolved.map((x) => x.level),
+            text: `${fmt(r.searches)} searches a month · ${
+              r.best
+                ? r.worst
+                  ? `from ${LEVEL_LABEL[r.worst.level].toLowerCase()} to ${LEVEL_LABEL[r.best.level].toLowerCase()}`
+                  : LEVEL_LABEL[r.best.level]
+                : "Not rated"
+            }`,
+          }))}
+        />
         <p className="mt-3 max-w-prose text-sm text-muted">
-          Ordered by US searches, not by evidence.{" "}
+          Ordered by US searches, not by evidence. Each band is one use we rated.{" "}
           <a href="#how-we-measured" className="link">
             How we measured popularity
           </a>
         </p>
         <PageContents />
 
-        <ol className="mt-8 space-y-6">
+        <ol className="mt-10 space-y-6">
           {rows.map((r) => {
             const st = PEPTIDE_STATUS[r.id];
             return (
@@ -254,7 +215,7 @@ export default function MostPopularPeptidesPage() {
                 <p className="mt-3 text-soft [text-wrap:pretty]">{r.note}</p>
 
                 {r.best ? (
-                  <div className={`mt-5 grid gap-5 border-t border-line pt-4 ${r.worst ? "sm:grid-cols-2" : ""}`}>
+                  <div className={`mt-5 grid gap-x-8 gap-y-5 ${r.worst ? "sm:grid-cols-2" : ""}`}>
                     <div>
                       <p className="text-caption font-semibold text-muted">
                         {r.worst ? "Best supported" : r.resolved.length > 1 ? "Every use we rated" : "Our rating"}
@@ -290,7 +251,7 @@ export default function MostPopularPeptidesPage() {
                     )}
                   </div>
                 ) : (
-                  <p className="mt-5 border-t border-line pt-4 text-sm text-muted">Not rated on our evidence pages.</p>
+                  <p className="mt-5 text-sm text-muted">Not rated on our evidence pages.</p>
                 )}
 
                 <p className="mt-5 text-sm text-muted">
@@ -407,9 +368,9 @@ export default function MostPopularPeptidesPage() {
         </div>
       </section>
 
-      <section className="mt-14 rounded-card border border-line bg-card p-7">
-        <h2 className="text-xl font-bold">Keep going</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+      <section className="mt-14">
+        <h2 className="text-2xl font-bold">Keep going</h2>
+        <div className="mt-4 grid gap-x-8 sm:grid-cols-3">
           {[
             { href: "/peptides/by-goal", label: "Peptides by goal" },
             { href: "/peptides/a-z", label: "Peptides A–Z" },
@@ -418,7 +379,7 @@ export default function MostPopularPeptidesPage() {
             <Link
               key={l.href}
               href={l.href}
-              className="flex min-h-14 items-center rounded-tile border border-line bg-bg px-[18px] py-3 font-medium hover:border-accent"
+              className="flex min-h-12 items-center border-t border-line py-3 font-medium hover:text-accent"
             >
               {l.label}
             </Link>

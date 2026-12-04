@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 
 export type FilterRow = { id: string; format: string; sport: boolean; node: ReactNode };
 
-const CHIP = "inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium";
+const CHIP = "inline-flex min-h-11 items-center rounded-tile border px-4 text-sm font-medium";
 const on = "border-accent bg-accent text-on-accent";
 const off = "border-line bg-bg hover:border-accent";
 
@@ -42,9 +42,9 @@ export function ProductFilter({ rows, label }: { rows: FilterRow[]; label: strin
           </p>
         </div>
       )}
-      <ul className="mt-4 divide-y divide-line overflow-hidden rounded-card border border-line bg-bg">
+      <ul className="mt-4 divide-y divide-line border-y border-line">
         {rows.map((r) => (
-          <li key={r.id} hidden={!shown.includes(r)} className="px-4 py-5 sm:px-6">
+          <li key={r.id} hidden={!shown.includes(r)} className="py-6">
             {r.node}
           </li>
         ))}

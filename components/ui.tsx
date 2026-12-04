@@ -77,18 +77,18 @@ export function SectionHead({
   );
 }
 
-/** Shared card surface. */
-export const CARD = "rounded-card border border-line bg-card p-6 sm:p-7";
+/** One entry in a list or grid: a rule above it, no box. */
+export const CARD = "border-t border-line pb-4 pt-5";
 
-/** The "Short answer" at the top of guide pages: the verdict a reader came for, on the page's one tinted block. */
+/** The short answer at the top of guide pages, set like a profile's: large serif text straight on the page. */
 export function ShortAnswer({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <section aria-labelledby="short-answer" className={`rounded-card bg-accent-soft px-5 py-6 sm:px-8 sm:py-7 ${className}`}>
-      <h2 id="short-answer" className="text-sm font-semibold text-accent [font-family:var(--font-body)]">
+    <section aria-labelledby="short-answer" className={className}>
+      <h2 id="short-answer" className="sr-only">
         Short answer
       </h2>
-      <div className="mt-2 text-fg">
-        <PhoneClamp>{children}</PhoneClamp>
+      <div className="font-heading">
+        <PhoneClamp fade="from-bg">{children}</PhoneClamp>
       </div>
     </section>
   );

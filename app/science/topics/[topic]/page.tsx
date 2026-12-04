@@ -68,10 +68,10 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
         measures={t.measures}
         rows={t.ratings.map((r, i) => ({ subject: r.subject, level: r.level, href: `#rating-${i + 1}` }))}
       />
-      <div className="mt-5">
+      <div className="mt-10">
         <KeyNumbers studies={studies} />
       </div>
-      <div className="mt-3 rounded-tile border border-line bg-card px-5 py-4">
+      <div className="mt-10">
         <StudyMix studies={studies} title={`The ${studies.length} studies behind these ratings`} />
         <div className="mt-6">
           <StudyTimeline studies={studies} />
@@ -113,7 +113,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
 
       <section className="mt-14">
         <h2 className="text-3xl font-bold leading-[1.15]">Who was studied, and who paid</h2>
-        <div className="mt-6 space-y-8 rounded-card border border-line bg-card p-6 sm:p-7">
+        <div className="mt-6 space-y-10">
           <StudySizes studies={studies} />
           <FundingMix studies={studies} />
         </div>
@@ -153,8 +153,8 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
       </section>
 
       {t.gaps.length > 0 && (
-        <section className="mt-14 rounded-card border border-line bg-card p-6 sm:p-7">
-          <h2 className="text-xl font-bold">Not covered yet</h2>
+        <section className="mt-14">
+          <h2 className="text-2xl font-bold">Not covered yet</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
             {t.gaps.map((g) => (
               <li key={g}>{g}</li>

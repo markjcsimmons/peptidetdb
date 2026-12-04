@@ -138,6 +138,7 @@ body {
     letter-spacing: -0.02em;
   }
   h1 {
+    text-wrap: balance;
     letter-spacing: -0.025em;
   }
   /* Pages ask for font-bold; the serif headings read better lighter. */

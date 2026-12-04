@@ -9,7 +9,7 @@ import { GelLanes } from "@/components/gel-lanes";
  * Columns of the gel, weakest first. "Limited" and "mixed" share one because they differ in kind, not depth, and the
  * last is always empty: it is reserved for large, independent, replicated trials (same rules as the evidence meter).
  */
-const COLUMNS: { label: string; levels: Level[] }[] = [
+export const COLUMNS: { label: string; levels: Level[] }[] = [
   { label: "No human trials", levels: ["none"] },
   { label: "Mostly animals", levels: ["preclinical"] },
   { label: "Limited or mixed", levels: ["limited", "mixed"] },

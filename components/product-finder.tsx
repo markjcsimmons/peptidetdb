@@ -23,12 +23,13 @@ export type FinderRow = {
 type Option = { id: string; label: string };
 type BenefitOption = Option & { areas: string[]; guide: string; guideTitle: string };
 
+// Buttons on small screens; from `lg` the same buttons become the rows of a side column.
 const CHIP =
-  "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-sm font-medium";
-const ON = "border-accent bg-accent text-on-accent";
-const OFF = "border-line bg-bg hover:border-accent";
+  "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-tile border px-4 text-sm font-medium lg:min-h-9 lg:w-full lg:justify-between lg:whitespace-normal lg:rounded-none lg:border-0 lg:px-2 lg:text-left lg:leading-tight";
+const ON = "border-accent bg-accent text-on-accent lg:bg-gel-on lg:font-semibold lg:text-fg";
+const OFF = "border-line bg-bg hover:border-accent lg:hover:bg-gel";
 const COUNT = "tabular-nums opacity-75";
-const HEAD = "text-caption font-semibold text-muted";
+const HEAD = "text-sm text-muted";
 
 type State = { kind: string; benefit: string; from: string; lot: boolean; sport: boolean; documented: boolean };
 const EMPTY: State = { kind: "", benefit: "", from: "", lot: false, sport: false, documented: false };
@@ -70,13 +71,13 @@ function writeUrl(s: State) {
 function Group({ label, children, scroll = false }: { label: string; children: ReactNode; scroll?: boolean }) {
   return (
     <div className="mt-5 first:mt-0">
-      <p className="text-caption font-semibold text-muted" aria-hidden>
+      <p className="text-sm font-semibold lg:px-2" aria-hidden>
         {label}
       </p>
       <div
         role="group"
         aria-label={label}
-        className={`mt-2 flex gap-2 ${scroll ? "-mx-5 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" : "flex-wrap"}`}
+        className={`mt-2 flex gap-2 lg:mt-1 lg:flex-col lg:gap-0 ${scroll ? "max-sm:-mx-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:[scrollbar-width:none] sm:max-lg:flex-wrap" : "max-lg:flex-wrap"}`}
       >
         {children}
       </div>
@@ -168,12 +169,12 @@ export function ProductFinder({
   };
 
   return (
-    <>
+    <div className="mt-8 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-12">
       <div
         ref={panel}
         id="filters"
         data-md-skip
-        className="mt-6 scroll-mt-4 rounded-card border border-line bg-card p-5 sm:p-6"
+        className="scroll-mt-4 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:self-start lg:overflow-y-auto"
       >
         <Group label="Type of product">
           <button
@@ -195,7 +196,6 @@ export function ProductFinder({
             </span>
           ))}
         </Group>
-        {kind && <p className="mt-2 max-w-prose text-sm text-soft [text-wrap:pretty]">{kind.note}</p>}
         <Group label="Benefit claimed" scroll>
           <button
             type="button"
@@ -219,7 +219,7 @@ export function ProductFinder({
           aria-expanded={more}
           aria-controls="finder-more"
           onClick={() => setMore((m) => !m)}
-          className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent"
+          className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent lg:hidden"
         >
           {more ? "Fewer filters" : "More filters: source, testing"}
           {secondary > 0 && !more && (
@@ -240,7 +240,7 @@ export function ProductFinder({
             <path d="m6 9 6 6 6-6" />
           </svg>
         </button>
-        <div id="finder-more" hidden={!more} className="mt-3">
+        <div id="finder-more" className={`mt-3 lg:mt-5 ${more ? "" : "max-lg:hidden"}`}>
           <Group label="Made from">
             <button
               type="button"
@@ -282,34 +282,6 @@ export function ProductFinder({
             )}
           </Group>
         </div>
-        <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-line pt-4">
-          <p className="text-sm text-soft [text-wrap:pretty]" aria-live="polite">
-            <strong className="text-fg">
-              {shown.length} of {rows.length} products.
-            </strong>{" "}
-            {benefit ? (
-              <>
-                Strongest evidence for {benefit.label.toLowerCase()} first, then highest grade.{" "}
-                <a href={benefit.guide} className="link">
-                  {benefit.guideTitle}
-                </a>
-              </>
-            ) : (
-              "Highest grade first."
-            )}
-          </p>
-          {active && (
-            <button type="button" onClick={() => set(EMPTY)} className="link-solo text-sm">
-              Clear filters
-            </button>
-          )}
-        </div>
-        {onlyPurblack && (
-          <p className="mt-3 rounded-tile bg-warn-soft px-4 py-3 text-sm text-soft">
-            Only Pürblack products match these filters.
-          </p>
-        )}
-        {shown.length === 0 && <p className="mt-3 text-sm text-soft">No product matches all of these filters.</p>}
       </div>
 
       {pinned && (
@@ -330,7 +302,7 @@ export function ProductFinder({
             <button
               type="button"
               onClick={() => panel.current?.scrollIntoView({ behavior: "smooth" })}
-              className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-accent px-4 font-semibold text-accent"
+              className="inline-flex min-h-10 shrink-0 items-center rounded-tile border border-accent px-4 font-semibold text-accent"
             >
               Filters
             </button>
@@ -344,25 +316,56 @@ export function ProductFinder({
           .map((a) => `[data-area="${a}"]`)
           .join(",")}){opacity:.5}`}</style>
       )}
-      <div className="mt-6 overflow-hidden rounded-card border border-line bg-bg">
+      <div className="min-w-0 max-lg:mt-8">
+        <div data-md-skip>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <p className="text-sm text-soft [text-wrap:pretty]" aria-live="polite">
+              <strong className="text-fg">
+                {shown.length} of {rows.length} products.
+              </strong>{" "}
+              {benefit ? (
+                <>
+                  Strongest evidence for {benefit.label.toLowerCase()} first, then highest grade.{" "}
+                  <a href={benefit.guide} className="link">
+                    {benefit.guideTitle}
+                  </a>
+                </>
+              ) : (
+                "Highest grade first."
+              )}
+            </p>
+            {active && (
+              <button type="button" onClick={() => set(EMPTY)} className="link-solo text-sm">
+                Clear filters
+              </button>
+            )}
+          </div>
+          {kind && <p className="mt-1 max-w-prose text-sm text-muted [text-wrap:pretty]">{kind.note}</p>}
+          {onlyPurblack && (
+            <p className="mt-3 rounded-tile bg-warn-soft px-4 py-3 text-sm text-soft">
+              Only Pürblack products match these filters.
+            </p>
+          )}
+          {shown.length === 0 && <p className="mt-3 text-sm text-soft">No product matches all of these filters.</p>}
+        </div>
         {/* Column names for the wide layout; each row also carries them for screen readers and the markdown. */}
         <div
           aria-hidden
           data-md-skip
-          className={`hidden gap-x-6 border-b border-line bg-card px-6 py-3 lg:grid ${WIDE_COLUMNS}`}
+          className={`mt-4 hidden gap-x-6 xl:grid ${WIDE_COLUMNS}`}
         >
           <span className={HEAD}>Product</span>
           <span className={HEAD}>Evidence for its claims</span>
           <span className={`${HEAD} text-right`}>Grade</span>
         </div>
-        <ul className="finder-list divide-y divide-line">
+        <ul className="finder-list mt-2 divide-y divide-line border-y border-line max-xl:mt-4">
           {ordered.map((r) => (
-            <li key={r.id} hidden={!shown.includes(r)} className="px-4 py-5 sm:px-6">
+            <li key={r.id} hidden={!shown.includes(r)} className="py-6">
               {r.node}
             </li>
           ))}
         </ul>
       </div>
-    </>
+    </div>
   );
 }

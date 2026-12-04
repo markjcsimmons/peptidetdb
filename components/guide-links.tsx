@@ -15,8 +15,7 @@ import {
 import { CARD } from "@/components/ui";
 import { LEVEL_ORDER, RatingBadge, levelTone } from "@/components/evidence-meter";
 
-const TILE_LINK =
-  "flex h-full min-h-14 flex-col justify-center rounded-tile border border-line bg-bg px-[18px] py-3 hover:border-accent";
+const TILE_LINK = "flex h-full min-h-12 flex-col border-t border-line py-3 hover:text-accent";
 
 /**
  * Best- and least-supported rating a goal guide covers. Like TopicCard: never only the best one,
@@ -55,7 +54,7 @@ export function LevelSpread({ ratings }: { ratings: TopicRating[] }) {
     .map((c) => `${c.n} ${LEVEL_LABEL[c.level].toLowerCase()}`)
     .join(", ")}${unassessed ? `, ${unassessed} not yet assessed` : ""}.`;
   return (
-    <div role="img" aria-label={text} data-md-text={text} className="mt-4 rounded-tile border border-line bg-bg px-3 py-2.5">
+    <div role="img" aria-label={text} data-md-text={text} className="mt-4">
       <ul className="space-y-1">
         {counts.map((c) => (
           <li key={c.level} className="flex items-center gap-3">
@@ -130,15 +129,13 @@ export function GoalTile({ goal, headingLevel = "h3" }: { goal: Goal; headingLev
 /** Compact goal links without ratings (a lone "best" rating would cherry-pick). */
 export function GoalLinkGrid({ goals, className = "" }: { goals: Goal[]; className?: string }) {
   return (
-    <ul className={`grid grid-cols-2 gap-3 lg:grid-cols-3 ${className}`}>
+    <ul className={`grid grid-cols-2 gap-x-8 lg:grid-cols-3 ${className}`}>
       {goals.map((g) => {
         const guide = guideFor(g.guide);
         return (
           <li key={g.id}>
             <Link href={guide.path} className={TILE_LINK}>
-              <span className="text-caption font-semibold text-accent">{g.label}</span>
-              <span className="sr-only">: </span>
-              <span className="font-medium">{guide.title}</span>
+              {guide.title}
             </Link>
           </li>
         );
@@ -151,7 +148,7 @@ export function GoalLinkGrid({ goals, className = "" }: { goals: Goal[]; classNa
 export function RelatedGoals({ path }: { path: string }) {
   return (
     <section className="mt-14">
-      <h2 className="text-xl font-bold">Other goals</h2>
+      <h2 className="text-2xl font-bold">Other goals</h2>
       <p className="mt-2 max-w-prose text-sm text-muted">
         The same rating scale on every page, so the levels can be compared. See{" "}
         <Link href="/peptides/by-goal" className="link">
@@ -171,11 +168,11 @@ export function PeptideInGuides({ peptide }: { peptide: PeptideId }) {
   const name = PEPTIDE_LABEL[peptide];
   return (
     <section className="mt-14">
-      <h2 className="text-xl font-bold">Where {name} appears on this site</h2>
+      <h2 className="text-2xl font-bold">Where {name} appears on this site</h2>
       {lists.length > 0 && (
         <>
           <h3 className="mt-4 text-caption font-semibold text-muted">Ranked lists</h3>
-          <ul className="mt-2 grid gap-3 sm:grid-cols-2">
+          <ul className="mt-2 grid gap-x-8 sm:grid-cols-2">
             {lists.map((g) => (
               <li key={g.path}>
                 <Link href={g.path} className={TILE_LINK}>
@@ -212,7 +209,7 @@ export function TopicGuides({ topic }: { topic: Topic }) {
   const profiles = profilesForTopic(topic);
   if (goals.length === 0 && profiles.length === 0) return null;
   return (
-    <nav aria-label={`Guides that use the ${TOPIC_LABEL[topic].toLowerCase()} ratings`} className="mt-6 rounded-tile border border-line bg-card px-5 py-4">
+    <nav aria-label={`Guides that use the ${TOPIC_LABEL[topic].toLowerCase()} ratings`} className="mt-10">
       <p className="text-caption font-semibold text-muted">Guides built on these ratings</p>
       <ul className="mt-1 flex flex-wrap gap-x-6">
         {goals.map((g) => (

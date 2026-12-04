@@ -288,7 +288,7 @@ export default function HowPeptidesWorkPage() {
 
       <section className="mt-20 rounded-card border border-line bg-card p-7">
         <h2 className="text-xl font-bold">Keep going</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="mt-4 grid gap-x-8 sm:grid-cols-3">
           {[
             { href: "/peptides", label: "What are peptides? Types, evidence and safety" },
             { href: "/peptides/legal-status", label: "Are peptides legal in the US?" },
@@ -297,7 +297,7 @@ export default function HowPeptidesWorkPage() {
             <Link
               key={l.href}
               href={l.href}
-              className="flex min-h-14 items-center rounded-tile border border-line bg-bg px-[18px] py-3 font-medium hover:border-accent"
+              className="flex min-h-12 items-center border-t border-line py-3 font-medium hover:text-accent"
             >
               {l.label}
             </Link>

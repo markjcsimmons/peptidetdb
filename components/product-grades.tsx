@@ -17,26 +17,12 @@ import {
   type ProductGrade,
   type Source,
 } from "@/lib/grades";
-import { CARD, Pill, type Tone } from "@/components/ui";
 import { DisclosureNote } from "@/components/disclosure-note";
 
-const bandTone = (b: BandLabel): Tone => (b === "Well documented" || b === "Documented" ? "accent" : b === "Not graded" ? "neutral" : "warn");
-
-export function BandPill({ band }: { band: BandLabel }) {
-  return (
-    <span className="whitespace-nowrap">
-      <Pill tone={bandTone(band)}>{band}</Pill>
-    </span>
-  );
-}
-
-/** A 0–100 bar. Decorative: the number is always written next to it. */
-function ScoreBar({ total }: { total: number }) {
-  return (
-    <span aria-hidden data-md-skip className="mt-1.5 block h-1.5 w-full max-w-[8rem] overflow-hidden rounded-full bg-line">
-      <span className="block h-full rounded-full bg-accent" style={{ width: `${total}%` }} />
-    </span>
-  );
+/** The grade in words. Colour only backs up the text. */
+export function BandName({ band }: { band: BandLabel }) {
+  const tone = band === "Well documented" || band === "Documented" ? "text-accent" : band === "Not graded" ? "text-muted" : "text-warn";
+  return <span className={`whitespace-nowrap text-sm font-semibold ${tone}`}>{band}</span>;
 }
 
 /**
@@ -45,20 +31,20 @@ function ScoreBar({ total }: { total: number }) {
  */
 export function GradeTable({ grades, linkToSheetPage = false }: { grades: ProductGrade[]; linkToSheetPage?: boolean }) {
   return (
-    <div className="mt-6 overflow-hidden rounded-card border border-line bg-card">
-      <table className="w-full text-left text-sm">
-        <caption className="px-5 pb-1 pt-5 text-left text-caption font-semibold text-muted sm:px-6">
+    <div className="mt-8 border-b border-line">
+      <table className="w-full text-left">
+        <caption className="pb-1 text-left text-sm text-muted">
           Documentation grades, out of 100
         </caption>
-        <thead className="text-muted">
+        <thead className="text-sm text-muted">
           <tr>
-            <th scope="col" className="px-3 py-2 pl-5 font-medium sm:pl-6">
+            <th scope="col" className="py-2 pr-4 font-normal">
               Product
             </th>
-            <th scope="col" className="w-24 px-3 py-2 font-medium">
+            <th scope="col" className="w-20 py-2 pr-4 font-normal">
               Points
             </th>
-            <th scope="col" className="hidden w-[30%] px-3 py-2 pr-5 font-medium sm:table-cell sm:pr-6">
+            <th scope="col" className="hidden w-[22%] py-2 font-normal sm:table-cell">
               Grade
             </th>
           </tr>
@@ -68,26 +54,25 @@ export function GradeTable({ grades, linkToSheetPage = false }: { grades: Produc
             const r = result(g);
             return (
               <tr key={g.id} className="border-t border-line">
-                <td className="px-3 py-3 pl-5 align-top sm:pl-6">
-                  <a href={`${linkToSheetPage ? SHEETS_PAGE[g.group].path : ""}#grade-${g.id}`} className="link font-medium">
+                <td className="py-4 pr-4 align-top">
+                  <a href={`${linkToSheetPage ? SHEETS_PAGE[g.group].path : ""}#grade-${g.id}`} className="link font-semibold">
                     {g.brand} {g.product}
                   </a>
                   <span className="sr-only">: </span>
-                  <span className="mt-1 block text-muted [text-wrap:pretty]">{g.summary}</span>
+                  <span className="mt-1 block text-sm text-muted [text-wrap:pretty]">{g.summary}</span>
                   {/* Small screens: the grade column is hidden, so the band sits under the name. Skipped in markdown. */}
                   <span className="mt-2 block sm:hidden" data-md-skip>
-                    <BandPill band={r.band} />
+                    <BandName band={r.band} />
                   </span>
                 </td>
-                <td className="px-3 py-3 align-top">
-                  <span className="text-lg font-bold">
+                <td className="py-4 pr-4 align-top">
+                  <span className="font-heading text-2xl leading-none tabular-nums">
                     {r.total}
                     <span className="sr-only"> of 100</span>
                   </span>
-                  <ScoreBar total={r.total} />
                 </td>
-                <td className="hidden px-3 py-3 pr-5 align-top sm:table-cell sm:pr-6">
-                  <BandPill band={r.band} />
+                <td className="hidden py-4 align-top sm:table-cell">
+                  <BandName band={r.band} />
                   {r.uncapped && <span className="mt-1.5 block text-caption text-muted">Capped: points alone would give {r.uncapped}</span>}
                 </td>
               </tr>
@@ -121,7 +106,7 @@ function Sources({ sources }: { sources: Source[] }) {
 export function ScoringSheet({ g }: { g: ProductGrade }) {
   const r = result(g);
   return (
-    <details id={`grade-${g.id}`} className={`${CARD} scroll-mt-6 [&[open]>summary_.chev]:rotate-90`}>
+    <details id={`grade-${g.id}`} className="scroll-mt-6 border-t border-line py-4 [&[open]>summary_.chev]:rotate-90">
       <summary className="flex cursor-pointer list-none items-start gap-3 [&::-webkit-details-marker]:hidden">
         <span aria-hidden className="chev mt-1 text-muted transition-transform" data-md-skip>
           ▸
@@ -134,12 +119,12 @@ export function ScoringSheet({ g }: { g: ProductGrade }) {
             <span className="sr-only">: </span>
             <span className="block text-sm text-muted">{g.form}</span>
           </span>
-          <span className="text-2xl font-bold">
+          <span className="font-heading text-2xl tabular-nums">
             {r.total}
-            <span className="text-sm font-medium text-muted">/100</span>
+            <span className="text-sm text-muted [font-family:var(--font-body)]">/100</span>
           </span>
           <span>
-            <BandPill band={r.band} />
+            <BandName band={r.band} />
           </span>
         </span>
       </summary>
@@ -216,7 +201,7 @@ export function ScoringSheet({ g }: { g: ProductGrade }) {
 /** The steps used below each criterion's maximum, the same for every product. */
 export function ScoringRules() {
   return (
-    <details className="mt-4 rounded-card border border-line bg-card p-5 sm:p-6">
+    <details className="mt-6">
       <summary className="cursor-pointer font-semibold">How partial points were given</summary>
       <p className="mt-3 max-w-prose text-sm text-soft [text-wrap:pretty]">
         The rubric sets the maximum for each criterion. These are the steps we used below the maximum, the same for every

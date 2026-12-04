@@ -72,11 +72,11 @@ export function KeyNumbers({ studies }: { studies: Study[] }) {
     { value: `${industry} of ${studies.length}`, label: "studies with industry funding or ties to the maker" },
   ];
   return (
-    <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <dl className="grid grid-cols-2 gap-x-8 gap-y-5 lg:grid-cols-4">
       {tiles.map((t) => (
-        <div key={t.label} className="rounded-tile border border-line bg-card px-4 py-3">
+        <div key={t.label} className="border-t border-line pt-3">
           <dt className="sr-only">{t.label}</dt>
-          <dd className="font-heading text-2xl font-bold leading-tight">{t.value}</dd>
+          <dd className="font-heading text-3xl leading-tight">{t.value}</dd>
           <dd className="mt-1 text-sm leading-snug text-muted">
             {t.href ? (
               <Link href={t.href} className="hover:text-accent hover:underline">
