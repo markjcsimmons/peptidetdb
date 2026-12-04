@@ -449,7 +449,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Are oral peptides absorbed through PepT1?",
-    a: "PepT1 is a gut transporter that carries very short peptides. One cell and mouse study found it takes up the tripeptide KPV. We found no measurement of how much of a longer peptide complex sold as a supplement is absorbed this way.",
+    a: "PepT1 is a gut transporter that carries peptides of two or three amino acids, and not longer ones. One cell and mouse study found it takes up the tripeptide KPV. We found no measurement of how much of a longer peptide complex sold as a supplement is absorbed this way.",
   },
   {
     q: "Are oral peptides safer than injected ones?",

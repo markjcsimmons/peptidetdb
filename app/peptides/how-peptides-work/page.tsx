@@ -139,6 +139,19 @@ export default function HowPeptidesWorkPage() {
         <div className="mt-7 rounded-card border border-line bg-card p-7">
           <DigestionDiagram />
         </div>
+        <h3 className="mt-8 text-xl font-bold">Can a swallowed peptide be absorbed whole?</h3>
+        <p className="mt-2 max-w-prose text-soft [text-wrap:pretty]">
+          Some very short ones can. A transporter in the gut wall called PepT1 carries{" "}
+          <PaperLink id="adibi-1997" via="pubmed">
+            chains of two or three amino acids, but not longer ones
+          </PaperLink>
+          . Small fragments of swallowed collagen have been{" "}
+          <PaperLink id="iwai-2005" via="pubmed">
+            measured in people&rsquo;s blood
+          </PaperLink>
+          . If a product says its peptides are absorbed through PepT1, check that they are that short and that a study
+          found them in the blood. Even then, being absorbed does not show that a peptide works.
+        </p>
         <div className="mt-5 rounded-card border border-line bg-card p-6">
           <p className="mb-1.5 text-caption font-semibold text-muted">
             An example of how the first question gets blurred
@@ -198,7 +211,7 @@ export default function HowPeptidesWorkPage() {
             <Chevron />
             <span className={NODE}>Skin</span>
             <span className="inline-flex min-h-11 items-center rounded-tile border border-track bg-line px-4 text-sm font-semibold text-fg">
-              No controlled product trial summarised here
+              Small trials, limited evidence
             </span>
           </div>
         </div>

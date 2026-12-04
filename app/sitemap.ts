@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     stat("/peptides", SITE.lastReviewed),
     stat("/peptides/by-goal", "2026-11-12"),
     stat("/peptides/a-z", "2026-11-12"),
-    stat("/peptides/how-peptides-work", SITE.lastReviewed),
+    stat("/peptides/how-peptides-work", "2026-12-04"),
     stat("/peptides/what-do-peptides-do", "2026-11-10"),
     stat("/peptides/are-peptides-steroids", "2026-11-10"),
     stat("/peptides/collagen-peptides-benefits", "2026-11-10"),

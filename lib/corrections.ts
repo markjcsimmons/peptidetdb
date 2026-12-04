@@ -16,6 +16,12 @@ export type Correction = {
 export const CORRECTIONS: Correction[] = [
   {
     date: "2026-12-04",
+    page: "/peptides/how-peptides-work",
+    was: "Said no controlled trial of a peptide product applied to the skin was summarised on this site.",
+    now: "Several have been summarised since 11 November. The page now says small trials have tested some peptide creams and that the evidence is limited.",
+  },
+  {
+    date: "2026-12-04",
     page: "/peptides/mots-c, /peptides/tb-500 and /peptides/semax",
     was: "The MOTS-c and semax pages said we had not checked whether WADA's Prohibited List names them, and the TB-500 page said we could not open the List. The MOTS-c page pointed to section S0 (non-approved substances).",
     now: "We read the 2026 List in full. It names MOTS-c under section S4.4.1 (metabolic modulators) and TB-500 under section S2.3, both prohibited at all times. It does not name semax, and the page explains why that does not make it allowed.",

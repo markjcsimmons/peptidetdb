@@ -225,6 +225,7 @@ export const STUDY_ADDED: Record<string, string> = {
   "kurysheva-2001": "2026-11-18",
   "lapochkin-2026": "2026-11-18",
   "filippenkov-2020": "2026-11-18",
+  "adibi-1997": "2026-12-04",
   "karaa-2023": "2026-11-13",
   "thompson-2024": "2026-11-13",
   "mavrych-2026": "2026-11-13",
