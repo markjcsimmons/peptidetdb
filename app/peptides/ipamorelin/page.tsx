@@ -4,12 +4,11 @@ import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
 import { JsonLd } from "@/components/json-ld";
-import { ShortAnswer } from "@/components/ui";
 import { StudyCard } from "@/components/study-parts";
 import { STUDIES } from "@/lib/studies";
-import { PeptideInGuides, PageKindLabel } from "@/components/guide-links";
+import { PeptideInGuides } from "@/components/guide-links";
 import { PageContents } from "@/components/page-contents";
-import { ProfileFactsPanel } from "@/components/profile-facts";
+import { ProfileTop } from "@/components/profile-top";
 
 export const metadata: Metadata = {
   title: "Ipamorelin: what the studies show",
@@ -42,7 +41,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function IpamorelinPage() {
   const studies = STUDIES.filter((s) => s.peptides.includes("ipamorelin")).sort((a, b) => b.year - a.year);
   return (
-    <article className="relative mx-auto max-w-3xl">
+    <article>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -65,27 +64,14 @@ export default function IpamorelinPage() {
           ],
         }}
       />
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <Link href="/peptides" className="link">
-          What are peptides?
-        </Link>{" "}
-        / Ipamorelin
-      </nav>
-      <PageKindLabel path="/peptides/ipamorelin" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Ipamorelin: what the studies show</h1>
-      <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
+      <ProfileTop path="/peptides/ipamorelin" name="Ipamorelin" title="Ipamorelin: what the studies show" reviewed={REVIEWED}>
+        Ipamorelin is an injectable peptide that stimulates the release of growth hormone. It is promoted for muscle,
+        fat loss and recovery, but we found no controlled human trial that tested it for any of those. The human
+        studies we found are a 1999 hormone-level study and a phase 2 trial after bowel surgery that found no
+        significant benefit. It is not FDA-approved, and recent reviews call this class of peptides experimental.
+      </ProfileTop>
 
-      <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
-          Ipamorelin is an injectable peptide that stimulates the release of growth hormone. It is promoted for muscle,
-          fat loss and recovery, but we found no controlled human trial that tested it for any of those. The human
-          studies we found are a 1999 hormone-level study and a phase 2 trial after bowel surgery that found no
-          significant benefit. It is not FDA-approved, and recent reviews call this class of peptides experimental.
-        </p>
-      </ShortAnswer>
-
-      <ProfileFactsPanel path="/peptides/ipamorelin" reviewed={REVIEWED} />
-
+      <div className="relative mx-auto mt-14 max-w-3xl lg:mx-0">
       <PageContents />
 
       <section className="mt-14">
@@ -201,6 +187,7 @@ export default function IpamorelinPage() {
       <p className="mt-10 text-sm text-muted">
         {SITE.disclaimer} Last reviewed {formatDate(REVIEWED)}.
       </p>
+      </div>
     </article>
   );
 }

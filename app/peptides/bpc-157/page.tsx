@@ -4,12 +4,11 @@ import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
 import { JsonLd } from "@/components/json-ld";
-import { ShortAnswer } from "@/components/ui";
 import { StudyCard } from "@/components/study-parts";
 import { STUDIES } from "@/lib/studies";
-import { PeptideInGuides, PageKindLabel } from "@/components/guide-links";
+import { PeptideInGuides } from "@/components/guide-links";
 import { PageContents } from "@/components/page-contents";
-import { ProfileFactsPanel } from "@/components/profile-facts";
+import { ProfileTop } from "@/components/profile-top";
 
 export const metadata: Metadata = {
   title: "BPC-157: what the studies show",
@@ -46,7 +45,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function Bpc157Page() {
   const studies = STUDIES.filter((s) => s.peptides.includes("bpc-157")).sort((a, b) => b.year - a.year);
   return (
-    <article className="relative mx-auto max-w-3xl">
+    <article>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -69,27 +68,14 @@ export default function Bpc157Page() {
           ],
         }}
       />
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <Link href="/peptides" className="link">
-          What are peptides?
-        </Link>{" "}
-        / BPC-157
-      </nav>
-      <PageKindLabel path="/peptides/bpc-157" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">BPC-157: what the studies show</h1>
-      <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
+      <ProfileTop path="/peptides/bpc-157" name="BPC-157" title="BPC-157: what the studies show" reviewed={REVIEWED}>
+        BPC-157 is a synthetic peptide promoted for injury recovery. Nearly all the evidence is from animals. The human
+        evidence is three small uncontrolled studies with 30 people in all, which a 2026 systematic review rated very
+        low certainty. We found no randomised trial, and no human study of oral use. It is not FDA-approved, and its
+        compounding status is changing in 2026 without a final FDA decision.
+      </ProfileTop>
 
-      <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
-          BPC-157 is a synthetic peptide promoted for injury recovery. Nearly all the evidence is from animals. The human
-          evidence is three small uncontrolled studies with 30 people in all, which a 2026 systematic review rated very
-          low certainty. We found no randomised trial, and no human study of oral use. It is not FDA-approved, and its
-          compounding status is changing in 2026 without a final FDA decision.
-        </p>
-      </ShortAnswer>
-
-      <ProfileFactsPanel path="/peptides/bpc-157" reviewed={REVIEWED} />
-
+      <div className="relative mx-auto mt-14 max-w-3xl lg:mx-0">
       <PageContents />
 
       <section className="mt-14">
@@ -253,6 +239,7 @@ export default function Bpc157Page() {
       <p className="mt-10 text-sm text-muted">
         {SITE.disclaimer} Last reviewed {formatDate(REVIEWED)}.
       </p>
+      </div>
     </article>
   );
 }

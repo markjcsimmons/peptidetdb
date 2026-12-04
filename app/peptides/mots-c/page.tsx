@@ -4,12 +4,11 @@ import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
 import { JsonLd } from "@/components/json-ld";
-import { ShortAnswer } from "@/components/ui";
 import { StudyCard } from "@/components/study-parts";
 import { STUDIES } from "@/lib/studies";
-import { PeptideInGuides, PageKindLabel } from "@/components/guide-links";
+import { PeptideInGuides } from "@/components/guide-links";
 import { PageContents } from "@/components/page-contents";
-import { ProfileFactsPanel } from "@/components/profile-facts";
+import { ProfileTop } from "@/components/profile-top";
 
 export const metadata: Metadata = {
   title: "MOTS-c peptide: what the studies show",
@@ -50,7 +49,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function MotsCPage() {
   const studies = STUDIES.filter((s) => s.peptides.includes("mots-c")).sort((a, b) => b.year - a.year);
   return (
-    <article className="relative mx-auto max-w-3xl">
+    <article>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -73,28 +72,15 @@ export default function MotsCPage() {
           ],
         }}
       />
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <Link href="/peptides" className="link">
-          What are peptides?
-        </Link>{" "}
-        / MOTS-c
-      </nav>
-      <PageKindLabel path="/peptides/mots-c" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">MOTS-c peptide: what the studies show</h1>
-      <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
+      <ProfileTop path="/peptides/mots-c" name="MOTS-c" title="MOTS-c peptide: what the studies show" reviewed={REVIEWED}>
+        MOTS-c is a peptide the body makes in its mitochondria, promoted for weight loss, metabolism and ageing. In
+        mice, giving it prevented diet-induced obesity and insulin resistance, lessened bone loss and improved
+        physical performance in old age. We found no trial that gave MOTS-c to people: human studies only measure the
+        body&rsquo;s own MOTS-c, and they disagree. It is not an approved drug, and FDA&rsquo;s advisory committee
+        reviewed it in July 2026 without a final FDA decision.
+      </ProfileTop>
 
-      <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
-          MOTS-c is a peptide the body makes in its mitochondria, promoted for weight loss, metabolism and ageing. In
-          mice, giving it prevented diet-induced obesity and insulin resistance, lessened bone loss and improved
-          physical performance in old age. We found no trial that gave MOTS-c to people: human studies only measure the
-          body&rsquo;s own MOTS-c, and they disagree. It is not an approved drug, and FDA&rsquo;s advisory committee
-          reviewed it in July 2026 without a final FDA decision.
-        </p>
-      </ShortAnswer>
-
-      <ProfileFactsPanel path="/peptides/mots-c" reviewed={REVIEWED} />
-
+      <div className="relative mx-auto mt-14 max-w-3xl lg:mx-0">
       <PageContents />
 
       <section className="mt-14">
@@ -258,6 +244,7 @@ export default function MotsCPage() {
       <p className="mt-10 text-sm text-muted">
         {SITE.disclaimer} Last reviewed {formatDate(REVIEWED)}.
       </p>
+      </div>
     </article>
   );
 }

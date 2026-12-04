@@ -23,6 +23,14 @@ module.exports = {
         ink: "var(--ink)",
         "ink-fg": "var(--ink-fg)",
         "ink-link": "var(--ink-link)",
+        field: "var(--field)",
+        "field-fg": "var(--field-fg)",
+        "field-soft": "var(--field-soft)",
+        "field-line": "var(--field-line)",
+        "field-dot": "var(--field-dot)",
+        gel: "var(--gel)",
+        "gel-on": "var(--gel-on)",
+        band: "var(--band)",
       },
       fontFamily: {
         sans: ["var(--font-body)", ...defaultTheme.fontFamily.sans],
@@ -37,9 +45,9 @@ module.exports = {
       },
       /** Radius scale: tile (small cards, controls), card (cards), panel (hero and feature panels). */
       borderRadius: {
-        tile: "12px",
-        card: "20px",
-        panel: "28px",
+        tile: "4px",
+        card: "6px",
+        panel: "6px",
       },
       maxWidth: { prose: "68ch" },
     },

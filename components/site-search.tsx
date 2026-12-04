@@ -356,7 +356,7 @@ export function SiteSearch() {
           <p className="px-3 py-6 text-sm text-muted">Loading…</p>
         ) : !q.trim() ? (
           <>
-            <p className="px-3 pb-1 pt-2 text-caption font-semibold uppercase tracking-[0.06em] text-muted">Popular</p>
+            <p className="px-3 pb-1 pt-2 text-caption font-semibold text-muted">Popular</p>
             <ul role="presentation">{suggested.map(row)}</ul>
           </>
         ) : sections.length === 0 ? (
@@ -378,7 +378,7 @@ export function SiteSearch() {
             )}
             {sections.map((s) => (
               <div key={s.group} role="group" aria-label={GROUP_LABEL[s.group]}>
-                <p className="px-3 pb-1 pt-3 text-caption font-semibold uppercase tracking-[0.06em] text-muted">
+                <p className="px-3 pb-1 pt-3 text-caption font-semibold text-muted">
                   {GROUP_LABEL[s.group]}
                 </p>
                 <ul role="presentation">{s.items.map(row)}</ul>

@@ -243,7 +243,7 @@ export default function NootropicPeptidesPage() {
   }
 
   return (
-    <article className="relative mx-auto max-w-3xl">
+    <article className="relative mx-auto max-w-3xl lg:mx-0">
       <JsonLd
         data={{
           "@context": "https://schema.org",

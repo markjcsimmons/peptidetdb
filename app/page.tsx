@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GOALS, GoalBoard } from "@/components/guide-links";
+import { EvidenceGel, GelBands, RATED } from "@/components/evidence-gel";
+import { POPULAR, SEARCHES_DATED } from "@/components/popular-data";
+import { rating } from "@/components/profile-facts";
 import { SITE } from "@/lib/site";
 import { STUDIES } from "@/lib/studies";
-import { TOPIC_SLUGS } from "@/lib/topics";
 import { COMMITTEE, LEGAL_REVIEWED } from "@/lib/legal-status";
 import { formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
@@ -11,8 +12,6 @@ import { JsonLd } from "@/components/json-ld";
 import { ALL_GRADES } from "@/lib/grades";
 import { BENEFITS, KIND_LABEL, KIND_ORDER, kindOf } from "@/lib/product-finder";
 import { PRODUCT_FACTS } from "@/lib/product-match";
-import { HorizontalTimeline } from "@/components/timeline";
-import { CARD, SectionHead } from "@/components/ui";
 import { SearchTrigger } from "@/components/site-search";
 import { LATEST_UPDATE, recent, summarise } from "@/lib/updates";
 
@@ -22,8 +21,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/** Most-searched entry points (keyword workbook, US search volume); the evidence board below covers every goal. */
-const POPULAR = [
+/** Most-searched entry points (keyword workbook, US search volume); the gel below covers every goal. */
+const QUICK = [
   { href: "/peptides/bpc-157", label: "BPC-157" },
   { href: "/peptides/for-weight-loss", label: "Weight loss & GLP-1" },
   { href: "/peptides/ghk-cu", label: "GHK-Cu" },
@@ -67,8 +66,7 @@ const BASICS: { q: string; a: React.ReactNode; href: string; more: string }[] = 
   },
 ];
 
-/** Latest date any study or evidence topic was checked: the "Updated" line in the hero. */
-/** The latest week of updates, for the "Latest" line under the evidence board. */
+/** The latest week of updates. */
 const LATEST = recent(7);
 
 const FAQ: { q: string; text: string; a: React.ReactNode }[] = [
@@ -79,7 +77,7 @@ const FAQ: { q: string; text: string; a: React.ReactNode }[] = [
       <>
         It depends on the peptide and the claim. Oral collagen peptides have consistent but caveated human evidence for
         skin hydration and elasticity. Most injectable wellness peptides, such as BPC-157, have mostly animal evidence (
-        <PaperLink id="tewari-2026" via="doi">Tewari 2026</PaperLink>). See the evidence board above.
+        <PaperLink id="tewari-2026" via="doi">Tewari 2026</PaperLink>). See the evidence above.
       </>
     ),
   },
@@ -129,6 +127,16 @@ const CHECKLIST: { q: string; why: string }[] = [
   { q: "Who paid for it?", why: "Company ties do not make a result wrong, but they should be stated." },
 ];
 
+function FinderLink({ href, label, n }: { href: string; label: string; n: number }) {
+  return (
+    <li className="border-t border-line">
+      <Link href={href} className="flex min-h-11 items-center justify-between gap-3 hover:text-accent">
+        {label} <span className="tabular-nums text-muted">{n}</span>
+      </Link>
+    </li>
+  );
+}
+
 export default function HomePage() {
   const recommended = COMMITTEE.filter((c) => c.result === "Recommended").length;
 
@@ -156,169 +164,152 @@ export default function HomePage() {
         }}
       />
 
-      {/* Hero: the answer to "what is this and where do I start", with search first */}
-      <section className="pt-6">
-        <p className="mb-4 text-caption font-semibold uppercase tracking-[0.08em] text-accent">The {SITE.fullName}</p>
-        <h1 className="max-w-4xl text-4xl font-bold leading-[1.05] sm:text-6xl [text-wrap:balance]">
-          Peptides, explained by the evidence
+      {/* The finding, search and who runs the site */}
+      <section className="grid grid-cols-1 items-end gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <h1 className="text-4xl font-bold leading-[1.07] sm:text-5xl lg:text-6xl [text-wrap:balance]">
+          {RATED.consistent} of {RATED.uses} peptide uses have consistent results in human trials
         </h1>
-        <p className="mt-5 max-w-[40rem] text-lg text-soft [text-wrap:pretty]">
-          What the studies show for each peptide and each goal, in plain language, with what they do not show and who paid
-          for them.
-        </p>
-        <div className="mt-7 max-w-[40rem]">
+        <div>
           <SearchTrigger variant="hero" />
+          <p className="mt-3 flex flex-wrap gap-x-4" data-md-skip>
+            {QUICK.map((p) => (
+              <Link key={p.href} href={p.href} className="link inline-flex min-h-9 items-center text-sm">
+                {p.label}
+              </Link>
+            ))}
+          </p>
         </div>
-        <div className="mt-4 flex max-w-[48rem] flex-wrap items-center gap-2" data-md-skip>
-          <span className="mr-1 text-sm text-muted">Popular:</span>
-          {POPULAR.map((p) => (
-            <Link
-              key={p.href}
-              href={p.href}
-              className="inline-flex min-h-10 items-center rounded-full border border-line bg-card px-4 text-sm font-medium hover:border-accent"
-            >
-              {p.label}
-            </Link>
-          ))}
-        </div>
-        <ul className="mt-7 flex max-w-[44rem] flex-wrap gap-x-6 gap-y-1 text-sm text-soft" aria-label="At a glance">
-          <li>
-            <Link href="/science" className="link">
-              <strong className="tabular-nums text-fg">{STUDIES.length}</strong> studies summarised
-            </Link>
-          </li>
-          <li>
-            <Link href="/products" className="link">
-              <strong className="tabular-nums text-fg">{ALL_GRADES.length}</strong> products graded
-            </Link>
-          </li>
-          <li>
-            <Link href="/peptides/by-goal" className="link">
-              <strong className="tabular-nums text-fg">{GOALS.length}</strong> goals ranked
-            </Link>
-          </li>
-          <li>
-            <Link href="/whats-new" className="link">
-              Updated {formatDate(LATEST_UPDATE)}
-            </Link>
-          </li>
-        </ul>
-        <p className="mt-5 max-w-[44rem] text-sm leading-relaxed text-muted">{SITE.disclosure}</p>
       </section>
 
-      {/* Evidence board: every goal, best and least-supported option side by side */}
-      <section id="evidence" className="mt-14 scroll-mt-24">
-        <SectionHead
-          eyebrow="The evidence"
-          title="Do peptides work? It depends on the goal"
-          intro="Each goal links to a page ranking every option by the strength of the human evidence. Here are the best and the least-supported option for each, never only the best."
-        />
-        <div className="mt-7">
-          <GoalBoard />
-        </div>
-        <p className="mt-4 flex flex-wrap gap-x-6">
-          <Link href="/peptides/by-goal" className="link-solo">
-            Compare goals in detail
-          </Link>
-          <Link href="/peptides/a-z" className="link-solo">
-            Peptides A–Z
-          </Link>
-          <Link href="/science/methodology" className="link-solo">
+      <section id="evidence" aria-labelledby="evidence-title" className="mt-9 scroll-mt-6">
+        <h2 id="evidence-title" className="sr-only">
+          Do peptides work? The evidence for each goal
+        </h2>
+        <EvidenceGel />
+        <p className="mt-4 max-w-[44rem] text-sm text-muted">
+          Each band is one use we rated. The last column is empty because nothing here has large, independent trials that
+          have been repeated.{" "}
+          <Link href="/science/methodology" className="link">
             How ratings are set
           </Link>
         </p>
+        <p className="mt-3 max-w-[44rem] text-sm text-muted">{SITE.disclosure}</p>
       </section>
 
-      {/* Latest updates: a reason to come back */}
-      <section aria-labelledby="latest" className="mt-10 rounded-card border border-line bg-card p-5 sm:p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-          <h2 id="latest" className="text-xl font-bold">
-            Latest updates
-          </h2>
-          <p className="text-sm text-muted">Week to {formatDate(LATEST_UPDATE)}</p>
+      {/* Popularity against evidence */}
+      <section aria-labelledby="popular" className="field-band mt-16 py-14">
+        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
+          <div>
+            <h2 id="popular" className="text-3xl font-bold leading-[1.12] sm:text-4xl">
+              Popular does not mean proven
+            </h2>
+            <p className="mt-4 text-field-soft [text-wrap:pretty]">
+              The ten most-searched peptides in the US, with a band for each use we rated. Search figures are estimates from{" "}
+              {formatDate(SEARCHES_DATED)}.
+            </p>
+            <p className="mt-2">
+              <Link href="/peptides/most-popular-peptides" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
+                See all {POPULAR.length}
+              </Link>
+            </p>
+          </div>
+          <div className="gel-wide">
+            <div aria-hidden data-md-skip className="gel-row gel-head items-end pb-2 text-caption leading-tight text-field-soft">
+              <span />
+              <span>No human trials</span>
+              <span>Mostly animals</span>
+              <span>Limited or mixed</span>
+              <span>Consistent</span>
+              <span>Large, repeated</span>
+            </div>
+            <ul>
+              {POPULAR.slice(0, 10).map((e) => {
+                const rs = e.ratings.map(([t, subject]) => rating(t, subject));
+                const good = rs.filter((r) => r.level === "consistent").length;
+                return (
+                  <li key={e.id} className="border-t border-field-line">
+                    <Link href={`/peptides/most-popular-peptides#${e.id}`} className="gel-row min-h-14 py-1.5 hover:bg-field-line">
+                      <span className="leading-tight">
+                        <span className="block font-semibold">{e.name}</span>
+                        <span className="sr-only">: </span>
+                        <span className="block text-caption text-field-soft">
+                          {e.searches.toLocaleString("en-US")}<span className="max-sm:sr-only"> searches a month</span>
+                        </span>
+                      </span>
+                      {rs.length ? <GelBands ratings={rs} className="bg-field-fg" /> : <span className="col-span-5 text-sm text-field-soft">Not rated</span>}
+                      {rs.length ? (
+                        <span className="sr-only">
+                          . {good} of {rs.length} rated uses {good === 1 ? "has" : "have"} consistent human trials
+                        </span>
+                      ) : null}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
-        <p className="mt-1 text-sm text-soft">{summarise(LATEST)}.</p>
-        <ul className="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2">
-          {LATEST.filter((u) => u.kind === "page" || u.kind === "grade" || u.kind === "study")
-            .slice(0, 6)
-            .map((u) => (
-              <li key={`${u.kind}-${u.href}-${u.title}`} className="min-w-0 truncate py-1 text-sm">
-                <span className="text-muted">{u.kind === "page" ? "New page" : u.kind === "grade" ? "Graded" : "Study"}:</span>{" "}
-                <Link href={u.href} className="link">
-                  {u.title}
-                </Link>
-              </li>
-            ))}
-        </ul>
-        <p className="mt-3 flex flex-wrap gap-x-6">
-          <Link href="/whats-new" className="link-solo">
-            Everything that&rsquo;s new
-          </Link>
-          <a href="/feed.xml" className="link-solo">
-            RSS feed
-          </a>
-        </p>
       </section>
 
-      {/* Products: the same benefits, leading to the finder with the benefit picked */}
-      <section id="products" className="mt-16 scroll-mt-24 rounded-panel border border-line bg-card p-6 sm:p-8">
-        <SectionHead
-          eyebrow="Products"
-          title="Looking for a product?"
-          intro={`We have graded ${ALL_GRADES.length} over-the-counter peptide and collagen products on their lab reports, labels and claims, and matched each claim to the human evidence for its ingredient. Pick what you want help with.`}
-        />
-        <ul className="mt-6 flex flex-wrap gap-2.5">
-          {BENEFITS.map((b) => (
-            <li key={b.id}>
-              <Link
-                href={`/products?benefit=${b.id}`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-bg px-[18px] text-sm font-medium hover:border-accent"
-              >
-                {b.label}{" "}
-                <span className="tabular-nums text-muted">{ALL_GRADES.filter((g) => b.areas.some((a) => g.claimAreas.includes(a))).length}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-6 text-caption font-semibold uppercase tracking-[0.08em] text-muted">Or browse by type</p>
-        <ul className="mt-2 flex flex-wrap gap-2.5">
-          {KIND_ORDER.map((k) => (
-            <li key={k}>
-              <Link
-                href={`/products?type=${k}`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-bg px-[18px] text-sm font-medium hover:border-accent"
-              >
-                {KIND_LABEL[k]}{" "}
-                <span className="tabular-nums text-muted">
-                  {ALL_GRADES.filter((g) => kindOf(PRODUCT_FACTS[g.id]) === k).length}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Link href="/products" className="inline-flex min-h-12 items-center rounded-tile bg-accent px-6 font-semibold text-on-accent hover:opacity-90">
-            Open the product finder
-          </Link>
-          <Link href="/grading-rubric" className="link-solo">
-            How we grade products
-          </Link>
-        </p>
-        <p className="mt-4 max-w-prose text-sm text-muted [text-wrap:pretty]">
-          A listing is not a recommendation, and no trial has compared these brands with each other. We take no payment or
-          affiliate commission from any brand. The products include Pürblack&rsquo;s, graded by the same rules.
-        </p>
+      {/* Products: each benefit opens the finder with it picked */}
+      <section id="products" className="mt-16 grid scroll-mt-6 gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+        <div>
+          <h2 className="text-3xl font-bold leading-[1.12] sm:text-4xl">Looking for a product?</h2>
+          <p className="mt-4 text-soft [text-wrap:pretty]">
+            We graded {ALL_GRADES.length} over-the-counter peptide and collagen products on their lab reports, labels and
+            claims, and matched each claim to the human evidence for its ingredient.
+          </p>
+          <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link href="/products" className="inline-flex min-h-12 items-center rounded-tile bg-accent px-6 font-semibold text-on-accent hover:opacity-90">
+              Open the product finder
+            </Link>
+            <Link href="/grading-rubric" className="link-solo">
+              How we grade products
+            </Link>
+          </p>
+          <p className="mt-4 text-sm text-muted [text-wrap:pretty]">
+            A listing is not a recommendation, and no trial has compared these brands with each other. We take no payment or
+            affiliate commission from any brand. The products include Pürblack&rsquo;s, graded by the same rules.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-x-8">
+          <div>
+            <h3 className="pb-2 font-semibold">By benefit</h3>
+            <ul>
+              {BENEFITS.map((b) => (
+                <FinderLink
+                  key={b.id}
+                  href={`/products?benefit=${b.id}`}
+                  label={b.label}
+                  n={ALL_GRADES.filter((g) => b.areas.some((a) => g.claimAreas.includes(a))).length}
+                />
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="pb-2 font-semibold">By type</h3>
+            <ul>
+              {KIND_ORDER.map((k) => (
+                <FinderLink
+                  key={k}
+                  href={`/products?type=${k}`}
+                  label={KIND_LABEL[k]}
+                  n={ALL_GRADES.filter((g) => kindOf(PRODUCT_FACTS[g.id]) === k).length}
+                />
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
 
-      {/* The basics: short answers, each linking to the full page */}
-      <section id="basics" className="mt-20 scroll-mt-24">
-        <SectionHead eyebrow="New to peptides?" title="The basics, in four answers" />
-        <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <section id="basics" className="mt-20 scroll-mt-6">
+        <h2 className="text-3xl font-bold leading-[1.12] sm:text-4xl">New to peptides?</h2>
+        <ul className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {BASICS.map((b) => (
-            <li key={b.href} className={`${CARD} flex flex-col`}>
+            <li key={b.href} className="flex flex-col">
               <h3 className="text-xl font-bold leading-tight">{b.q}</h3>
-              <p className="mt-3 text-soft [text-wrap:pretty]">{b.a}</p>
-              <p className="mt-auto pt-4">
+              <p className="mt-2 text-soft [text-wrap:pretty]">{b.a}</p>
+              <p className="mt-auto pt-2">
                 <Link href={b.href} className="link-solo">
                   {b.more}
                 </Link>
@@ -328,78 +319,62 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* Legal */}
-      <section id="legal" className="mt-24 scroll-mt-24">
-        <div className="rounded-panel border border-line bg-card p-8 sm:p-10">
-          <SectionHead
-            eyebrow="Regulation"
-            title="Are peptides legal?"
-            intro={
-              <>
-                It depends on the peptide and how it is made and sold. Some are FDA-approved drugs; many popular wellness
-                peptides are not approved for any use. In July 2026 an FDA advisory committee considered seven of them for
-                the compounding bulks list, and according to news reports it recommended {recommended}.
-              </>
-            }
-          />
-          <div className="mt-9">
-            <HorizontalTimeline
-              items={[
-                { key: "a", date: "29 Sep 2023", body: "FDA adds several peptides to Category 2 of its interim compounding policies." },
-                { key: "b", date: "16 Apr 2026", body: "FDA announces a public advisory committee meeting on the 503A bulks list." },
-                {
-                  key: "c",
-                  date: "23–24 Jul 2026",
-                  body: `The committee considers seven peptides. News reports say it recommended ${recommended}.`,
-                },
-                {
-                  key: "d",
-                  date: "30 Oct 2026",
-                  body: "HHS publishes a draft policy not to enforce against licensed compounders of six of them, reportedly under conditions.",
-                },
-                { key: "e", date: formatDate(LEGAL_REVIEWED), body: "Last checked. We found no final FDA action.", now: true },
-              ]}
-            />
-          </div>
-          <p className="mt-6">
+      <div className="mt-20 grid grid-cols-1 gap-x-16 gap-y-14 lg:grid-cols-2">
+        <section aria-labelledby="latest">
+          <h2 id="latest" className="text-3xl font-bold leading-[1.12] sm:text-4xl">
+            Latest updates
+          </h2>
+          <p className="mt-3 text-soft">
+            Week to {formatDate(LATEST_UPDATE)}: {summarise(LATEST)}.
+          </p>
+          <ul className="mt-4">
+            {LATEST.filter((u) => u.kind === "page" || u.kind === "grade" || u.kind === "study")
+              .slice(0, 5)
+              .map((u) => (
+                <li key={`${u.kind}-${u.href}-${u.title}`} className="truncate border-t border-line py-2">
+                  <span className="text-muted">{u.kind === "page" ? "New page" : u.kind === "grade" ? "Graded" : "Study"}:</span>{" "}
+                  <Link href={u.href} className="link">
+                    {u.title}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+          <p className="mt-2 flex flex-wrap gap-x-6">
+            <Link href="/whats-new" className="link-solo">
+              Everything that&rsquo;s new
+            </Link>
+            <a href="/feed.xml" className="link-solo">
+              RSS feed
+            </a>
+          </p>
+        </section>
+
+        <section id="legal" aria-labelledby="legal-title" className="scroll-mt-6">
+          <h2 id="legal-title" className="text-3xl font-bold leading-[1.12] sm:text-4xl">
+            Are peptides legal?
+          </h2>
+          <p className="mt-3 text-soft [text-wrap:pretty]">
+            It depends on the peptide and how it is made and sold. Some are FDA-approved drugs; many popular wellness peptides
+            are not approved for any use.
+          </p>
+          <p className="mt-3 text-soft [text-wrap:pretty]">
+            In July 2026 an FDA advisory committee considered seven of them for the compounding bulks list, and according to
+            news reports it recommended {recommended}. We found no final FDA action as of {formatDate(LEGAL_REVIEWED)}.
+          </p>
+          <p className="mt-2">
             <Link href="/peptides/legal-status" className="link-solo">
               Legal status, with sources and dates
             </Link>
           </p>
-        </div>
-      </section>
+        </section>
 
-      {/* Checklist */}
-      <section className="mt-24">
-        <SectionHead
-          eyebrow="A skill to keep"
-          title="How to judge a peptide claim"
-          intro="Five questions we ask of every study. They work on ads and social media posts too."
-        />
-        <ol className="-mx-4 mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-5">
-          {CHECKLIST.map((c, i) => (
-            <li key={c.q} className="min-w-[240px] snap-start rounded-card border border-line bg-card p-5 sm:min-w-0">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent-soft font-heading font-bold text-accent">
-                {i + 1}
-              </span>
-              <p className="mt-3.5 font-semibold leading-snug">{c.q}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{c.why}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-4">
-          <Link href="/science/methodology" className="link-solo">
-            Read the methodology
-          </Link>
-        </p>
-      </section>
-
-      {/* FAQ: collapsed by default, full text stays in the page */}
-      <section className="mt-24 max-w-3xl">
-        <h2 className="text-3xl font-bold leading-[1.12] sm:text-4xl">Common questions</h2>
-        <div className="mt-8 border-b border-track">
+        <section aria-labelledby="questions">
+          <h2 id="questions" className="text-3xl font-bold leading-[1.12] sm:text-4xl">
+            Common questions
+          </h2>
+          <div className="mt-5 border-b border-line">
           {FAQ.map((f) => (
-            <details key={f.q} className="group border-t border-track">
+            <details key={f.q} className="group border-t border-line">
               <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold leading-snug [&::-webkit-details-marker]:hidden">
                 <span>{f.q}</span>
                 <svg
@@ -420,58 +395,48 @@ export default function HomePage() {
               <p className="max-w-prose pb-5 text-soft">{f.a}</p>
             </details>
           ))}
-        </div>
-        <p className="mt-5">
-          <Link href="/peptides" className="link-solo">
-            More questions, answered
-          </Link>
-        </p>
-      </section>
+          </div>
+          <p className="mt-2">
+            <Link href="/peptides" className="link-solo">
+              More questions, answered
+            </Link>
+          </p>
+        </section>
 
-      {/* Trust */}
-      <section className="mt-24 rounded-panel bg-accent-soft p-8 sm:p-10">
-        <h2 className="text-3xl font-bold leading-tight">Why trust this site</h2>
-        <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <p className="font-heading text-4xl font-bold leading-none text-accent">{STUDIES.length}</p>
-            <p className="mt-2 text-sm leading-relaxed text-soft">
-              studies summarised from their abstracts, each with what it cannot show
-            </p>
-          </div>
-          <div>
-            <p className="font-heading text-4xl font-bold leading-none text-accent">{TOPIC_SLUGS.length}</p>
-            <p className="mt-2 text-sm leading-relaxed text-soft">evidence topics, each with a dated verdict</p>
-          </div>
-          <div>
-            <p className="font-heading text-4xl font-bold leading-none text-accent">Open</p>
-            <p className="mt-2 text-sm leading-relaxed text-soft">
-              dataset, free to download as{" "}
-              <Link href="/data" className="link">
-                CSV and JSON
-              </Link>
-            </p>
-          </div>
-          <div>
-            <p className="font-heading text-4xl font-bold leading-none text-accent">Public</p>
-            <p className="mt-2 text-sm leading-relaxed text-soft">
-              <Link href="/corrections" className="link">
-                corrections log
-              </Link>{" "}
-              and{" "}
-              <Link href="/editorial-policy" className="link">
-                editorial policy
-              </Link>
-            </p>
-          </div>
-        </div>
-        <p className="mt-8 max-w-3xl text-sm text-muted">
-          Who runs this site and how it is funded:{" "}
-          <Link href="/about" className="link">
-            About this site
-          </Link>
-          . Last reviewed {formatDate(SITE.lastReviewed)}.
-        </p>
-      </section>
+        <section aria-labelledby="judge">
+          <h2 id="judge" className="text-3xl font-bold leading-[1.12] sm:text-4xl">
+            How to judge a peptide claim
+          </h2>
+          <ul className="mt-5 border-b border-line">
+            {CHECKLIST.map((c) => (
+              <li key={c.q} className="border-t border-line py-3">
+                <p className="font-semibold leading-snug">{c.q}</p>
+                <p className="mt-0.5 text-muted">{c.why}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2">
+            <Link href="/science/methodology" className="link-solo">
+              Read the methodology
+            </Link>
+          </p>
+        </section>
+      </div>
+
+      <p className="mt-16 max-w-prose text-soft">
+        All {STUDIES.length} study summaries are{" "}
+        <Link href="/data" className="link">
+          free to download
+        </Link>
+        , and mistakes are listed in a{" "}
+        <Link href="/corrections" className="link">
+          public corrections log
+        </Link>
+        .{" "}
+        <Link href="/about" className="link">
+          Who runs this site
+        </Link>
+      </p>
     </div>
   );
 }

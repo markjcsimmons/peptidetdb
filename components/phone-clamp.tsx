@@ -8,7 +8,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
  * on `html[data-js]` (set before paint in `app/layout.tsx`), so there is no layout shift and nothing is hidden when
  * scripts are off. The full text is always in the HTML and in the markdown versions; the button is skipped there.
  */
-export function PhoneClamp({ children }: { children: ReactNode }) {
+/** `fade` is the page or box colour the cut-off text fades into. */
+export function PhoneClamp({ children, fade = "from-accent-soft" }: { children: ReactNode; fade?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [fits, setFits] = useState(false);
@@ -35,7 +36,7 @@ export function PhoneClamp({ children }: { children: ReactNode }) {
           <span
             aria-hidden
             data-md-skip
-            className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-12 bg-gradient-to-t from-accent-soft to-transparent max-sm:[[data-js]_&]:block"
+            className={`pointer-events-none absolute inset-x-0 bottom-0 hidden h-12 bg-gradient-to-t ${fade} to-transparent max-sm:[[data-js]_&]:block`}
           />
         )}
       </div>

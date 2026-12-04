@@ -52,7 +52,7 @@ export function ProductsForGoal({
 
   return (
     <section className="mt-14 rounded-panel border border-line bg-card px-4 py-6 sm:p-8" aria-labelledby="products-heading">
-      <p className="text-caption font-semibold uppercase tracking-[0.08em] text-accent">Products · separate from the ranking</p>
+      <p className="text-caption font-semibold text-accent">Products · separate from the ranking</p>
       <h2 id="products-heading" className="mt-2 text-3xl font-bold leading-[1.15]">
         {title}
       </h2>

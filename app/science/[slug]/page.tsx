@@ -79,7 +79,7 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
   };
 
   return (
-    <article className="mx-auto max-w-3xl">
+    <article className="mx-auto max-w-3xl lg:mx-0">
       <JsonLd data={ld} />
       <JsonLd
         data={{

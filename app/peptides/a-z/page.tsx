@@ -45,7 +45,7 @@ export default function PeptidesAZPage() {
   }));
 
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="mx-auto max-w-5xl lg:mx-0">
       <JsonLd
         data={{
           "@context": "https://schema.org",

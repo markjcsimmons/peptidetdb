@@ -4,12 +4,11 @@ import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
 import { JsonLd } from "@/components/json-ld";
-import { ShortAnswer } from "@/components/ui";
 import { StudyCard } from "@/components/study-parts";
 import { STUDIES } from "@/lib/studies";
-import { PeptideInGuides, PageKindLabel } from "@/components/guide-links";
+import { PeptideInGuides } from "@/components/guide-links";
 import { PageContents } from "@/components/page-contents";
-import { ProfileFactsPanel } from "@/components/profile-facts";
+import { ProfileTop } from "@/components/profile-top";
 import { StudyMix } from "@/components/study-mix";
 
 export const metadata: Metadata = {
@@ -84,7 +83,7 @@ export default function Tb500Page() {
     (a, b) => b.year - a.year,
   );
   return (
-    <article className="relative mx-auto max-w-3xl">
+    <article>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -107,28 +106,15 @@ export default function Tb500Page() {
           ],
         }}
       />
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <Link href="/peptides" className="link">
-          What are peptides?
-        </Link>{" "}
-        / TB-500
-      </nav>
-      <PageKindLabel path="/peptides/tb-500" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">TB-500: what the studies show</h1>
-      <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
+      <ProfileTop path="/peptides/tb-500" name="TB-500" title="TB-500: what the studies show" reviewed={REVIEWED}>
+        TB-500 is sold for injury recovery. Laboratories that analysed it describe its key ingredient as a seven-amino-acid
+        fragment of the protein thymosin beta-4, and a 2026 orthopaedic review says the two should not be treated as
+        equivalent. We found no human trial of TB-500: its evidence is one rat tendon study, laboratory work and doping tests.
+        Human trials of the related protein thymosin beta-4 used the full protein, as eye drops, on leg ulcers or given into a
+        vein, and do not show what TB-500 does. It is not FDA-approved.
+      </ProfileTop>
 
-      <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
-          TB-500 is sold for injury recovery. Laboratories that analysed it describe its key ingredient as a seven-amino-acid
-          fragment of the protein thymosin beta-4, and a 2026 orthopaedic review says the two should not be treated as
-          equivalent. We found no human trial of TB-500: its evidence is one rat tendon study, laboratory work and doping tests.
-          Human trials of the related protein thymosin beta-4 used the full protein, as eye drops, on leg ulcers or given into a
-          vein, and do not show what TB-500 does. It is not FDA-approved.
-        </p>
-      </ShortAnswer>
-
-      <ProfileFactsPanel path="/peptides/tb-500" reviewed={REVIEWED} />
-
+      <div className="relative mx-auto mt-14 max-w-3xl lg:mx-0">
       <PageContents />
 
       <section className="mt-14">
@@ -401,6 +387,7 @@ export default function Tb500Page() {
       <p className="mt-10 text-sm text-muted">
         {SITE.disclaimer} Last reviewed {formatDate(REVIEWED)}.
       </p>
+      </div>
     </article>
   );
 }

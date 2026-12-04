@@ -4,12 +4,11 @@ import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
 import { JsonLd } from "@/components/json-ld";
-import { ShortAnswer } from "@/components/ui";
 import { StudyCard } from "@/components/study-parts";
 import { STUDIES } from "@/lib/studies";
-import { PeptideInGuides, PageKindLabel } from "@/components/guide-links";
+import { PeptideInGuides } from "@/components/guide-links";
 import { PageContents } from "@/components/page-contents";
-import { ProfileFactsPanel } from "@/components/profile-facts";
+import { ProfileTop } from "@/components/profile-top";
 
 export const metadata: Metadata = {
   title: "KPV peptide: what the studies show",
@@ -42,7 +41,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function KpvPage() {
   const studies = STUDIES.filter((s) => s.peptides.includes("kpv")).sort((a, b) => b.year - a.year);
   return (
-    <article className="relative mx-auto max-w-3xl">
+    <article>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -65,26 +64,13 @@ export default function KpvPage() {
           ],
         }}
       />
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <Link href="/peptides" className="link">
-          What are peptides?
-        </Link>{" "}
-        / KPV
-      </nav>
-      <PageKindLabel path="/peptides/kpv" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">KPV peptide: what the studies show</h1>
-      <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
+      <ProfileTop path="/peptides/kpv" name="KPV" title="KPV peptide: what the studies show" reviewed={REVIEWED}>
+        KPV is a three-amino-acid peptide promoted for inflammation, gut problems and skin healing. The evidence we found
+        is laboratory and mouse studies and a review proposing it for wounds. We found no human trial of KPV. It is not an
+        approved drug, and FDA&rsquo;s advisory committee reviewed it in July 2026 without a final FDA decision.
+      </ProfileTop>
 
-      <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
-          KPV is a three-amino-acid peptide promoted for inflammation, gut problems and skin healing. The evidence we found
-          is laboratory and mouse studies and a review proposing it for wounds. We found no human trial of KPV. It is not an
-          approved drug, and FDA&rsquo;s advisory committee reviewed it in July 2026 without a final FDA decision.
-        </p>
-      </ShortAnswer>
-
-      <ProfileFactsPanel path="/peptides/kpv" reviewed={REVIEWED} />
-
+      <div className="relative mx-auto mt-14 max-w-3xl lg:mx-0">
       <PageContents />
 
       <section className="mt-14">
@@ -183,6 +169,7 @@ export default function KpvPage() {
       <p className="mt-10 text-sm text-muted">
         {SITE.disclaimer} Last reviewed {formatDate(REVIEWED)}.
       </p>
+      </div>
     </article>
   );
 }

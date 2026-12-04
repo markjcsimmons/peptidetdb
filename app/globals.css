@@ -9,77 +9,103 @@
  * query and an attribute selector: change both together.
  */
 :root {
-  --bg: #f6f7f3;
+  --bg: #ffffff;
   --card: #ffffff;
-  --fg: #14181f;
-  --muted: #566070;
-  --soft: #3a4352;
-  --line: #e0e3dc;
-  --track: #d5dad2;
-  --mix-controlled: #6aa697;
-  --mix-uncontrolled: #b3d2c9;
-  --accent: #1f6f5c;
-  --accent-soft: #e3f0eb;
+  --fg: #0e1433;
+  --muted: #4f5778;
+  --soft: #2b3258;
+  --line: #d3d8ee;
+  --track: #c6cdea;
+  --mix-controlled: #6577d6;
+  --mix-uncontrolled: #b3bdf0;
+  --accent: #14248a;
+  --accent-soft: #e8ebfa;
   --on-accent: #ffffff;
   --warn: #8f5409;
   --warn-soft: #f8ecd8;
-  --bead-a: #1f6f5c;
-  --bead-b: #3e8f7a;
-  --bead-c: #b7731a;
-  --ink: #14181f;
-  --ink-fg: #c9cfc5;
-  --ink-link: #8fd3bc;
+  --bead-a: #14248a;
+  --bead-b: #5468d4;
+  --bead-c: #93a2ee;
+  --ink: #e8ebfa;
+  --ink-fg: #2b3258;
+  --ink-link: #14248a;
+  --field: #14248a;
+  --field-fg: #ffffff;
+  --field-soft: #dfe4ff;
+  --field-line: #4455b5;
+  --field-dot: #8d9cf0;
+  --gel: #e8ebfa;
+  --gel-on: #c3ccf4;
+  --band: #14248a;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1320;
-    --card: #161b2c;
+    --bg: #0c0f1a;
+    --card: #131828;
     --fg: #eef0f8;
-    --muted: #9aa3c0;
-    --soft: #c3c9de;
-    --line: #272d45;
-    --track: #2c3350;
-    --mix-controlled: #3a8a75;
-    --mix-uncontrolled: #2b5c50;
-    --accent: #55c2a3;
-    --accent-soft: #14302a;
-    --on-accent: #0f1320;
+    --muted: #9fa8c6;
+    --soft: #c6cce0;
+    --line: #2a3150;
+    --track: #333b60;
+    --mix-controlled: #5675c9;
+    --mix-uncontrolled: #324783;
+    --accent: #8fb0ff;
+    --accent-soft: #18213f;
+    --on-accent: #0c0f1a;
     --warn: #f1b04c;
     --warn-soft: #33260f;
-    --bead-a: #55c2a3;
-    --bead-b: #3a9a80;
-    --bead-c: #f1b04c;
-    --ink: #0a0d17;
-    --ink-fg: #b4bcd6;
-    --ink-link: #7ad6bb;
+    --bead-a: #8fb0ff;
+    --bead-b: #5f83e0;
+    --bead-c: #3f5cb0;
+    --ink: #131828;
+    --ink-fg: #c6cce0;
+    --ink-link: #8fb0ff;
+    --field: #1a2a80;
+    --field-fg: #ffffff;
+    --field-soft: #d6ddff;
+    --field-line: #4455b5;
+    --field-dot: #8d9cf0;
+    --gel: #151c38;
+    --gel-on: #2a3970;
+    --band: #8fb0ff;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #0f1320;
-  --card: #161b2c;
+  --bg: #0c0f1a;
+  --card: #131828;
   --fg: #eef0f8;
-  --muted: #9aa3c0;
-  --soft: #c3c9de;
-  --line: #272d45;
-  --track: #2c3350;
-  --mix-controlled: #3a8a75;
-  --mix-uncontrolled: #2b5c50;
-  --accent: #55c2a3;
-  --accent-soft: #14302a;
-  --on-accent: #0f1320;
+  --muted: #9fa8c6;
+  --soft: #c6cce0;
+  --line: #2a3150;
+  --track: #333b60;
+  --mix-controlled: #5675c9;
+  --mix-uncontrolled: #324783;
+  --accent: #8fb0ff;
+  --accent-soft: #18213f;
+  --on-accent: #0c0f1a;
   --warn: #f1b04c;
   --warn-soft: #33260f;
-  --bead-a: #55c2a3;
-  --bead-b: #3a9a80;
-  --bead-c: #f1b04c;
-  --ink: #0a0d17;
-  --ink-fg: #b4bcd6;
-  --ink-link: #7ad6bb;
+  --bead-a: #8fb0ff;
+  --bead-b: #5f83e0;
+  --bead-c: #3f5cb0;
+  --ink: #131828;
+  --ink-fg: #c6cce0;
+  --ink-link: #8fb0ff;
+  --field: #1a2a80;
+  --field-fg: #ffffff;
+  --field-soft: #d6ddff;
+  --field-line: #4455b5;
+  --field-dot: #8d9cf0;
+  --gel: #151c38;
+  --gel-on: #2a3970;
+  --band: #8fb0ff;
 }
 
 html {
+  /* 17px base: every rem-based size on the site scales with it. */
+  font-size: 106.25%;
   color-scheme: light dark;
   scroll-behavior: smooth;
 }
@@ -112,7 +138,15 @@ body {
     letter-spacing: -0.02em;
   }
   h1 {
-    letter-spacing: -0.03em;
+    letter-spacing: -0.025em;
+  }
+  /* Pages ask for font-bold; the serif headings read better lighter. */
+  h1.font-bold,
+  h2.font-bold {
+    font-weight: 500;
+  }
+  h3.font-bold {
+    font-weight: 600;
   }
   a {
     text-underline-offset: 3px;
@@ -227,5 +261,67 @@ body {
 @media (max-width: 1279px) {
   html:has([data-page-contents]) {
     scroll-padding-top: 3.5rem;
+  }
+}
+
+/* A colour field that runs to both screen edges from inside the centred column, without causing sideways scroll. */
+.field-band {
+  background: var(--field);
+  color: var(--field-fg);
+  box-shadow: 0 0 0 100vmax var(--field);
+  clip-path: inset(0 -100vmax);
+}
+.field-band :focus-visible {
+  outline-color: var(--field-fg);
+}
+
+/*
+ * The evidence gel (components/evidence-gel.tsx). Each goal is a lane and each band is one rated use. From lg the
+ * chosen goal's list sits beside the gel; below that it opens under its own lane. Without scripts every list shows.
+ */
+.gel-row {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.9fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  column-gap: 0.5rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .gel-wide .gel-row {
+    grid-template-columns: 12rem minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.9fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 639px) {
+  .gel-row {
+    grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 1fr) minmax(0, 0.7fr);
+    column-gap: 0.375rem;
+  }
+  .gel-head > span {
+    writing-mode: vertical-rl;
+    justify-self: start;
+  }
+}
+[data-js] .gel-panel:not([data-on]) {
+  display: none;
+}
+@media (min-width: 1024px) {
+  [data-js] .gel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    column-gap: 3rem;
+  }
+  [data-js] .gel > * {
+    grid-column: 1;
+  }
+  [data-js] .gel > .gel-panel {
+    grid-column: 2;
+    grid-row: 1 / -1;
+  }
+}
+@media print {
+  [data-js] .gel {
+    display: block;
+  }
+  [data-js] .gel-panel:not([data-on]) {
+    display: block;
   }
 }

@@ -31,8 +31,8 @@ function Item({ u }: { u: Update }) {
 
 export default function WhatsNewPage() {
   return (
-    <article className="mx-auto max-w-3xl">
-      <p className="text-caption font-semibold uppercase tracking-[0.08em] text-accent">Updates</p>
+    <article className="mx-auto max-w-3xl lg:mx-0">
+      <p className="text-caption font-semibold text-accent">Updates</p>
       <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">What&rsquo;s new</h1>
       <p className="mt-2 text-sm text-muted">Last update {formatDate(LATEST_UPDATE)}.</p>
       <p className="mt-5 max-w-prose text-lg text-soft [text-wrap:pretty]">
@@ -54,7 +54,7 @@ export default function WhatsNewPage() {
               <div className="mt-4 space-y-6 border-l-2 border-line pl-5">
                 {day.groups.map((g) => (
                   <section key={g.kind} aria-label={`${KIND_HEADING[g.kind]}, ${formatDate(day.date)}`}>
-                    <h3 className="text-caption font-semibold uppercase tracking-[0.06em] text-muted">
+                    <h3 className="text-caption font-semibold text-muted">
                       {KIND_HEADING[g.kind]} ({g.items.length})
                     </h3>
                     <ul className="mt-1">

@@ -13,21 +13,21 @@ import { MIX_GROUPS, mixCounts } from "@/lib/study-mix";
 export const OG_SIZE = { width: 1200, height: 630 };
 
 const C = {
-  bg: "#f6f7f3",
-  fg: "#14181f",
-  soft: "#3a4352",
-  muted: "#5f6878",
-  line: "#e0e3dc",
-  track: "#d5dad2",
-  accent: "#1f6f5c",
+  bg: "#ffffff",
+  fg: "#0e1433",
+  soft: "#2b3258",
+  muted: "#4f5778",
+  line: "#d3d8ee",
+  track: "#c6cdea",
+  accent: "#14248a",
   warn: "#8f5409",
   card: "#ffffff",
 };
 
 const FILL: Record<string, string> = {
   pooled: C.accent,
-  controlled: "#6aa697",
-  uncontrolled: "#b3d2c9",
+  controlled: "#6577d6",
+  uncontrolled: "#b3bdf0",
   review: C.track,
   lab: C.warn,
 };

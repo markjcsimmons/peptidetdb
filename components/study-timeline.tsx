@@ -34,7 +34,7 @@ export function StudyTimeline({ studies }: { studies: Study[] }) {
 
   return (
     <figure className="m-0">
-      <figcaption className="text-caption font-semibold uppercase tracking-[0.06em] text-muted">When they were published</figcaption>
+      <figcaption className="text-caption font-semibold text-muted">When they were published</figcaption>
       <div role="img" aria-label={text} data-md-text={text} className="mt-3">
         <div className="relative mx-1" style={{ height }} aria-hidden>
           {[...byYear.entries()].map(([year, list]) =>

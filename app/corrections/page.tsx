@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function CorrectionsPage() {
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-3xl lg:mx-0">
       <h1 className="text-3xl font-bold tracking-tight">Corrections log</h1>
       <p className="mt-3 max-w-prose text-lg text-muted">
         Every time a published claim, summary, identifier, verdict or date turns out to be wrong, it is fixed and

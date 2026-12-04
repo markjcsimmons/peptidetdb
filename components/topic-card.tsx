@@ -44,7 +44,7 @@ export function TopicCard({ slug, compact = false }: { slug: Topic; compact?: bo
 
       {best && (
         <div className="mt-4">
-          <p className="text-caption font-semibold uppercase tracking-[0.06em] text-muted">
+          <p className="text-caption font-semibold text-muted">
             {t.measures === "safety" ? "Rating" : "Best supported"}
           </p>
           <p className="mt-1 text-base">{best.subject}</p>
@@ -56,7 +56,7 @@ export function TopicCard({ slug, compact = false }: { slug: Topic; compact?: bo
 
       {best && worst && !same && worst !== best && (
         <div className="mt-4 border-t border-line pt-4">
-          <p className="text-caption font-semibold uppercase tracking-[0.06em] text-muted">
+          <p className="text-caption font-semibold text-muted">
             {t.measures === "safety" ? "Other rating" : "Least supported"}
           </p>
           <p className="mt-1 text-base">{worst.subject}</p>

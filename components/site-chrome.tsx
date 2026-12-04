@@ -5,29 +5,17 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { MobileMenu } from "@/components/mobile-menu";
 import { SearchTrigger, SiteSearch } from "@/components/site-search";
 
-export function LogoMark({ size = 30 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 30 30" aria-hidden="true">
-      <path d="M7 20 L15 10 L23 20" stroke="var(--bead-a)" strokeWidth="2" fill="none" />
-      <circle cx="7" cy="20" r="5" style={{ fill: "var(--bead-a)" }} />
-      <circle cx="15" cy="10" r="5" style={{ fill: "var(--bead-b)" }} />
-      <circle cx="23" cy="20" r="5" style={{ fill: "var(--bead-c)" }} />
-    </svg>
-  );
-}
-
 export function SiteHeader() {
   return (
-    <header className="border-b border-line">
+    <header>
       <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-4 py-3 sm:px-8">
-        <Link href="/" className="flex items-center gap-2.5 font-heading text-xl font-bold tracking-tight">
-          <LogoMark />
-          <span>{SITE.name}</span>
+        <Link href="/" className="inline-flex min-h-11 items-center font-heading text-2xl font-semibold tracking-tight">
+          {SITE.name}
         </Link>
         <div className="flex items-center gap-1">
-          <nav aria-label="Main" className="mr-3 hidden gap-6 whitespace-nowrap text-sm font-medium text-muted md:flex lg:gap-7">
+          <nav aria-label="Main" className="mr-3 hidden gap-6 whitespace-nowrap text-sm text-fg md:flex lg:gap-7">
             {NAV.map((n) => (
-              <Link key={n.href} href={n.href} className="inline-flex min-h-11 items-center hover:text-fg">
+              <Link key={n.href} href={n.href} className="inline-flex min-h-11 items-center hover:text-accent">
                 {n.label}
               </Link>
             ))}
@@ -46,11 +34,11 @@ export function SiteFooter() {
   return (
     <footer className="mt-24 bg-ink text-ink-fg">
       <div className="mx-auto max-w-[1120px] space-y-3 px-4 py-12 text-sm sm:px-8">
-        <p className="font-heading text-xl font-bold text-white">
+        <p className="font-heading text-xl font-bold text-fg">
           {SITE.name} <span className="font-medium opacity-80">is the {SITE.fullName}.</span>
         </p>
         <p className="max-w-3xl pt-2">
-          <strong className="text-white">Disclosure.</strong> {SITE.disclosure}
+          <strong className="text-fg">Disclosure.</strong> {SITE.disclosure}
         </p>
         <p className="max-w-3xl">{SITE.disclaimer}</p>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 pt-1">
@@ -58,7 +46,7 @@ export function SiteFooter() {
             <Link
               key={l.href}
               href={l.href}
-              className="inline-flex min-h-11 items-center text-ink-link underline underline-offset-4 hover:text-white"
+              className="inline-flex min-h-11 items-center text-ink-link underline underline-offset-4 hover:text-fg"
             >
               {l.label}
             </Link>

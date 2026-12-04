@@ -4,12 +4,11 @@ import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
 import { JsonLd } from "@/components/json-ld";
-import { ShortAnswer } from "@/components/ui";
 import { StudyCard } from "@/components/study-parts";
 import { STUDIES } from "@/lib/studies";
-import { PeptideInGuides, PageKindLabel } from "@/components/guide-links";
+import { PeptideInGuides } from "@/components/guide-links";
 import { PageContents } from "@/components/page-contents";
-import { ProfileFactsPanel } from "@/components/profile-facts";
+import { ProfileTop } from "@/components/profile-top";
 
 export const metadata: Metadata = {
   title: "CJC-1295: what the studies show",
@@ -42,7 +41,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function Cjc1295Page() {
   const studies = STUDIES.filter((s) => s.peptides.includes("cjc-1295")).sort((a, b) => b.year - a.year);
   return (
-    <article className="relative mx-auto max-w-3xl">
+    <article>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -65,27 +64,14 @@ export default function Cjc1295Page() {
           ],
         }}
       />
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <Link href="/peptides" className="link">
-          What are peptides?
-        </Link>{" "}
-        / CJC-1295
-      </nav>
-      <PageKindLabel path="/peptides/cjc-1295" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">CJC-1295: what the studies show</h1>
-      <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
+      <ProfileTop path="/peptides/cjc-1295" name="CJC-1295" title="CJC-1295: what the studies show" reviewed={REVIEWED}>
+        CJC-1295 is a long-acting analogue of growth-hormone-releasing hormone. Two small 2006 studies in healthy
+        adults showed it raised growth hormone and IGF-I for days to weeks and caused no serious adverse reactions over
+        28 to 49 days. We found no controlled human trial of it for muscle, strength or body composition, and none of
+        it combined with ipamorelin. It is not FDA-approved.
+      </ProfileTop>
 
-      <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
-          CJC-1295 is a long-acting analogue of growth-hormone-releasing hormone. Two small 2006 studies in healthy
-          adults showed it raised growth hormone and IGF-I for days to weeks and caused no serious adverse reactions over
-          28 to 49 days. We found no controlled human trial of it for muscle, strength or body composition, and none of
-          it combined with ipamorelin. It is not FDA-approved.
-        </p>
-      </ShortAnswer>
-
-      <ProfileFactsPanel path="/peptides/cjc-1295" reviewed={REVIEWED} />
-
+      <div className="relative mx-auto mt-14 max-w-3xl lg:mx-0">
       <PageContents />
 
       <section className="mt-14">
@@ -201,6 +187,7 @@ export default function Cjc1295Page() {
       <p className="mt-10 text-sm text-muted">
         {SITE.disclaimer} Last reviewed {formatDate(REVIEWED)}.
       </p>
+      </div>
     </article>
   );
 }

@@ -11,12 +11,12 @@ export async function GET() {
   const png = Buffer.from(
     await new ImageResponse(
       (
-        <div style={{ width: "100%", height: "100%", display: "flex", background: "#f6f7f3", borderRadius: 8 }}>
+        <div style={{ width: "100%", height: "100%", display: "flex", background: "#ffffff", borderRadius: 8 }}>
           <svg width="32" height="32" viewBox="0 0 32 32">
-            <path d="M8 21 L16 10 L24 21" stroke="#1f6f5c" strokeWidth="2.2" fill="none" strokeLinejoin="round" />
-            <circle cx="8" cy="21" r="5" fill="#1f6f5c" />
-            <circle cx="16" cy="10" r="5" fill="#3e8f7a" />
-            <circle cx="24" cy="21" r="5" fill="#b7731a" />
+            <path d="M8 21 L16 10 L24 21" stroke="#14248a" strokeWidth="2.2" fill="none" strokeLinejoin="round" />
+            <circle cx="8" cy="21" r="5" fill="#14248a" />
+            <circle cx="16" cy="10" r="5" fill="#5468d4" />
+            <circle cx="24" cy="21" r="5" fill="#93a2ee" />
           </svg>
         </div>
       ),

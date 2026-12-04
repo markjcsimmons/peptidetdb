@@ -4,12 +4,11 @@ import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
 import { JsonLd } from "@/components/json-ld";
-import { ShortAnswer } from "@/components/ui";
 import { StudyCard } from "@/components/study-parts";
 import { STUDIES } from "@/lib/studies";
-import { PeptideInGuides, PageKindLabel } from "@/components/guide-links";
+import { PeptideInGuides } from "@/components/guide-links";
 import { PageContents } from "@/components/page-contents";
-import { ProfileFactsPanel } from "@/components/profile-facts";
+import { ProfileTop } from "@/components/profile-top";
 
 export const metadata: Metadata = {
   title: "Semax peptide: what the studies show",
@@ -50,7 +49,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function SemaxPage() {
   const studies = STUDIES.filter((s) => s.peptides.includes("semax")).sort((a, b) => b.year - a.year);
   return (
-    <article className="relative mx-auto max-w-3xl">
+    <article>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -73,28 +72,15 @@ export default function SemaxPage() {
           ],
         }}
       />
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <Link href="/peptides" className="link">
-          What are peptides?
-        </Link>{" "}
-        / Semax
-      </nav>
-      <PageKindLabel path="/peptides/semax" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Semax peptide: what the studies show</h1>
-      <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
+      <ProfileTop path="/peptides/semax" name="Semax" title="Semax peptide: what the studies show" reviewed={REVIEWED}>
+        Semax is a Russian nasal peptide promoted for memory and focus. The human studies we found are small Russian
+        studies after stroke and in eye disease, peptic ulcers and motor neuron disease; they report benefits, but
+        none with a clinical outcome is described as randomised and placebo-controlled, and most abstracts give few
+        numbers. We found no trial of semax as a memory or focus aid in healthy people. It is not approved in the US,
+        and FDA&rsquo;s advisory committee reviewed it in July 2026 without a final FDA decision.
+      </ProfileTop>
 
-      <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
-          Semax is a Russian nasal peptide promoted for memory and focus. The human studies we found are small Russian
-          studies after stroke and in eye disease, peptic ulcers and motor neuron disease; they report benefits, but
-          none with a clinical outcome is described as randomised and placebo-controlled, and most abstracts give few
-          numbers. We found no trial of semax as a memory or focus aid in healthy people. It is not approved in the US,
-          and FDA&rsquo;s advisory committee reviewed it in July 2026 without a final FDA decision.
-        </p>
-      </ShortAnswer>
-
-      <ProfileFactsPanel path="/peptides/semax" reviewed={REVIEWED} />
-
+      <div className="relative mx-auto mt-14 max-w-3xl lg:mx-0">
       <PageContents />
 
       <section className="mt-14">
@@ -283,6 +269,7 @@ export default function SemaxPage() {
       <p className="mt-10 text-sm text-muted">
         {SITE.disclaimer} Last reviewed {formatDate(REVIEWED)}.
       </p>
+      </div>
     </article>
   );
 }

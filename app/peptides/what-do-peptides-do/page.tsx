@@ -39,7 +39,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function WhatDoPeptidesDoPage() {
   const topics = TOPIC_SLUGS.filter((t) => t !== "safety");
   return (
-    <article className="relative mx-auto max-w-3xl">
+    <article className="relative mx-auto max-w-3xl lg:mx-0">
       <JsonLd
         data={{
           "@context": "https://schema.org",

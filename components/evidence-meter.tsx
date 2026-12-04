@@ -39,7 +39,7 @@ export function EvidenceMeter({ level, size = "md", labelled = true }: { level: 
       {Array.from({ length: 5 }, (_, i) => (
         <span
           key={i}
-          className="rounded-full"
+          className="rounded-sm"
           style={
             i === 4
               ? { width: w, height: h, border: "1.5px dashed var(--track)", boxSizing: "border-box" }
@@ -95,7 +95,7 @@ export function RatingBadge({ level, measures }: { level: Level; measures: Topic
 export function MeterLegend() {
   return (
     <div className="rounded-tile border border-line bg-card px-6 py-5">
-      <p className="mb-3.5 text-caption font-semibold uppercase tracking-[0.06em] text-muted">How to read the meters</p>
+      <p className="mb-3.5 text-caption font-semibold text-muted">How to read the meters</p>
       <div className="grid grid-cols-2 gap-x-5 gap-y-4 md:grid-cols-3 lg:grid-cols-6">
         {[...LEVEL_ORDER].reverse().map((level) => (
           <div key={level}>

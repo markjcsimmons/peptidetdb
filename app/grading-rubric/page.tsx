@@ -26,7 +26,7 @@ const COMMITMENTS = [
 
 export default function GradingRubricPage() {
   return (
-    <article className="mx-auto max-w-3xl">
+    <article className="mx-auto max-w-3xl lg:mx-0">
       <JsonLd
         data={{
           "@context": "https://schema.org",

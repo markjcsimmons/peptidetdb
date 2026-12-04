@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function DataPage() {
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-3xl lg:mx-0">
       <h1 className="text-3xl font-bold tracking-tight">Data</h1>
       <p className="mt-3 max-w-prose text-lg text-muted">
         The full registry behind this site, {STUDIES.length} studies, as a download. It updates whenever a study is

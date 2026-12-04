@@ -68,7 +68,7 @@ export function sportProgramme(g: ProductGrade) {
 }
 
 const BADGE = "inline-flex items-center whitespace-nowrap rounded-full bg-accent-soft px-3 py-0.5 text-caption font-semibold text-accent";
-const CAPTION = "text-caption font-semibold uppercase tracking-[0.06em] text-muted";
+const CAPTION = "text-caption font-semibold text-muted";
 
 /** One evidence line: area, meter, short level name. Unassessed claims say so in words, with the reason. */
 function ClaimLine({ c }: { c: Claim }) {

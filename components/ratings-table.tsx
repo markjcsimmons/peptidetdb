@@ -22,7 +22,7 @@ export function RatingsTable({ rows, measures }: { rows: { subject: string; leve
   return (
     <div className="mt-6 overflow-hidden rounded-card border border-line bg-card">
       <table className="w-full text-left text-sm">
-        <caption className="px-5 pb-1 pt-5 text-left text-caption font-semibold uppercase tracking-[0.06em] text-muted sm:px-6">
+        <caption className="px-5 pb-1 pt-5 text-left text-caption font-semibold text-muted sm:px-6">
           At a glance
         </caption>
         <thead className="text-muted">

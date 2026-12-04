@@ -90,7 +90,7 @@ export default function ProductsPage() {
   const groups = [...new Set(GRADED.map((g) => g.group))] as Group[];
 
   return (
-    <article className="mx-auto max-w-5xl">
+    <article className="mx-auto max-w-5xl lg:mx-0">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -112,7 +112,7 @@ export default function ProductsPage() {
           ],
         }}
       />
-      <p className="text-caption font-semibold uppercase tracking-[0.08em] text-accent">Product finder</p>
+      <p className="text-caption font-semibold text-accent">Product finder</p>
       <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl [text-wrap:balance]">
         Peptide products, graded and matched to the evidence
       </h1>

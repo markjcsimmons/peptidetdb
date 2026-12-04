@@ -28,7 +28,7 @@ const CHIP =
 const ON = "border-accent bg-accent text-on-accent";
 const OFF = "border-line bg-bg hover:border-accent";
 const COUNT = "tabular-nums opacity-75";
-const HEAD = "text-caption font-semibold uppercase tracking-[0.06em] text-muted";
+const HEAD = "text-caption font-semibold text-muted";
 
 type State = { kind: string; benefit: string; from: string; lot: boolean; sport: boolean; documented: boolean };
 const EMPTY: State = { kind: "", benefit: "", from: "", lot: false, sport: false, documented: false };
@@ -70,7 +70,7 @@ function writeUrl(s: State) {
 function Group({ label, children, scroll = false }: { label: string; children: ReactNode; scroll?: boolean }) {
   return (
     <div className="mt-5 first:mt-0">
-      <p className="text-caption font-semibold uppercase tracking-[0.08em] text-muted" aria-hidden>
+      <p className="text-caption font-semibold text-muted" aria-hidden>
         {label}
       </p>
       <div

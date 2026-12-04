@@ -42,7 +42,7 @@ export function PageContents() {
   useEffect(() => {
     const article = ref.current?.closest("article");
     if (!article) return;
-    const els = [...article.querySelectorAll("h2")].filter((h) => !h.closest("[data-md-skip]") && h.textContent?.trim());
+    const els = [...article.querySelectorAll("h2")].filter((h) => !h.closest("[data-md-skip]") && !h.classList.contains("sr-only") && h.textContent?.trim());
     const used = new Set<string>();
     const list = els.map((h) => {
       if (!h.id) {
@@ -91,7 +91,7 @@ export function PageContents() {
       {/* Wide screens: sticky in the right margin, beside the article. */}
       <div className="absolute left-full top-0 ml-8 hidden h-full w-48 xl:block">
         <nav aria-label="On this page" className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto">
-          <p className="mb-2 text-caption font-semibold uppercase tracking-[0.06em] text-muted">On this page</p>
+          <p className="mb-2 text-caption font-semibold text-muted">On this page</p>
           {links()}
         </nav>
       </div>

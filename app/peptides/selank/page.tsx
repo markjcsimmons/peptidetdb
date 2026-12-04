@@ -4,12 +4,11 @@ import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
 import { JsonLd } from "@/components/json-ld";
-import { ShortAnswer } from "@/components/ui";
 import { StudyCard } from "@/components/study-parts";
 import { STUDIES } from "@/lib/studies";
-import { PeptideInGuides, PageKindLabel } from "@/components/guide-links";
+import { PeptideInGuides } from "@/components/guide-links";
 import { PageContents } from "@/components/page-contents";
-import { ProfileFactsPanel } from "@/components/profile-facts";
+import { ProfileTop } from "@/components/profile-top";
 
 export const metadata: Metadata = {
   title: "Selank: what the studies show",
@@ -42,7 +41,7 @@ const FAQ: { q: string; a: string }[] = [
 export default function SelankPage() {
   const studies = STUDIES.filter((s) => s.peptides.includes("selank")).sort((a, b) => b.year - a.year);
   return (
-    <article className="relative mx-auto max-w-3xl">
+    <article>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -65,27 +64,14 @@ export default function SelankPage() {
           ],
         }}
       />
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <Link href="/peptides" className="link">
-          What are peptides?
-        </Link>{" "}
-        / Selank
-      </nav>
-      <PageKindLabel path="/peptides/selank" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Selank: what the studies show</h1>
-      <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
+      <ProfileTop path="/peptides/selank" name="Selank" title="Selank: what the studies show" reviewed={REVIEWED}>
+        Selank is a peptide promoted for anxiety. The human evidence we found is three small Russian-language trials in
+        60 to 70 patients, published 2008 to 2015, comparing it with benzodiazepines or adding it to one. None had a
+        placebo group and the abstracts give no scores or doses, so they cannot show that selank works better than no
+        treatment. Much of the rest of the literature we found is in rodents. It is not an approved drug.
+      </ProfileTop>
 
-      <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
-          Selank is a peptide promoted for anxiety. The human evidence we found is three small Russian-language trials in
-          60 to 70 patients, published 2008 to 2015, comparing it with benzodiazepines or adding it to one. None had a
-          placebo group and the abstracts give no scores or doses, so they cannot show that selank works better than no
-          treatment. Much of the rest of the literature we found is in rodents. It is not an approved drug.
-        </p>
-      </ShortAnswer>
-
-      <ProfileFactsPanel path="/peptides/selank" reviewed={REVIEWED} />
-
+      <div className="relative mx-auto mt-14 max-w-3xl lg:mx-0">
       <PageContents />
 
       <section className="mt-14">
@@ -171,6 +157,7 @@ export default function SelankPage() {
       <p className="mt-10 text-sm text-muted">
         {SITE.disclaimer} Last reviewed {formatDate(REVIEWED)}.
       </p>
+      </div>
     </article>
   );
 }

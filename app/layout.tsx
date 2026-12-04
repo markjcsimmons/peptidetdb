@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { OpenOnHash } from "@/components/open-on-hash";
 
-const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const heading = Space_Grotesk({ subsets: ["latin"], variable: "--font-heading", display: "swap" });
+const body = Source_Sans_3({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const heading = Source_Serif_4({ subsets: ["latin"], axes: ["opsz"], variable: "--font-heading", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

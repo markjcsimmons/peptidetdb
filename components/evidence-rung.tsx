@@ -20,7 +20,7 @@ export function EvidenceRung({ kind }: { kind: StudyKind }) {
   const off = kind === "lab-analysis" ? "a laboratory analysis tests a product or method, not a treatment" : "a review summarises other studies";
   return (
     <div className="rounded-tile border border-line bg-card p-5" data-noprint>
-      <p className="text-caption font-semibold uppercase tracking-[0.06em] text-muted">Where this design sits</p>
+      <p className="text-caption font-semibold text-muted">Where this design sits</p>
       <ol
         className="mt-3 grid grid-cols-5 items-end gap-1.5"
         aria-label={at === null ? `Not on the ladder: ${off}` : `Rung ${at + 1} of 5: ${RUNGS[at]}`}

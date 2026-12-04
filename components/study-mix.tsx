@@ -11,7 +11,7 @@ export function StudyMix({ studies, title = "What kind of evidence is this?", co
   return (
     <figure className="m-0">
       {!compact && (
-        <figcaption className="text-caption font-semibold uppercase tracking-[0.06em] text-muted">{title}</figcaption>
+        <figcaption className="text-caption font-semibold text-muted">{title}</figcaption>
       )}
       <div
         role="img"

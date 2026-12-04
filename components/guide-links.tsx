@@ -13,8 +13,7 @@ import {
   type Goal,
 } from "@/lib/guides";
 import { CARD } from "@/components/ui";
-import { PhoneMore } from "@/components/phone-more";
-import { EvidenceMeter, LEVEL_ORDER, RatingBadge, levelTone } from "@/components/evidence-meter";
+import { LEVEL_ORDER, RatingBadge, levelTone } from "@/components/evidence-meter";
 
 const TILE_LINK =
   "flex h-full min-h-14 flex-col justify-center rounded-tile border border-line bg-bg px-[18px] py-3 hover:border-accent";
@@ -85,7 +84,7 @@ export function GoalTile({ goal, headingLevel = "h3" }: { goal: Goal; headingLev
   const H = headingLevel;
   return (
     <li className={`${CARD} flex flex-col`}>
-      <p className="text-caption font-semibold uppercase tracking-[0.08em] text-accent">{goal.label}</p>
+      <p className="text-caption font-semibold text-accent">{goal.label}</p>
       <H className="mt-2 text-xl font-bold leading-tight">
         <Link href={guide.path} className="hover:text-accent hover:underline">
           {guide.title}
@@ -96,7 +95,7 @@ export function GoalTile({ goal, headingLevel = "h3" }: { goal: Goal; headingLev
 
       {best && (
         <div className="mt-5 border-t border-line pt-4">
-          <p className="text-caption font-semibold uppercase tracking-[0.06em] text-muted">Best supported</p>
+          <p className="text-caption font-semibold text-muted">Best supported</p>
           <p className="mt-1 text-sm">{best.subject}</p>
           <div className="mt-2">
             <RatingBadge level={best.level} measures="benefit" />
@@ -105,7 +104,7 @@ export function GoalTile({ goal, headingLevel = "h3" }: { goal: Goal; headingLev
       )}
       {worst && !same && (
         <div className="mt-4 border-t border-line pt-4">
-          <p className="text-caption font-semibold uppercase tracking-[0.06em] text-muted">Least supported</p>
+          <p className="text-caption font-semibold text-muted">Least supported</p>
           <p className="mt-1 text-sm">{worst.subject}</p>
           <div className="mt-2">
             <RatingBadge level={worst.level} measures="benefit" />
@@ -128,104 +127,6 @@ export function GoalTile({ goal, headingLevel = "h3" }: { goal: Goal; headingLev
   );
 }
 
-/** Short level names for the board on phones, where two ratings sit side by side. */
-const SHORT_LEVEL: Record<Level, string> = {
-  consistent: "Consistent",
-  mixed: "Mixed",
-  limited: "Limited",
-  preclinical: "Mostly animal",
-  none: "No human trials found",
-  unassessed: "Not yet assessed",
-};
-
-function BoardRating({ rating, label }: { rating: TopicRating; label: string }) {
-  const tone = levelTone(rating.level) === "warn" ? "text-warn" : "text-accent";
-  return (
-    <>
-      <span className="mb-1 block text-caption font-semibold uppercase tracking-[0.06em] text-muted md:hidden" data-md-skip>
-        {label}
-      </span>
-      <span className="flex flex-col gap-1 md:flex-row md:items-center md:gap-2">
-        <EvidenceMeter level={rating.level} size="xs" labelled={false} />
-        <span className={`text-sm font-semibold leading-snug ${tone} md:hidden`} data-md-skip>
-          {SHORT_LEVEL[rating.level]}
-        </span>
-        <span className={`hidden text-sm font-semibold leading-snug ${tone} md:inline`}>{LEVEL_LABEL[rating.level]}</span>
-      </span>
-      <span className="sr-only">: </span>
-      <span className="mt-1 block text-sm leading-snug text-soft">{rating.subject}</span>
-    </>
-  );
-}
-
-/** Goals shown on phones before "Show all". */
-const PHONE_ROWS = 6;
-
-/**
- * The home page's evidence board: one row per goal with its best AND least-supported option (never only the best),
- * linking to the ranked list. A table on wide screens; on phones each row is a small two-column block, and only the
- * first few show until "Show all" (all rows are in the HTML and markdown).
- */
-export function GoalBoard({ goals = GOALS }: { goals?: Goal[] }) {
-  const cell = "md:table-cell md:px-5 md:py-4 md:align-top";
-  return (
-    <PhoneMore label={`Show all ${goals.length} goals`}>
-      <div className="overflow-hidden rounded-card border border-line bg-card">
-        <table className="block w-full text-left md:table">
-          <thead className="hidden text-sm text-muted md:table-header-group">
-            <tr>
-              <th scope="col" className="w-[30%] px-5 pb-2 pt-4 font-medium">
-                Goal
-              </th>
-              <th scope="col" className="px-5 pb-2 pt-4 font-medium">
-                Best supported
-              </th>
-              <th scope="col" className="px-5 pb-2 pt-4 font-medium">
-                Least supported
-              </th>
-            </tr>
-          </thead>
-          <tbody className="block md:table-row-group">
-            {goals.map((g, i) => {
-              const guide = guideFor(g.guide);
-              const { ratings, best, worst, unassessed } = bestAndWorst(g);
-              const same = best && worst && best.level === worst.level;
-              const later = i >= PHONE_ROWS ? "max-md:[[data-js]_&]:hidden max-md:[[data-open]_&]:!grid" : "";
-              return (
-                <tr
-                  key={g.id}
-                  className={`grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line px-4 py-4 first:border-t-0 md:table-row md:p-0 md:first:border-t ${later}`}
-                >
-                  <th scope="row" className={`col-span-2 font-normal ${cell}`}>
-                    <span className="block text-caption font-semibold uppercase tracking-[0.08em] text-accent">{g.label}</span>
-                    <span className="sr-only">: </span>
-                    <Link href={guide.path} className="mt-0.5 inline-block font-semibold leading-snug hover:text-accent hover:underline">
-                      {guide.title}
-                    </Link>
-                    <span className="sr-only"> (</span>
-                    <span className="mt-0.5 hidden text-caption text-muted md:block">
-                      {ratings.length} options rated{unassessed > 0 ? `, ${unassessed} not yet assessed` : ""}
-                    </span>
-                    <span className="sr-only">)</span>
-                  </th>
-                  <td className={cell}>{best ? <BoardRating rating={best} label="Best" /> : null}</td>
-                  <td className={cell}>
-                    {worst && !same ? (
-                      <BoardRating rating={worst} label="Least" />
-                    ) : best ? (
-                      <span className="block text-sm text-soft">Every option is rated {LEVEL_LABEL[best.level].toLowerCase()}.</span>
-                    ) : null}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </PhoneMore>
-  );
-}
-
 /** Compact goal links without ratings (a lone "best" rating would cherry-pick). */
 export function GoalLinkGrid({ goals, className = "" }: { goals: Goal[]; className?: string }) {
   return (
@@ -235,7 +136,7 @@ export function GoalLinkGrid({ goals, className = "" }: { goals: Goal[]; classNa
         return (
           <li key={g.id}>
             <Link href={guide.path} className={TILE_LINK}>
-              <span className="text-caption font-semibold uppercase tracking-[0.08em] text-accent">{g.label}</span>
+              <span className="text-caption font-semibold text-accent">{g.label}</span>
               <span className="sr-only">: </span>
               <span className="font-medium">{guide.title}</span>
             </Link>
@@ -273,7 +174,7 @@ export function PeptideInGuides({ peptide }: { peptide: PeptideId }) {
       <h2 className="text-xl font-bold">Where {name} appears on this site</h2>
       {lists.length > 0 && (
         <>
-          <h3 className="mt-4 text-caption font-semibold uppercase tracking-[0.06em] text-muted">Ranked lists</h3>
+          <h3 className="mt-4 text-caption font-semibold text-muted">Ranked lists</h3>
           <ul className="mt-2 grid gap-3 sm:grid-cols-2">
             {lists.map((g) => (
               <li key={g.path}>
@@ -289,7 +190,7 @@ export function PeptideInGuides({ peptide }: { peptide: PeptideId }) {
       )}
       {topics.length > 0 && (
         <>
-          <h3 className="mt-6 text-caption font-semibold uppercase tracking-[0.06em] text-muted">Evidence pages</h3>
+          <h3 className="mt-6 text-caption font-semibold text-muted">Evidence pages</h3>
           <ul className="mt-2 flex flex-wrap gap-x-6">
             {topics.map((t) => (
               <li key={t}>
@@ -312,7 +213,7 @@ export function TopicGuides({ topic }: { topic: Topic }) {
   if (goals.length === 0 && profiles.length === 0) return null;
   return (
     <nav aria-label={`Guides that use the ${TOPIC_LABEL[topic].toLowerCase()} ratings`} className="mt-6 rounded-tile border border-line bg-card px-5 py-4">
-      <p className="text-caption font-semibold uppercase tracking-[0.06em] text-muted">Guides built on these ratings</p>
+      <p className="text-caption font-semibold text-muted">Guides built on these ratings</p>
       <ul className="mt-1 flex flex-wrap gap-x-6">
         {goals.map((g) => (
           <li key={g.id}>
@@ -338,6 +239,6 @@ export { GOALS };
 /** Small label above a guide page's title saying what kind of page it is. */
 export function PageKindLabel({ path }: { path: string }) {
   return (
-    <p className="mt-5 text-caption font-semibold uppercase tracking-[0.08em] text-accent">{KIND_LABEL[guideFor(path).kind]}</p>
+    <p className="mt-5 text-caption font-semibold text-accent">{KIND_LABEL[guideFor(path).kind]}</p>
   );
 }

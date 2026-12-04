@@ -21,7 +21,7 @@ export function FundingMix({ studies }: { studies: Study[] }) {
     .join("; ")}.`;
   return (
     <figure className="m-0">
-      <figcaption className="text-caption font-semibold uppercase tracking-[0.06em] text-muted">Who paid for the research?</figcaption>
+      <figcaption className="text-caption font-semibold text-muted">Who paid for the research?</figcaption>
       <div role="img" aria-label={text} data-md-text={text} className="mt-3 flex h-4 w-full overflow-hidden rounded-full border border-line">
         {counts
           .filter((c) => c.n)
@@ -107,7 +107,7 @@ export function StudySizes({ studies }: { studies: Study[] }) {
   const ticks = Array.from({ length: Math.log10(top) + 1 }, (_, i) => 10 ** i);
   return (
     <figure className="m-0">
-      <figcaption className="text-caption font-semibold uppercase tracking-[0.06em] text-muted">How many people were studied?</figcaption>
+      <figcaption className="text-caption font-semibold text-muted">How many people were studied?</figcaption>
       {singles.length > 0 && (
         <>
           <p className="mt-2 text-sm text-muted">Single human studies. The scale grows by ten at each mark, so bars look closer than they are.</p>

@@ -38,7 +38,7 @@ function SourceList({ sources }: { sources: Source[] }) {
 export default function LegalStatusPage() {
   const allSources = Object.values(SOURCES) as Source[];
   return (
-    <article className="relative mx-auto max-w-3xl">
+    <article className="relative mx-auto max-w-3xl lg:mx-0">
       <JsonLd
         data={{
           "@context": "https://schema.org",

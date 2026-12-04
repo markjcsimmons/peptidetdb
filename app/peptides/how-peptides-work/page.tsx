@@ -52,7 +52,7 @@ const MARKERS: { name: string; note: string; col: string; tone: Tone }[] = [
 
 export default function HowPeptidesWorkPage() {
   return (
-    <article className="mx-auto max-w-[880px]">
+    <article className="mx-auto max-w-[880px] lg:mx-0">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -140,7 +140,7 @@ export default function HowPeptidesWorkPage() {
           <DigestionDiagram />
         </div>
         <div className="mt-5 rounded-card border border-line bg-card p-6">
-          <p className="mb-1.5 text-caption font-semibold uppercase tracking-[0.06em] text-muted">
+          <p className="mb-1.5 text-caption font-semibold text-muted">
             An example of how the first question gets blurred
           </p>
           <p className="text-base text-soft">
