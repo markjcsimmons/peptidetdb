@@ -170,7 +170,7 @@ export function HeroSearch() {
         name="q"
         type="search"
         autoComplete="off"
-        placeholder="Peptide, goal or product"
+        placeholder="Peptide or goal"
         className="min-h-12 min-w-0 flex-1 bg-transparent text-lg placeholder:text-muted focus-visible:outline-none"
       />
       <button type="submit" className="inline-flex min-h-12 items-center rounded-tile bg-accent px-4 font-semibold text-on-accent hover:opacity-90 sm:px-5">

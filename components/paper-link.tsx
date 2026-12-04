@@ -7,7 +7,7 @@ type Props = {
   /** Which identifier to link to. Defaults to PubMed. */
   via?: "pubmed" | "pmc" | "doi";
   className?: string;
-  /** Link text. Defaults to the identifier itself, e.g. "PubMed 26353786". */
+  /** Link text. Bare citations ("Tewari 2026") are drawn as small chips. Defaults to the identifier itself, e.g. "PubMed 26353786". */
   children?: ReactNode;
 };
 
@@ -15,7 +15,10 @@ type Props = {
  * Every citation link on the site goes through this, so the identifier comes from the one
  * registry (checked against PubMed by scripts/audit-studies.ts) instead of being pasted by hand.
  */
-export function PaperLink({ id, via = "pubmed", className = "link", children }: Props) {
+/** "Tewari 2026": a bare citation, as opposed to a phrase of the sentence that is linked. */
+const CITATION = /^[^\s\d][^\d]{1,40} (19|20)\d\d$/;
+
+export function PaperLink({ id, via = "pubmed", className, children }: Props) {
   const s = STUDY_BY_ID.get(id);
   if (!s) throw new Error(`PaperLink: no study "${id}" in lib/studies.ts`);
 
@@ -35,7 +38,7 @@ export function PaperLink({ id, via = "pubmed", className = "link", children }: 
   }
 
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className ?? (typeof children === "string" && CITATION.test(children.trim()) ? "cite" : "link")}>
       {children ?? label}
     </a>
   );

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Waffle } from "@/components/waffle";
 import { shortCite, type Study } from "@/lib/studies";
 import { FUNDING_LABEL, SIZE, fundingType, type FundingType } from "@/lib/study-meta";
 
@@ -20,28 +21,13 @@ export function FundingMix({ studies }: { studies: Study[] }) {
     .map((c) => `${FUNDING_LABEL[c.key].toLowerCase()}: ${c.n}`)
     .join("; ")}.`;
   return (
-    <figure className="m-0">
-      <figcaption className="text-caption font-semibold text-muted">Who paid for the research?</figcaption>
-      <div role="img" aria-label={text} data-md-text={text} className="mt-3 flex h-4 w-full overflow-hidden rounded-full border border-line">
-        {counts
-          .filter((c) => c.n)
-          .map((c) => (
-            <span key={c.key} title={`${FUNDING_LABEL[c.key]}: ${c.n}`} style={{ width: `${(c.n / studies.length) * 100}%`, background: c.fill }} />
-          ))}
-      </div>
-      <ul data-md-skip className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-soft">
-        {counts.map((c) => (
-          <li key={c.key} className={`flex items-center gap-2 ${c.n === 0 ? "text-muted" : ""}`}>
-            <span aria-hidden className="inline-block h-3 w-3 shrink-0 rounded-sm border border-line" style={{ background: c.fill }} />
-            {FUNDING_LABEL[c.key]} <span className="font-semibold text-fg">{c.n}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-2 text-sm text-muted">
+    <div>
+      <Waffle title="Who paid for the research?" text={text} groups={counts.map((c) => ({ ...c, label: FUNDING_LABEL[c.key] }))} />
+      <p className="mt-3 text-sm text-muted">
         Read from each record&rsquo;s funding and conflict-of-interest statements. Industry funding does not make a result
         wrong, but it is worth knowing.
       </p>
-    </figure>
+    </div>
   );
 }
 
@@ -76,7 +62,7 @@ export function KeyNumbers({ studies }: { studies: Study[] }) {
       {tiles.map((t) => (
         <div key={t.label} className="border-t border-line pt-3">
           <dt className="sr-only">{t.label}</dt>
-          <dd className="text-3xl leading-tight">{t.value}</dd>
+          <dd className="text-4xl font-extrabold leading-tight tracking-[-0.03em]">{t.value}</dd>
           <dd className="mt-1 text-sm leading-snug text-muted">
             {t.href ? (
               <Link href={t.href} className="hover:text-accent hover:underline">
@@ -107,7 +93,7 @@ export function StudySizes({ studies }: { studies: Study[] }) {
   const ticks = Array.from({ length: Math.log10(top) + 1 }, (_, i) => 10 ** i);
   return (
     <figure className="m-0">
-      <figcaption className="text-caption font-semibold text-muted">How many people were studied?</figcaption>
+      <figcaption className="text-sm font-bold">How many people were studied?</figcaption>
       {singles.length > 0 && (
         <>
           <p className="mt-2 text-sm text-muted">Single human studies. The scale grows by ten at each mark, so bars look closer than they are.</p>

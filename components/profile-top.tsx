@@ -2,26 +2,51 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { PROFILE_FACTS } from "@/lib/profiles";
 import { STUDIES, TOPIC_LABEL } from "@/lib/studies";
+import { SIZE } from "@/lib/study-meta";
+import { LEVEL_LABEL, type Level } from "@/lib/topics";
+import { PEPTIDE_STATUS, STATUS_LABEL } from "@/lib/peptide-status";
+import { tierOf } from "@/lib/evidence-tier";
 import { formatDate } from "@/lib/format";
-import { RatingBadge } from "@/components/evidence-meter";
+import { LEVEL_ORDER, RatingBadge } from "@/components/evidence-meter";
+import { EvidenceDot } from "@/components/evidence-dots";
 import { FundingMix } from "@/components/evidence-charts";
 import { HumanEvidence } from "@/components/human-evidence";
-import { PageKindLabel } from "@/components/guide-links";
-import { CARD } from "@/components/ui";
+import { KIND_LABEL, guideFor } from "@/lib/guides";
+import { CARD, Eyebrow } from "@/components/ui";
+import { PageContents } from "@/components/page-contents";
 import { PhoneClamp } from "@/components/phone-clamp";
-import { StatusChip, rating, withTerms } from "@/components/profile-facts";
+import { rating, withTerms } from "@/components/profile-facts";
 import { ROUTE_LABEL } from "@/components/ranked-list";
-import { RouteIcon } from "@/components/route-icon";
 import { StudyMix } from "@/components/study-mix";
 import { StudyTimeline } from "@/components/study-timeline";
 
-const ROW = "border-b border-line py-3 first:pt-0 last:border-b-0 last:pb-0";
-const DT = "text-sm text-muted";
+const PILL = "inline-flex items-center gap-2.5 rounded-full border border-line bg-bg px-4 py-2 text-sm font-semibold leading-snug text-soft";
+const ROW = "border-t border-line-soft py-4";
+const AREA = "block font-mono text-xs font-medium uppercase tracking-[0.06em] text-muted";
+
+/** Every rating this peptide has, as a range from the weakest to the strongest: never only the best one. */
+function EvidenceRange({ levels }: { levels: Level[] }) {
+  const sorted = levels.filter((l) => l !== "unassessed").sort((a, b) => LEVEL_ORDER.indexOf(b) - LEVEL_ORDER.indexOf(a));
+  if (!sorted.length) return null;
+  const ends = [...new Set([sorted[0], sorted[sorted.length - 1]])];
+  const text = ends.map((l, i) => LEVEL_LABEL[l].toLowerCase()).join(" to ");
+  return (
+    <li className={`${PILL} !text-fg`}>
+      <span aria-hidden className="flex gap-1">
+        {ends.map((l) => (
+          <EvidenceDot key={l} tier={tierOf(l)!} size="lg" />
+        ))}
+      </span>
+      {/* "By use", because a profile can have human studies and still have uses with no trial. */}
+      By use: {text}
+    </li>
+  );
+}
 
 /**
- * The top of every peptide profile, always in the same order: the short answer beside the key facts, how many people
- * the human evidence rests on, then each rating and the studies behind it. `children` is the short answer's text;
- * everything else comes from lib/profiles.ts and the registries.
+ * The top of every peptide profile, always in the same order: name, evidence range, short answer and key numbers, then
+ * how many people the human evidence rests on, each rating, and the studies behind them. `children` is the short
+ * answer's text; everything else comes from lib/profiles.ts and the registries.
  */
 export function ProfileTop({
   path,
@@ -40,98 +65,114 @@ export function ProfileTop({
   if (!f) throw new Error(`lib/profiles.ts: no facts for ${path}`);
   const studies = STUDIES.filter((s) => s.peptides.includes(f.peptide));
   const safety = f.safety ? rating("safety", f.safety) : undefined;
+  const [big, rest] = title.split(": ");
+  const { study } = f.human;
+  const pooled = study && !STUDIES.find((s) => s.id === study)?.kind.startsWith("human");
+  const controlled = studies.filter((s) => s.kind === "human-controlled").length;
 
   return (
     <>
-      <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <Link href="/peptides" className="link">
-          What are peptides?
-        </Link>{" "}
-        / {name}
-      </nav>
-      <PageKindLabel path={path} />
-      <div className="mt-2 grid grid-cols-1 gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div>
-          <h1 className="text-4xl font-bold sm:text-5xl [text-wrap:balance]">{title}</h1>
-          <h2 id="short-answer" className="sr-only">
-            Short answer
-          </h2>
-          <div className="mt-5">
-            <PhoneClamp fade="from-bg">
-              <p className="max-w-prose text-lg [text-wrap:pretty]">
-                {children}
+      <div className="band -mt-8 border-b border-line bg-card pb-12 pt-5 sm:-mt-10 lg:pb-14">
+        <nav aria-label="Breadcrumb" className="text-sm text-muted">
+          <Link href="/peptides" className="link">
+            What are peptides?
+          </Link>{" "}
+          / {name}
+        </nav>
+        <div className="mt-7 grid grid-cols-1 gap-x-12 gap-y-9 md:grid-cols-[minmax(0,1fr)_18rem] lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <div>
+            <Eyebrow>
+              {KIND_LABEL[guideFor(path).kind]} · Reviewed {formatDate(reviewed)}
+            </Eyebrow>
+            <h1 className="mt-4 font-bold">
+              <span className="block text-name tracking-[-0.04em]">{big}</span>
+              {rest && (
+                <>
+                  <span className="sr-only">: </span>
+                  <span className="mt-2 block text-2xl font-semibold tracking-[-0.015em] text-muted first-letter:uppercase sm:text-3xl">{rest}</span>
+                </>
+              )}
+            </h1>
+            <ul aria-label="At a glance" className="mt-6 flex flex-wrap gap-2">
+              <EvidenceRange levels={f.ratings.map(([t, subject]) => rating(t, subject).level)} />
+              <li className={PILL}>{STATUS_LABEL[PEPTIDE_STATUS[f.peptide].kind]}</li>
+              {f.routes?.length ? <li className={PILL}>{f.routes.map((r) => ROUTE_LABEL[r]).join(" · ")}</li> : null}
+            </ul>
+            <section aria-labelledby="short-answer" className="mt-8 border-t-2 border-fg pt-5">
+              <h2 id="short-answer" className="sr-only">
+                Short answer
+              </h2>
+              <p aria-hidden className="font-mono text-caption font-medium uppercase tracking-[0.07em] text-muted">
+                Short answer
               </p>
-            </PhoneClamp>
-          </div>
-          <HumanEvidence facts={f} />
-        </div>
-        <section aria-labelledby="facts" className={`${CARD} self-start`}>
-          <h2 id="facts" className="sr-only">
-            Quick facts
-          </h2>
-          <dl className="gap-x-10 md:max-lg:-mt-3 md:max-lg:columns-2 md:max-lg:[&>div]:!pt-3 [&>div]:break-inside-avoid">
-            <div className={ROW}>
-              <dt className={DT}>What it is</dt>
-              <dd>{f.what}</dd>
-            </div>
-            {f.routes?.length ? (
-              <div className={ROW}>
-                <dt className={DT}>Forms discussed here</dt>
-                <dd className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-                  {f.routes.map((r) => (
-                    <span key={r} className="inline-flex items-center gap-1.5">
-                      <RouteIcon route={r} />
-                      {ROUTE_LABEL[r]}
-                    </span>
-                  ))}
-                </dd>
+              <div className="mt-2">
+                <PhoneClamp fade="from-card">
+                  <p className="max-w-[58ch] text-xl leading-relaxed [text-wrap:pretty]">{children}</p>
+                </PhoneClamp>
               </div>
-            ) : null}
-            <div className={ROW}>
-              <dt className={DT}>US status (as of {formatDate(reviewed)})</dt>
-              <dd className="mt-1 text-sm text-soft">
-                <span className="mb-1.5 block">
-                  <StatusChip peptide={f.peptide} />
-                  <span className="sr-only">. </span>
-                </span>
+            </section>
+          </div>
+          <section aria-labelledby="numbers" className="self-start rounded-panel bg-band p-6 text-white lg:p-7">
+            <h2 id="numbers" className="font-mono text-caption !font-medium uppercase !tracking-[0.07em] text-band-accent">
+              By the numbers
+            </h2>
+            <ul className="mt-4 grid grid-cols-2 gap-x-5 gap-y-5">
+              {study !== undefined && (
+                <Stat wide n={study ? SIZE[study].people : 0}>
+                  {study ? (pooled ? "people in all the human studies" : "people in the largest human study") : "human trials found in our searches"}
+                </Stat>
+              )}
+              {study !== null && <Stat n={controlled}>controlled human {controlled === 1 ? "trial" : "trials"} summarised</Stat>}
+              <Stat n={studies.length}>studies summarised, of every kind</Stat>
+            </ul>
+            <div className="mt-6 border-t border-band-line pt-5 text-sm leading-relaxed text-band-soft">
+              <p className="mb-4 text-white">{f.what}</p>
+              <p className="inline-block rounded-md bg-sand px-2 py-1 font-mono text-xs font-semibold text-[color:var(--band)]">
+                US status, {formatDate(reviewed)}
+              </p>
+              <p className="mt-2.5">
                 {withTerms(f.status)}{" "}
-                <Link href="/peptides/legal-status" className="link">
+                <Link href="/peptides/legal-status" className="font-semibold text-white underline underline-offset-4">
                   Dated sources
                 </Link>
-              </dd>
+              </p>
             </div>
-            <div className={ROW}>
-              <dt className={DT}>Last reviewed</dt>
-              <dd>{formatDate(reviewed)}</dd>
-            </div>
-          </dl>
-        </section>
+          </section>
+        </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section aria-labelledby="ratings" className={CARD}>
-          <h2 id="ratings" className="text-2xl font-bold">
+      <HumanEvidence facts={f} name={name} />
+
+      <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(25rem,100%),1fr))] items-start gap-5">
+        <section aria-labelledby="ratings" className={`${CARD} sm:!p-8`}>
+          <h2 id="ratings" className="text-3xl font-bold">
             How each use is rated
           </h2>
           <ul className="mt-4">
-            {f.ratings.map(([topic, subject]) => (
-              <li key={`${topic}-${subject}`} className={`${ROW} first:pt-3`}>
-                <span className="block text-sm text-muted">{TOPIC_LABEL[topic]}</span>
-                <span className="sr-only">: </span>
-                <Link href={`/science/topics/${topic}`} className="link">
-                  {subject}
-                </Link>
-                <div className="mt-2">
-                  <RatingBadge level={rating(topic, subject).level} measures="benefit" />
-                </div>
-              </li>
-            ))}
+            {f.ratings.map(([topic, subject]) => {
+              const { level } = rating(topic, subject);
+              const tier = tierOf(level);
+              return (
+                <li key={`${topic}-${subject}`} className="border-t border-line-soft">
+                  <Link href={`/science/topics/${topic}`} className="group block py-4">
+                    <span className={AREA}>{TOPIC_LABEL[topic]}</span>
+                    <span className="sr-only">: </span>
+                    <span className="mt-1.5 block text-lg font-bold leading-snug group-hover:text-accent group-hover:underline">{subject}</span>
+                    <span className="sr-only">: </span>
+                    <span className="mt-2 flex items-center gap-2.5 text-sm font-semibold text-soft">
+                      {tier && <EvidenceDot tier={tier} />}
+                      {LEVEL_LABEL[level]}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
             {safety && (
-              <li className={ROW}>
-                <span className="block text-sm text-muted">Safety</span>
-                <div className="mt-2 flex flex-wrap items-center gap-3">
+              <li className={`${ROW} pb-0`}>
+                <span className={AREA}>Safety</span>
+                <div className="mt-1 flex flex-wrap items-center gap-x-4">
                   <RatingBadge level={safety.level} measures="safety" />
-                  <Link href="/science/topics/safety" className="link">
+                  <Link href="/science/topics/safety" className="link-solo text-sm font-semibold">
                     Safety evidence
                   </Link>
                 </div>
@@ -139,11 +180,11 @@ export function ProfileTop({
             )}
           </ul>
         </section>
-        <section aria-labelledby="mix" className={CARD}>
-          <h2 id="mix" className="text-2xl font-bold">
+        <section aria-labelledby="mix" className={`${CARD} sm:!p-8`}>
+          <h2 id="mix" className="text-3xl font-bold">
             The {studies.length} studies we summarised
           </h2>
-          <div className="mt-6 space-y-8">
+          <div className="mt-6 space-y-9">
             <StudyMix studies={studies} title="What kind of studies they are" />
             <StudyTimeline studies={studies} />
             <FundingMix studies={studies} />
@@ -151,5 +192,24 @@ export function ProfileTop({
         </section>
       </div>
     </>
+  );
+}
+
+function Stat({ n, wide = false, children }: { n: number; wide?: boolean; children: ReactNode }) {
+  return (
+    <li className={wide ? "col-span-2 border-b border-band-line pb-5" : ""}>
+      <span className={`block font-extrabold leading-none tracking-[-0.04em] ${wide ? "text-name" : "text-4xl"}`}>{n.toLocaleString("en-US")}</span>{" "}
+      <span className="mt-1.5 block text-sm leading-snug text-band-soft">{children}</span>
+    </li>
+  );
+}
+
+/** The rest of a profile: its own sections, with "On this page" beside them (above them on phones). */
+export function ProfileBody({ children }: { children: ReactNode }) {
+  return (
+    <div data-contents className="mt-16 grid grid-cols-1 gap-x-12 md:grid-cols-[11rem_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)]">
+      <PageContents side />
+      <div className="max-w-[45rem] text-lg leading-[1.7] [&>section:first-child]:mt-0">{children}</div>
+    </div>
   );
 }

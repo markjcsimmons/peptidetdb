@@ -17,8 +17,11 @@ const slug = (s: string) =>
  * the box is rendered before the headings are read, so it never shifts the page. Shown as a sticky sidebar in the
  * right-hand margin on wide screens and as a collapsible box elsewhere. Place it inside an
  * `<article className="relative …">`. UI only: skipped in the markdown versions.
+ *
+ * `side` (peptide profiles, through ProfileBody) is a plain list beside the text: it does not follow the reader, and it
+ * lists only the headings inside the nearest `[data-contents]`.
  */
-export function PageContents() {
+export function PageContents({ side = false }: { side?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [headings, setHeadings] = useState<Heading[]>([]);
   const [active, setActive] = useState("");
@@ -40,7 +43,7 @@ export function PageContents() {
   }, []);
 
   useEffect(() => {
-    const article = ref.current?.closest("article");
+    const article = ref.current?.closest("[data-contents], article");
     if (!article) return;
     const els = [...article.querySelectorAll("h2")].filter((h) => !h.closest("[data-md-skip]") && !h.classList.contains("sr-only") && h.textContent?.trim());
     const used = new Set<string>();
@@ -85,6 +88,31 @@ export function PageContents() {
       ))}
     </ol>
   );
+
+  if (side) {
+    return (
+      <div ref={ref} data-md-skip data-noprint className="mb-8">
+        <nav aria-label="On this page">
+          <p className="mb-2 font-mono text-caption font-medium uppercase tracking-[0.07em] text-muted">On this page</p>
+          <ol className="max-md:columns-2 max-md:gap-x-4">
+            {headings.map((h) => (
+              <li key={h.id} className="break-inside-avoid">
+                <a
+                  href={`#${h.id}`}
+                  aria-current={active === h.id ? "location" : undefined}
+                  className={`flex min-h-11 items-center border-l-2 py-1 pl-3.5 text-sm leading-snug hover:text-accent ${
+                    active === h.id ? "border-accent font-semibold text-fg" : "border-line text-soft"
+                  }`}
+                >
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+    );
+  }
 
   return (
     <div ref={ref} data-md-skip data-noprint data-page-contents>

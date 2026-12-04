@@ -7,8 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 import { StudyCard } from "@/components/study-parts";
 import { STUDIES } from "@/lib/studies";
 import { PeptideInGuides } from "@/components/guide-links";
-import { PageContents } from "@/components/page-contents";
-import { ProfileTop } from "@/components/profile-top";
+import { ProfileBody, ProfileTop } from "@/components/profile-top";
 
 export const metadata: Metadata = {
   title: "Selank: what the studies show",
@@ -71,8 +70,7 @@ export default function SelankPage() {
         treatment. Much of the rest of the literature we found is in rodents. It is not an approved drug.
       </ProfileTop>
 
-      <div className="relative mx-auto mt-14 max-w-3xl lg:mx-0">
-      <PageContents />
+      <ProfileBody>
 
       <section className="mt-14">
         <h2 className="text-3xl font-bold">What the human studies show</h2>
@@ -157,7 +155,7 @@ export default function SelankPage() {
       <p className="mt-10 text-sm text-muted">
         {SITE.disclaimer} Last reviewed {formatDate(REVIEWED)}.
       </p>
-      </div>
+      </ProfileBody>
     </article>
   );
 }

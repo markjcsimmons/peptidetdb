@@ -36,7 +36,7 @@ export function StudyTimeline({ studies }: { studies: Study[] }) {
 
   return (
     <figure className="m-0">
-      <figcaption className="text-caption font-semibold text-muted">When they were published</figcaption>
+      <figcaption className="text-sm font-bold">When they were published</figcaption>
       <div role="img" aria-label={text} data-md-text={text} className="mt-3">
         <div className="relative mx-1" style={{ height }} aria-hidden>
           {[...byYear.entries()].map(([year, list]) =>
@@ -65,7 +65,7 @@ export function StudyTimeline({ studies }: { studies: Study[] }) {
           {ticks.map((y) => (
             <span
               key={y}
-              className="absolute top-1 text-caption text-muted"
+              className="absolute top-1 font-mono text-xs text-muted"
               // The end labels stay inside the chart instead of hanging over its edges.
               style={{ left: `${pct(y)}%`, transform: `translateX(-${pct(y)}%)` }}
             >

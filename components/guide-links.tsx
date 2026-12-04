@@ -12,7 +12,7 @@ import {
   relatedGoals,
   type Goal,
 } from "@/lib/guides";
-import { CARD } from "@/components/ui";
+import { CARD, Eyebrow } from "@/components/ui";
 import { EvidenceDots } from "@/components/evidence-dots";
 import { LEVEL_ORDER, RatingBadge } from "@/components/evidence-meter";
 
@@ -209,6 +209,6 @@ export { GOALS };
 /** Small label above a guide page's title saying what kind of page it is. */
 export function PageKindLabel({ path }: { path: string }) {
   return (
-    <p className="mt-5 text-caption font-semibold text-accent">{KIND_LABEL[guideFor(path).kind]}</p>
+    <Eyebrow className="mt-5 text-accent">{KIND_LABEL[guideFor(path).kind]}</Eyebrow>
   );
 }

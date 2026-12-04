@@ -11,7 +11,7 @@ const PILL: Record<Tone, string> = {
 
 /** Small uppercase label above a heading. */
 export function Eyebrow({ children, className = "text-accent" }: { children: ReactNode; className?: string }) {
-  return <p className={`font-mono text-caption font-medium uppercase tracking-[0.07em] ${className}`}>{children}</p>;
+  return <p className={`font-mono text-xs font-medium uppercase tracking-[0.02em] sm:text-caption sm:tracking-[0.07em] ${className}`}>{children}</p>;
 }
 
 /** A dated caution: "Status checked November 18, 2026". */

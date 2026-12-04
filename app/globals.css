@@ -178,6 +178,24 @@ body {
   text-decoration-color: currentColor;
 }
 
+/* A citation in running text: a small chip. */
+.cite {
+  border-radius: 5px;
+  padding: 0.1em 0.4em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8em;
+  font-weight: 600;
+  text-decoration: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.cite:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
 /* A link that stands alone on its own line: gets a 44px-tall hit area instead of a text-height one. */
 .link-solo {
   display: inline-flex;
