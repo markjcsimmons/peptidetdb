@@ -18,19 +18,13 @@ export const LEVEL_FILL: Record<Level, number> = {
   unassessed: 0,
 };
 
-/** Amber for "mostly animal" and below, green for human evidence. Never the only signal: text follows. */
-export const levelTone = (level: Level): "accent" | "warn" =>
-  level === "preclinical" || level === "none" || level === "unassessed" ? "warn" : "accent";
-
-const METER_SIZE = { xs: { w: 16, h: 6, gap: "gap-0.5" }, sm: { w: 26, h: 8, gap: "gap-1" }, md: { w: 32, h: 10, gap: "gap-1" } };
+const METER_SIZE = { xs: "w-3", sm: "w-4", md: "w-6" };
 
 export function EvidenceMeter({ level, size = "md", labelled = true }: { level: Level; size?: "xs" | "sm" | "md"; labelled?: boolean }) {
   const fill = LEVEL_FILL[level];
-  const color = levelTone(level) === "warn" ? "var(--warn)" : "var(--accent)";
-  const { w, h, gap } = METER_SIZE[size];
   return (
     <span
-      className={`flex shrink-0 ${gap}`}
+      className="flex shrink-0 gap-[3px]"
       role={labelled ? "img" : undefined}
       aria-label={labelled ? `Evidence level ${fill} of 5: ${LEVEL_LABEL[level]}` : undefined}
       aria-hidden={labelled ? undefined : true}
@@ -39,12 +33,9 @@ export function EvidenceMeter({ level, size = "md", labelled = true }: { level: 
       {Array.from({ length: 5 }, (_, i) => (
         <span
           key={i}
-          className="rounded-sm"
-          style={
-            i === 4
-              ? { width: w, height: h, border: "1.5px dashed var(--track)", boxSizing: "border-box" }
-              : { width: w, height: h, background: i < fill ? color : "var(--track)" }
-          }
+          className={`h-1.5 rounded-full ${METER_SIZE[size]} ${
+            i === 4 ? "border border-dashed border-track" : i < fill ? "bg-accent" : "bg-line"
+          }`}
         />
       ))}
     </span>
@@ -83,11 +74,9 @@ export function RatingBadge({ level, measures }: { level: Level; measures: Topic
     );
   }
   return (
-    <span className="flex flex-col gap-1.5" title={LEVEL_HINT[level]}>
+    <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1" title={LEVEL_HINT[level]}>
       <EvidenceMeter level={level} />
-      <span className={`text-sm font-semibold ${levelTone(level) === "warn" ? "text-warn" : "text-accent"}`}>
-        {LEVEL_LABEL[level]}
-      </span>
+      <span className="text-sm font-medium">{LEVEL_LABEL[level]}</span>
     </span>
   );
 }

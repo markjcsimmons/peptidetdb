@@ -70,11 +70,11 @@ export default function MarineVsBovinePage() {
         / Marine vs bovine collagen
       </nav>
       <PageKindLabel path="/peptides/marine-vs-bovine-collagen" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Marine vs bovine collagen: what the studies show</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Marine vs bovine collagen: what the studies show</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           We found no human trial that compares marine and bovine collagen peptides head to head, so no one can say from
           the studies which is better. Fish-derived collagen peptides have been tested against placebo in several trials
           (below). One meta-analysis found the skin hydration effect varied by collagen source, but its abstract does not
@@ -86,7 +86,7 @@ export default function MarineVsBovinePage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What we looked for</h2>
+        <h2 className="text-3xl font-bold">What we looked for</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           We searched PubMed for randomised trials comparing fish or marine collagen with bovine or porcine collagen. The
           title search returned five papers, all laboratory or materials studies (bioinks, membranes, thermal
@@ -105,7 +105,7 @@ export default function MarineVsBovinePage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Claims we could not check</h2>
+        <h2 className="text-3xl font-bold">Claims we could not check</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">&ldquo;Marine collagen is absorbed better.&rdquo;</strong> No human absorption
@@ -127,7 +127,7 @@ export default function MarineVsBovinePage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Randomised trials of oral marine collagen</h2>
+        <h2 className="text-3xl font-bold">Randomised trials of oral marine collagen</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           These are the placebo-controlled human trials of fish-derived collagen peptides we have summarised. Several are
           small, so check each study&rsquo;s sample size and funding statement. Open each for what it cannot show, and see{" "}
@@ -144,7 +144,7 @@ export default function MarineVsBovinePage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The allergy difference</h2>
+        <h2 className="text-3xl font-bold">The allergy difference</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           Fish collagen is a known fish allergen. A case report describes{" "}
           <PaperLink id="ueno-2020" via="pmc">
@@ -163,7 +163,7 @@ export default function MarineVsBovinePage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

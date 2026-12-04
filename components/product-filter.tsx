@@ -42,7 +42,7 @@ export function ProductFilter({ rows, label }: { rows: FilterRow[]; label: strin
           </p>
         </div>
       )}
-      <ul className="mt-4 divide-y divide-line border-y border-line">
+      <ul className="mt-4 divide-y divide-line rounded-card border border-line bg-card px-5">
         {rows.map((r) => (
           <li key={r.id} hidden={!shown.includes(r)} className="py-6">
             {r.node}

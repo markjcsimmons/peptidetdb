@@ -2,7 +2,7 @@ import { LEVEL_LABEL, TOPICS, type Level } from "@/lib/topics";
 import { TOPIC_LABEL } from "@/lib/studies";
 import { SHEETS_PAGE, result, type ClaimArea, type ProductGrade } from "@/lib/grades";
 import { CLAIM_EVIDENCE, INGREDIENT_LABEL, PRODUCT_FACTS, PRODUCT_URL } from "@/lib/product-match";
-import { EvidenceMeter, levelTone } from "@/components/evidence-meter";
+import { EvidenceMeter } from "@/components/evidence-meter";
 import { BandName } from "@/components/product-grades";
 import { hasLotReport } from "@/lib/product-finder";
 import { WIDE_COLUMNS } from "@/components/product-columns";
@@ -87,7 +87,7 @@ function ClaimLine({ c }: { c: Claim }) {
         >
           <EvidenceMeter level={c.level} size="xs" labelled={false} />
           <span
-            className={`whitespace-nowrap font-semibold group-hover:underline ${levelTone(c.level) === "warn" ? "text-warn" : "text-accent"}`}
+            className="whitespace-nowrap font-medium group-hover:underline"
           >
             <span aria-hidden data-md-skip>
               {SHORT[c.level]}
@@ -168,9 +168,9 @@ export function ProductRow({ g, areas, wide = false }: { g: ProductGrade; areas:
         }`}
       >
         <span className="sr-only">Documentation grade: </span>
-        <span className="whitespace-nowrap font-heading text-3xl leading-none tabular-nums">
+        <span className="whitespace-nowrap text-3xl leading-none tabular-nums">
           {r.total}
-          <span className="text-sm text-muted [font-family:var(--font-body)]">/100</span>
+          <span className="text-sm text-muted">/100</span>
         </span>{" "}
         <BandName band={r.band} />
       </div>

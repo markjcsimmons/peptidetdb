@@ -68,11 +68,11 @@ export default function CollagenSideEffectsPage() {
         / Collagen peptide side effects
       </nav>
       <PageKindLabel path="/peptides/collagen-peptides-side-effects" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Collagen peptide side effects: what is known</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Collagen peptide side effects: what is known</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           In randomised trials, oral collagen peptides were generally well tolerated, with few adverse events reported.
           The main documented risk is allergy: fish collagen can trigger reactions, including anaphylaxis, in people with
           fish allergy. The evidence for safety is thinner than it sounds, because the trials were built to measure
@@ -83,7 +83,7 @@ export default function CollagenSideEffectsPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What the trials report</h2>
+        <h2 className="text-3xl font-bold">What the trials report</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           A 2026 systematic review of 25 randomised trials of oral hydrolysed collagen, mostly in healthy volunteers,
           found it{" "}
@@ -100,7 +100,7 @@ export default function CollagenSideEffectsPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Fish allergy</h2>
+        <h2 className="text-3xl font-bold">Fish allergy</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           A case report describes a 9-year-old with fish allergy who had anaphylaxis after eating two gummy tablets, and a
           supervised challenge test showed the{" "}
@@ -122,7 +122,7 @@ export default function CollagenSideEffectsPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What is not covered</h2>
+        <h2 className="text-3xl font-bold">What is not covered</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>Contaminants such as heavy metals. We found no study of them in collagen products, which is why checking a lab report matters (see below).</li>
           <li>Interactions with medicines, pregnancy and breastfeeding, and use in children or people with kidney or liver disease.</li>
@@ -147,7 +147,7 @@ export default function CollagenSideEffectsPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

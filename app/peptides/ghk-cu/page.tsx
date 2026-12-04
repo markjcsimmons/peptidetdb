@@ -84,7 +84,7 @@ export default function GhkCuPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What it is</h2>
+        <h2 className="text-3xl font-bold">What it is</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           GHK is the tripeptide glycyl-L-histidyl-L-lysine; GHK-Cu is its copper-bound form. A 2015 review describes GHK as{" "}
           <PaperLink id="pickart-2015" via="pmc">
@@ -103,7 +103,7 @@ export default function GhkCuPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What the studies show</h2>
+        <h2 className="text-3xl font-bold">What the studies show</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-3 pl-6 text-soft">
           <li>
             <strong className="text-fg">Skin after laser resurfacing (2006).</strong> In 13 patients who completed a randomised
@@ -187,7 +187,7 @@ export default function GhkCuPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Safety</h2>
+        <h2 className="text-3xl font-bold">Safety</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           We found no human safety study of injected GHK-Cu. Sports-medicine reviews say rigorous human safety data are scarce
           for the unapproved peptides sold for recovery, a group that includes GHK-Cu (
@@ -207,7 +207,7 @@ export default function GhkCuPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Legal status</h2>
+        <h2 className="text-3xl font-bold">Legal status</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           FDA&rsquo;s compounding page (current as of 22 April 2026 when we read it) lists{" "}
           <a
@@ -228,7 +228,7 @@ export default function GhkCuPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Studies behind this page</h2>
+        <h2 className="text-3xl font-bold">Studies behind this page</h2>
         <div className="mt-6 grid gap-5">
           {studies.map((s) => (
             <StudyCard key={s.id} study={s} />
@@ -237,7 +237,7 @@ export default function GhkCuPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

@@ -14,20 +14,20 @@ export const OG_SIZE = { width: 1200, height: 630 };
 
 const C = {
   bg: "#ffffff",
-  fg: "#0e1433",
-  soft: "#2b3258",
-  muted: "#4f5778",
-  line: "#d3d8ee",
-  track: "#c6cdea",
-  accent: "#14248a",
-  warn: "#8f5409",
+  fg: "#13232a",
+  soft: "#34474e",
+  muted: "#56686e",
+  line: "#dde5e6",
+  track: "#c5d1d3",
+  accent: "#0f5562",
+  warn: "#835411",
   card: "#ffffff",
 };
 
 const FILL: Record<string, string> = {
   pooled: C.accent,
-  controlled: "#6577d6",
-  uncontrolled: "#b3bdf0",
+  controlled: "#5f9aa3",
+  uncontrolled: "#b4d0d4",
   review: C.track,
   lab: C.warn,
 };
@@ -43,7 +43,7 @@ const SPREAD: { level: Level; short: string }[] = [
 function Spread({ ratings }: { ratings: TopicRating[] }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      <div style={{ fontSize: 22, fontWeight: 700, letterSpacing: 2, color: C.muted, textTransform: "uppercase" }}>
+      <div style={{ fontSize: 22, fontWeight: 700, color: C.muted }}>
         {`${ratings.length} options rated`}
       </div>
       {SPREAD.map((s) => {
@@ -79,7 +79,7 @@ function Mix({ studies }: { studies: Study[] }) {
   const counts = mixCounts(studies).filter((g) => g.n > 0);
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16, width: "100%" }}>
-      <div style={{ fontSize: 22, fontWeight: 700, letterSpacing: 2, color: C.muted, textTransform: "uppercase" }}>
+      <div style={{ fontSize: 22, fontWeight: 700, color: C.muted }}>
         {`The ${studies.length} studies we summarised`}
       </div>
       <div style={{ display: "flex", width: "100%", height: 34, borderRadius: 17, overflow: "hidden", border: `2px solid ${C.line}` }}>
@@ -117,7 +117,7 @@ function Card({ eyebrow, title, children }: { eyebrow: string; title: string; ch
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <div style={{ fontSize: 26, fontWeight: 700, letterSpacing: 4, color: C.accent, textTransform: "uppercase" }}>{eyebrow}</div>
+            <div style={{ fontSize: 26, fontWeight: 700, color: C.accent }}>{eyebrow}</div>
             <div style={{ fontSize: 34, fontWeight: 700 }}>{SITE.name}</div>
           </div>
           <div style={{ marginTop: 18, fontSize: title.length > 40 ? 60 : 72, fontWeight: 700, lineHeight: 1.05, maxWidth: 1050 }}>{title}</div>

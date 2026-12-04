@@ -7,13 +7,19 @@ import { SearchTrigger, SiteSearch } from "@/components/site-search";
 
 export function SiteHeader() {
   return (
-    <header>
-      <div className="mx-auto flex max-w-[1120px] items-center justify-between gap-4 px-4 py-3 sm:px-8">
-        <Link href="/" className="inline-flex min-h-11 items-center font-heading text-2xl font-semibold tracking-tight">
+    <header className="border-b border-line bg-card">
+      <div className="mx-auto flex max-w-[70rem] items-center justify-between gap-4 px-4 py-2 sm:px-8">
+        <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 text-lg font-semibold tracking-tight">
+          <svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true">
+            <path d="M4 9.5 13 4.5 22 9.5" stroke="var(--bead-b)" strokeWidth="1.5" fill="none" />
+            <circle cx="4" cy="9.5" r="4" fill="var(--bead-a)" />
+            <circle cx="13" cy="4.5" r="4" fill="var(--bead-b)" />
+            <circle cx="22" cy="9.5" r="4" fill="var(--bead-c)" />
+          </svg>
           {SITE.name}
         </Link>
         <div className="flex items-center gap-1">
-          <nav aria-label="Main" className="mr-3 hidden gap-6 whitespace-nowrap text-sm text-fg md:flex lg:gap-7">
+          <nav aria-label="Main" className="mr-3 hidden gap-5 whitespace-nowrap text-sm text-soft md:flex lg:gap-7">
             {NAV.map((n) => (
               <Link key={n.href} href={n.href} className="inline-flex min-h-11 items-center hover:text-accent">
                 {n.label}
@@ -32,12 +38,12 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 bg-ink text-ink-fg">
-      <div className="mx-auto max-w-[1120px] space-y-3 px-4 py-12 text-sm sm:px-8">
-        <p className="font-heading text-xl font-bold text-fg">
-          {SITE.name} <span className="font-medium opacity-80">is the {SITE.fullName}.</span>
+    <footer className="mt-20 border-t border-line bg-card text-soft">
+      <div className="mx-auto max-w-[70rem] space-y-3 px-4 py-10 text-sm sm:px-8">
+        <p className="text-base text-fg">
+          <strong className="font-semibold">{SITE.name}</strong> is the {SITE.fullName}.
         </p>
-        <p className="max-w-3xl pt-2">
+        <p className="max-w-3xl">
           <strong className="text-fg">Disclosure.</strong> {SITE.disclosure}
         </p>
         <p className="max-w-3xl">{SITE.disclaimer}</p>
@@ -46,13 +52,13 @@ export function SiteFooter() {
             <Link
               key={l.href}
               href={l.href}
-              className="inline-flex min-h-11 items-center text-ink-link underline underline-offset-4 hover:text-fg"
+              className="inline-flex min-h-11 items-center link"
             >
               {l.label}
             </Link>
           ))}
         </nav>
-        <p className="text-sm opacity-80">Studies last checked {formatDate(SITE.lastReviewed)}.</p>
+        <p className="text-muted">Studies last checked {formatDate(SITE.lastReviewed)}.</p>
       </div>
     </footer>
   );

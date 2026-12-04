@@ -35,6 +35,6 @@ export function StatusChip({ peptide }: { peptide: keyof typeof PEPTIDE_STATUS }
   const st = PEPTIDE_STATUS[peptide];
   const tone = st.kind === "approved" ? "bg-accent-soft text-accent" : st.kind === "fda-risk-list" ? "bg-warn-soft text-warn" : "bg-line text-fg";
   return (
-    <span className={`inline-flex items-center rounded-full px-3 py-0.5 text-caption font-semibold ${tone}`}>{STATUS_LABEL[st.kind]}</span>
+    <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-caption font-semibold ${tone}`}>{STATUS_LABEL[st.kind]}</span>
   );
 }

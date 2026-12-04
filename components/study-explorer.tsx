@@ -13,7 +13,7 @@ import {
 import { StudyCard } from "@/components/study-parts";
 
 const selectClass =
-  "w-full rounded-tile border border-line bg-card px-3 py-2 text-sm text-fg focus:outline-none focus:ring-2 focus:ring-accent";
+  "min-h-11 w-full rounded-tile border border-line bg-bg px-3 text-sm text-fg";
 
 export function StudyExplorer({ studies }: { studies: Study[] }) {
   const [q, setQ] = useState("");
@@ -54,8 +54,11 @@ export function StudyExplorer({ studies }: { studies: Study[] }) {
   const active = q || topic || peptide || kind;
 
   return (
-    <section aria-label="Study explorer">
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-md-skip>
+    <section aria-labelledby="all-studies">
+      <h2 id="all-studies" className="text-2xl font-bold">
+        Find a study
+      </h2>
+      <div className="mt-4 grid grid-cols-1 gap-3 rounded-card border border-line bg-card p-5 sm:grid-cols-2 lg:grid-cols-4" data-md-skip>
         <label className="block text-sm">
           <span className="mb-1 block text-muted">Search</span>
           <input
@@ -126,7 +129,7 @@ export function StudyExplorer({ studies }: { studies: Study[] }) {
         ) : null}
       </p>
 
-      <div className="mt-4 space-y-4">
+      <div className="mt-4 grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
         {shown.map((s) => (
           <StudyCard key={s.id} study={s} />
         ))}

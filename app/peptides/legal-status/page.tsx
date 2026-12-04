@@ -67,14 +67,14 @@ export default function LegalStatusPage() {
         / Legal status
       </nav>
       <PageKindLabel path="/peptides/legal-status" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Are peptides legal in the US?</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Are peptides legal in the US?</h1>
       <p className="mt-2 text-sm text-muted">
         Last reviewed {formatDate(LEGAL_REVIEWED)}. This area is changing quickly, so check the linked FDA pages
         for anything newer.
       </p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           It depends on the peptide and on how it is made and sold. Some peptides are FDA-approved prescription
           drugs. Many popular &ldquo;wellness&rdquo; peptides, such as BPC-157, are not approved for any use. Their
           status for pharmacy compounding changed through 2026: in July an FDA advisory committee recommended six

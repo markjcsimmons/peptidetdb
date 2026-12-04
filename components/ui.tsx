@@ -12,7 +12,7 @@ const PILL: Record<Tone, string> = {
 /** A short status label. Always carries text, so colour is never the only signal. */
 export function Pill({ tone, children }: { tone: Tone; children: ReactNode }) {
   return (
-    <span className={`inline-flex items-center rounded-full px-3 py-0.5 text-caption font-semibold ${PILL[tone]}`}>
+    <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-caption font-semibold ${PILL[tone]}`}>
       {children}
     </span>
   );
@@ -45,10 +45,10 @@ export function Callout({
   className?: string;
 }) {
   return (
-    <section className={`rounded-card px-6 py-6 sm:px-8 ${CALLOUT[tone]} ${className}`}>
+    <section className={`rounded-card p-5 sm:p-6 ${CALLOUT[tone]} ${className}`}>
       {label && (
         <Heading
-          className={`mb-2 text-caption font-semibold [font-family:var(--font-body)] ${CALLOUT_LABEL[tone]}`}
+          className={`mb-2 text-caption font-semibold ${CALLOUT_LABEL[tone]}`}
         >
           {label}
         </Heading>
@@ -71,25 +71,26 @@ export function SectionHead({
   return (
     <>
       {eyebrow && <p className="mb-3 text-caption font-semibold text-accent">{eyebrow}</p>}
-      <h2 className="text-3xl font-bold leading-[1.12] sm:text-4xl">{title}</h2>
+      <h2 className="text-3xl font-bold">{title}</h2>
       {intro && <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">{intro}</p>}
     </>
   );
 }
 
-/** One entry in a list or grid: a rule above it, no box. */
-export const CARD = "border-t border-line pb-4 pt-5";
+/** One entry in a list or grid: a white panel. */
+export const CARD = "rounded-card border border-line bg-card p-5 sm:p-6";
 
-/** The short answer at the top of guide pages, set like a profile's: large serif text straight on the page. */
+/** The short answer at the top of guide pages. Its heading is for screen readers, so it stays out of "On this page". */
 export function ShortAnswer({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <section aria-labelledby="short-answer" className={className}>
+    <section aria-labelledby="short-answer" className={`${CARD} ${className}`}>
       <h2 id="short-answer" className="sr-only">
         Short answer
       </h2>
-      <div className="font-heading">
-        <PhoneClamp fade="from-bg">{children}</PhoneClamp>
-      </div>
+      <p aria-hidden className="mb-2 text-caption font-semibold text-accent">
+        Short answer
+      </p>
+      <PhoneClamp fade="from-card">{children}</PhoneClamp>
     </section>
   );
 }

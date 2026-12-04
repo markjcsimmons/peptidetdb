@@ -69,10 +69,10 @@ export default function WhatDoPeptidesDoPage() {
         / What they do
       </nav>
       <PageKindLabel path="/peptides/what-do-peptides-do" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">What do peptides do?</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">What do peptides do?</h1>
 
       <ShortAnswer className="mt-7">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           It depends on which peptide you mean. In the body, some peptides act as signals between cells. Approved peptide
           drugs such as insulin and the GLP-1 medicines are built on that idea. For consumer products, human studies show
           a modest effect of oral collagen peptides on skin, smaller or mixed results for muscle and joints, and for most
@@ -83,7 +83,7 @@ export default function WhatDoPeptidesDoPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What the studies show, by use</h2>
+        <h2 className="text-3xl font-bold">What the studies show, by use</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           Each card gives the best-supported and least-supported rating on that topic, from the studies summarised on
           this site. Open a card for every rating, the studies behind it and what they cannot show.
@@ -96,7 +96,7 @@ export default function WhatDoPeptidesDoPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Three things to keep in mind</h2>
+        <h2 className="text-3xl font-bold">Three things to keep in mind</h2>
         <ul className="mt-5 space-y-4">
           <li className="max-w-prose text-soft [text-wrap:pretty]">
             <strong className="text-fg">Mechanism is not proof.</strong> A peptide that switches on genes in a dish may do
@@ -132,7 +132,7 @@ export default function WhatDoPeptidesDoPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

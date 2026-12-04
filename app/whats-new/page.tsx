@@ -33,7 +33,7 @@ export default function WhatsNewPage() {
   return (
     <article className="mx-auto max-w-3xl lg:mx-0">
       <p className="text-caption font-semibold text-accent">Updates</p>
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">What&rsquo;s new</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">What&rsquo;s new</h1>
       <p className="mt-2 text-sm text-muted">Last update {formatDate(LATEST_UPDATE)}.</p>
       <p className="mt-5 max-w-prose text-lg text-soft [text-wrap:pretty]">
         Every page, study summary, product grade and correction added to the site, newest first, with the evidence pages

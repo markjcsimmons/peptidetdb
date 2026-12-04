@@ -367,11 +367,11 @@ export default function PeptidesForWomenPage() {
         / Peptides for women
       </nav>
       <PageKindLabel path="/peptides/peptides-for-women" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Peptides for women, ranked by the evidence</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Peptides for women, ranked by the evidence</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           The best-tested peptides for women are prescription drugs: bremelanotide for low sexual desire before menopause, and
           GLP-1 drugs for weight in polycystic ovary syndrome (PCOS). Collagen peptides have consistent but small and uncertain
           benefits for skin, mixed results for bone density after menopause, and limited evidence for hair. We found no trial of
@@ -384,7 +384,7 @@ export default function PeptidesForWomenPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold leading-[1.15]">How this ranking works</h2>
+        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold">How this ranking works</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           Most peptide studies report men and women together, so this page covers only outcomes women search for where the
           studies enrolled women or the condition is specific to them. The list is ordered by how strong the human evidence is,
@@ -408,7 +408,7 @@ export default function PeptidesForWomenPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The ranking in detail</h2>
+        <h2 className="text-3xl font-bold">The ranking in detail</h2>
         <RankedCards options={OPTIONS} />
         <p className="mt-5 max-w-prose text-sm text-muted">
           Not rated: unapproved injectable peptides in pregnancy and breastfeeding (we have not summarised any study; see the{" "}
@@ -422,7 +422,7 @@ export default function PeptidesForWomenPage() {
 
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">If you are choosing</h2>
+        <h2 className="text-3xl font-bold">If you are choosing</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">Prescription peptides (bremelanotide, GLP-1 drugs):</strong> these are medicines with
@@ -462,7 +462,7 @@ export default function PeptidesForWomenPage() {
       <ProductsForGoal areas={["bone"]} title="Products for bone health" label="bones" />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

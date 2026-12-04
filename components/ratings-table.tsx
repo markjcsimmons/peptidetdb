@@ -2,16 +2,16 @@ import Link from "next/link";
 import { LEVEL_LABEL, TOPICS, type Level, type TopicPage } from "@/lib/topics";
 import type { Topic } from "@/lib/studies";
 import { LEVEL_ORDER, RatingBadge } from "@/components/evidence-meter";
-import { GelTable } from "@/components/gel-table";
+import { EvidenceList } from "@/components/evidence-list";
 
 /**
- * A topic page's ratings at a glance, each linking to its full entry. Benefit ratings sit on the gel's five columns;
+ * A topic page's ratings at a glance, each linking to its full entry. Benefit ratings sit as meters;
  * safety ratings are words only (see RatingBadge).
  */
 export function RatingsTable({ rows, measures }: { rows: { subject: string; level: Level; href: string }[]; measures: TopicPage["measures"] }) {
-  // Strongest first, so the bands step down; each link carries its own anchor, so the entries below keep their order.
+  // Strongest first, so the meters step down; each link carries its own anchor, so the entries below keep their order.
   const sorted = [...rows].sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
-  if (measures !== "safety") return <GelTable rows={sorted.map((r) => ({ name: r.subject, href: r.href, levels: [r.level], text: LEVEL_LABEL[r.level] }))} />;
+  if (measures !== "safety") return <EvidenceList rows={sorted.map((r) => ({ name: r.subject, href: r.href, levels: [r.level], text: LEVEL_LABEL[r.level] }))} />;
   return (
     <ul className="mt-8 border-b border-line">
       {rows.map((r) => (

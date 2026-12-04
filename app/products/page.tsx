@@ -89,7 +89,7 @@ export default function ProductsPage() {
   const groups = [...new Set(GRADED.map((g) => g.group))] as Group[];
 
   return (
-    <article className="mx-auto max-w-5xl lg:mx-0">
+    <article>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -112,7 +112,7 @@ export default function ProductsPage() {
         }}
       />
       <p className="text-caption font-semibold text-accent">Product finder</p>
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl [text-wrap:balance]">
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl [text-wrap:balance]">
         Peptide products, graded and matched to the evidence
       </h1>
       <p className="mt-2 text-sm text-muted">
@@ -141,7 +141,7 @@ export default function ProductsPage() {
       />
 
       <section id="how-to-read" className="mt-14 scroll-mt-6">
-        <h2 className="text-3xl font-bold leading-[1.15]">How to read the list</h2>
+        <h2 className="text-3xl font-bold">How to read the list</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">Each product has two separate ratings:</p>
         <ul className="mt-5 grid max-w-4xl gap-x-12 gap-y-8 sm:grid-cols-2">
           <li className="border-t border-line pt-4">
@@ -259,7 +259,7 @@ export default function ProductsPage() {
       </section>
 
       <section className="mt-14 max-w-prose">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

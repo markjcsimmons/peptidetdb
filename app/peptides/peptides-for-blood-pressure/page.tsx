@@ -206,11 +206,11 @@ export default function PeptidesForBloodPressurePage() {
         / Peptides for blood pressure
       </nav>
       <PageKindLabel path="/peptides/peptides-for-blood-pressure" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Peptides for blood pressure, ranked by the evidence</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Peptides for blood pressure, ranked by the evidence</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           Two kinds of peptide have consistent evidence. Prescription GLP-1 drugs lower systolic blood pressure by about 4 to 6
           mm Hg, largely through weight loss. Milk lactotripeptides (IPP and VPP) lower it too, but outside Japan by only about 1
           to 2 mm Hg. Fish-derived peptides have a few small trials of different products. None of these trials measured heart
@@ -223,7 +223,7 @@ export default function PeptidesForBloodPressurePage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold leading-[1.15]">How this ranking works</h2>
+        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold">How this ranking works</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The list is ordered by how strong the human evidence is, using the ratings on our{" "}
           <Link href="/science/topics/blood-pressure" className="link">
@@ -237,13 +237,13 @@ export default function PeptidesForBloodPressurePage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The ranking in detail</h2>
+        <h2 className="text-3xl font-bold">The ranking in detail</h2>
         <RankedCards options={OPTIONS} />
       </section>
 
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">If you are choosing</h2>
+        <h2 className="text-3xl font-bold">If you are choosing</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">If you take blood-pressure medicine:</strong> nothing here shows a peptide can replace
@@ -268,7 +268,7 @@ export default function PeptidesForBloodPressurePage() {
       />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

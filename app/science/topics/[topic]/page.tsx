@@ -60,7 +60,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
       <p className="mt-5 text-caption font-semibold text-accent">
         {t.measures === "safety" ? "Safety evidence" : "Evidence page"}
       </p>
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">{t.title}</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">{t.title}</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(t.reviewedOn)}.</p>
       <p className="mt-5 max-w-prose text-lg text-soft [text-wrap:pretty]">{t.intro}</p>
 
@@ -82,7 +82,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What the evidence shows</h2>
+        <h2 className="text-3xl font-bold">What the evidence shows</h2>
         <ol className="mt-6 grid gap-5">
           {t.ratings.map((r, i) => (
             <li key={r.subject} id={`rating-${i + 1}`} className={`${CARD} scroll-mt-6`}>
@@ -112,7 +112,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Who was studied, and who paid</h2>
+        <h2 className="text-3xl font-bold">Who was studied, and who paid</h2>
         <div className="mt-6 space-y-10">
           <StudySizes studies={studies} />
           <FundingMix studies={studies} />
@@ -120,7 +120,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Studies ({studies.length})</h2>
+        <h2 className="text-3xl font-bold">Studies ({studies.length})</h2>
         <div className="mt-4 overflow-x-auto rounded-tile border border-line">
           <table className="w-full min-w-[34rem] text-left text-sm">
             <thead className="bg-card text-muted">

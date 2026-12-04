@@ -75,7 +75,7 @@ export default function IpamorelinPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What it is</h2>
+        <h2 className="text-3xl font-bold">What it is</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The studies describe ipamorelin as a growth hormone releasing peptide (
           <PaperLink id="gobburu-1999" via="doi">
@@ -91,7 +91,7 @@ export default function IpamorelinPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What the human studies show</h2>
+        <h2 className="text-3xl font-bold">What the human studies show</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-3 pl-6 text-soft">
           <li>
             <strong className="text-fg">Hormone levels (1999).</strong> In healthy men, each dose triggered a single
@@ -120,7 +120,7 @@ export default function IpamorelinPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Safety and product quality</h2>
+        <h2 className="text-3xl font-bold">Safety and product quality</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           For this group of peptides, a 2026 endocrinology review lists raised prolactin and cortisol, appetite changes,
           blood-sugar disturbance, fluid retention, muscle and joint pain and injection-site reactions among reported
@@ -139,7 +139,7 @@ export default function IpamorelinPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Legal status and sport</h2>
+        <h2 className="text-3xl font-bold">Legal status and sport</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           Ipamorelin is not an approved drug. FDA lists ipamorelin acetate in Category 2 for 503B outsourcing facilities
           (added 29 September 2023). It was not one of the seven peptides FDA&rsquo;s advisory committee reviewed in
@@ -156,7 +156,7 @@ export default function IpamorelinPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Studies behind this page</h2>
+        <h2 className="text-3xl font-bold">Studies behind this page</h2>
         <div className="mt-6 grid gap-5">
           {studies.map((s) => (
             <StudyCard key={s.id} study={s} />
@@ -171,7 +171,7 @@ export default function IpamorelinPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

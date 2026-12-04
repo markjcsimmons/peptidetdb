@@ -312,11 +312,11 @@ export default function PeptidesForGutHealthPage() {
         / Peptides for gut health
       </nav>
       <PageKindLabel path="/peptides/peptides-for-gut-health" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Peptides for gut health, ranked by the evidence</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Peptides for gut health, ranked by the evidence</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           The peptides with the best human evidence for the gut are prescription drugs for specific diagnoses: linaclotide and
           plecanatide for constipation with irritable bowel syndrome, and teduglutide for short bowel syndrome. The peptides
           sold for &ldquo;gut healing&rdquo;, BPC-157 and KPV, have only animal and cell studies. Protein hydrolysates have two
@@ -329,7 +329,7 @@ export default function PeptidesForGutHealthPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold leading-[1.15]">How this ranking works</h2>
+        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold">How this ranking works</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           &ldquo;Gut health&rdquo; covers very different problems, so each entry names the condition it was tested for. The list is
           ordered by how strong the human evidence is, using the ratings on our{" "}
@@ -344,7 +344,7 @@ export default function PeptidesForGutHealthPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The ranking in detail</h2>
+        <h2 className="text-3xl font-bold">The ranking in detail</h2>
         <RankedCards options={OPTIONS} />
         <p className="mt-5 max-w-prose text-sm text-muted">
           Not rated: GLP-1 weight-loss drugs, which affect the gut as a side effect. A 2025 meta-analysis of 55 placebo-controlled
@@ -363,7 +363,7 @@ export default function PeptidesForGutHealthPage() {
 
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">If you are choosing</h2>
+        <h2 className="text-3xl font-bold">If you are choosing</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">Ongoing digestive symptoms:</strong> constipation, bloating, blood in the stool and
@@ -400,7 +400,7 @@ export default function PeptidesForGutHealthPage() {
       <ProductsForGoal areas={["gut"]} title="Products for gut health" label="gut health" />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

@@ -42,7 +42,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Is MOTS-c banned in sport?",
-    a: "We have not checked whether WADA's list names MOTS-c. WADA bans any substance without approval for human therapeutic use under section S0, even when the List does not name it, so tested athletes should check with their anti-doping organisation.",
+    a: "Yes. WADA's 2026 Prohibited List names MOTS-c among metabolic modulators (section S4.4.1), which are prohibited at all times, in and out of competition. A new List takes effect on 1 January 2027.",
   },
 ];
 
@@ -84,7 +84,7 @@ export default function MotsCPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What it is</h2>
+        <h2 className="text-3xl font-bold">What it is</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           MOTS-c (short for &ldquo;mitochondrial open reading frame of the 12S rRNA-c&rdquo;) was first described in
           2015 as a{" "}
@@ -102,7 +102,7 @@ export default function MotsCPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What the studies show</h2>
+        <h2 className="text-3xl font-bold">What the studies show</h2>
         <h3 className="mt-6 text-xl font-semibold">Giving MOTS-c to animals</h3>
         <ul className="mt-3 max-w-prose list-disc space-y-3 pl-6 text-soft">
           <li>
@@ -192,7 +192,7 @@ export default function MotsCPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Legal status</h2>
+        <h2 className="text-3xl font-bold">Legal status</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           MOTS-c is not an FDA-approved drug. FDA&rsquo;s compounding page lists its nomination among those withdrawn.
           FDA&rsquo;s Pharmacy Compounding Advisory Committee reviewed it for obesity and osteoporosis in July 2026, and
@@ -208,9 +208,11 @@ export default function MotsCPage() {
           .
         </p>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
-          <strong className="text-fg">In sport:</strong> we have not checked whether WADA&rsquo;s list names MOTS-c.
-          WADA bans any substance without approval for human therapeutic use under section S0, even when the List does
-          not name it; see{" "}
+          <strong className="text-fg">In sport:</strong> MOTS-c is prohibited at all times. WADA&rsquo;s{" "}
+          <a href="https://www.wada-ama.org/en/prohibited-list" target="_blank" rel="noopener noreferrer" className="link">
+            2026 Prohibited List
+          </a>{" "}
+          names it among metabolic modulators (section S4.4.1). A new List takes effect on 1 January 2027; see{" "}
           <Link href="/peptides/peptides-for-athletes" className="link">
             peptides for athletes
           </Link>
@@ -219,7 +221,7 @@ export default function MotsCPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Studies behind this page</h2>
+        <h2 className="text-3xl font-bold">Studies behind this page</h2>
         <div className="mt-6 grid gap-5">
           {studies.map((s) => (
             <StudyCard key={s.id} study={s} />
@@ -228,7 +230,7 @@ export default function MotsCPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

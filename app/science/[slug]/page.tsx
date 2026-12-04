@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { STUDIES, STUDY_BY_ID, relatedStudies, shortCite, KIND_HINT, PEPTIDE_LABEL, type Study } from "@/lib/studies";
+import { STUDIES, STUDY_BY_ID, relatedStudies, shortCite, DELIVERY_LABEL, KIND_HINT, KIND_LABEL, PEPTIDE_LABEL, TOPIC_LABEL, type Study } from "@/lib/studies";
 import { absoluteUrl, formatDate, trimText } from "@/lib/format";
 import { SITE } from "@/lib/site";
 import { PaperLink } from "@/components/paper-link";
-import { StudyChips } from "@/components/study-parts";
 import { JsonLd } from "@/components/json-ld";
-import { Callout } from "@/components/ui";
+import { CARD } from "@/components/ui";
 import { EvidenceRung } from "@/components/evidence-rung";
 
 export const dynamicParams = false;
@@ -42,12 +41,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-function Fact({ label, value }: { label: string; value?: string }) {
-  if (!value) return null;
+const ROW = "border-b border-line py-3 first:pt-0 last:border-b-0 last:pb-0";
+
+function Fact({ label, children }: { label: string; children?: React.ReactNode }) {
+  if (!children) return null;
   return (
-    <div>
-      <dt className="text-xs uppercase tracking-wide text-muted">{label}</dt>
-      <dd className="mt-0.5 text-sm">{value}</dd>
+    <div className={ROW}>
+      <dt className="text-sm text-muted">{label}</dt>
+      <dd className="mt-0.5 leading-snug">{children}</dd>
     </div>
   );
 }
@@ -79,7 +80,7 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
   };
 
   return (
-    <article className="mx-auto max-w-3xl lg:mx-0">
+    <article>
       <JsonLd data={ld} />
       <JsonLd
         data={{
@@ -98,9 +99,10 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
         / {shortCite(s)}
       </nav>
 
-      <h1 className="mt-3 text-2xl font-bold leading-snug tracking-tight sm:text-3xl">{s.title.replace(/\.$/, "")}</h1>
-      <p className="mt-2 text-sm text-muted">
-        {s.authors.split(",").length > 6 ? `${s.authors.split(",").slice(0, 6).join(",")}, et al.` : s.authors}.{" "}
+      <p className="mt-5 text-caption font-semibold text-accent">{KIND_LABEL[s.kind]}</p>
+      <h1 className="mt-1 max-w-[52rem] text-2xl font-bold sm:text-3xl">{s.title.replace(/\.$/, "")}</h1>
+      <p className="mt-2 max-w-[52rem] text-sm text-muted">
+        {s.authors.split(",").length > 6 ? `${s.authors.split(",").slice(0, 6).join(",")}, et al` : s.authors}.{" "}
         <em>{s.journal}</em>. {s.year}
         {s.ref ? `; ${s.ref}` : ""}.
       </p>
@@ -120,46 +122,65 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
         )}
       </p>
 
-      <div className="mt-5">
-        <StudyChips study={s} />
-        <p className="mt-2 text-sm text-muted">{KIND_HINT[s.kind]}</p>
-      </div>
-
-      <div className="mt-5">
-        <EvidenceRung kind={s.kind} />
-      </div>
-
-      <dl className="mt-6 grid gap-4 rounded-card border border-line bg-card p-6 sm:grid-cols-2">
-        <Fact label="Who or what was studied" value={s.population} />
-        <Fact label="Design" value={s.design} />
-        <Fact label="Dose" value={s.dose} />
-        <Fact label="Duration" value={s.duration} />
-      </dl>
-
-      <section className="mt-8">
-        <h2 className="text-xl font-semibold">What it found</h2>
-        <p className="mt-2 max-w-prose">{s.finding}</p>
-      </section>
-
-      <Callout tone="warn" label="What it doesn’t show" className="mt-8">
-        <p className="max-w-prose">{s.caveat}</p>
-      </Callout>
-
-      <section className="mt-8">
-        <h2 className="text-xl font-semibold">Funding and conflicts of interest</h2>
-        <p className="mt-2 max-w-prose">
-          {s.funding ?? "No funding or conflict-of-interest statement appears in the PubMed record. Check the full text."}
-        </p>
-      </section>
-
-      {s.unverified && (
-        <section className="mt-8">
-          <h2 className="text-xl font-semibold">Claims we could not verify</h2>
-          <p className="mt-2 max-w-prose">{s.unverified}</p>
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_18rem] lg:grid-cols-[minmax(0,1fr)_21rem]">
+        <div className="space-y-4">
+          <section className={CARD}>
+            <h2 className="text-lg font-bold">What it found</h2>
+            <p className="mt-1.5 max-w-prose text-lg [text-wrap:pretty]">{s.finding}</p>
+          </section>
+          <section className={CARD}>
+            <h2 className="text-lg font-bold">What it doesn&rsquo;t show</h2>
+            <p className="mt-1.5 max-w-prose text-soft [text-wrap:pretty]">{s.caveat}</p>
+          </section>
+          {s.unverified && (
+            <section className={CARD}>
+              <h2 className="text-lg font-bold">Claims we could not verify</h2>
+              <p className="mt-1.5 max-w-prose text-soft [text-wrap:pretty]">{s.unverified}</p>
+            </section>
+          )}
+          <section className={CARD}>
+            <h2 className="text-lg font-bold">Funding and conflicts of interest</h2>
+            <p className="mt-1.5 max-w-prose text-soft [text-wrap:pretty]">
+              {s.funding ?? "No funding or conflict-of-interest statement appears in the PubMed record. Check the full text."}
+            </p>
+          </section>
+        </div>
+        <section aria-label="Study details" className={`${CARD} self-start`}>
+          <dl>
+            <Fact label="Who or what was studied">{s.population}</Fact>
+            <Fact label="Design">{s.design}</Fact>
+            <Fact label="Dose">{s.dose}</Fact>
+            <Fact label="Duration">{s.duration}</Fact>
+            <Fact label="How it was given">{s.delivery.map((d) => DELIVERY_LABEL[d]).join(", ")}</Fact>
+            <Fact label={s.peptides.length > 1 ? "Peptides" : "Peptide"}>
+              {s.peptides.map((p, i) => (
+                <span key={p}>
+                  {i > 0 && ", "}
+                  <Link href={`/science?peptide=${p}#explore`} className="link">
+                    {PEPTIDE_LABEL[p]}
+                  </Link>
+                </span>
+              ))}
+            </Fact>
+            <Fact label="Evidence pages">
+              {s.topics.map((t, i) => (
+                <span key={t}>
+                  {i > 0 && ", "}
+                  <Link href={`/science/topics/${t}`} className="link">
+                    {TOPIC_LABEL[t]}
+                  </Link>
+                </span>
+              ))}
+            </Fact>
+          </dl>
+          <div className="mt-3 border-t border-line pt-3">
+            <EvidenceRung kind={s.kind} />
+            <p className="mt-2 text-sm text-muted">{KIND_HINT[s.kind]}</p>
+          </div>
         </section>
-      )}
+      </div>
 
-      <p className="mt-8 text-sm text-muted">
+      <p className="mt-6 max-w-prose text-sm text-muted">
         Summary written from the study&apos;s abstract and checked against PubMed on {formatDate(s.verifiedOn)}.{" "}
         <Link href="/science/methodology" className="link">
           How we check studies
@@ -169,7 +190,7 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
 
       {related.length > 0 && (
         <section className="mt-10">
-          <h2 className="text-xl font-semibold">Related studies</h2>
+          <h2 className="text-2xl font-bold">Related studies</h2>
           <ul className="mt-3 space-y-2">
             {related.map((r) => (
               <li key={r.id}>

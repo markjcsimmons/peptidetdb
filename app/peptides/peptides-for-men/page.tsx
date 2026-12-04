@@ -375,11 +375,11 @@ export default function PeptidesForMenPage() {
         / Peptides for men
       </nav>
       <PageKindLabel path="/peptides/peptides-for-men" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Peptides for men, ranked by the evidence</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Peptides for men, ranked by the evidence</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           The best-supported uses are collagen peptides added to resistance training for muscle and prescription GLP-1 drugs for
           weight loss. For men-specific outcomes (testosterone, erections) the human evidence is limited to a few small or short
           studies, BPC-157 has only animal evidence, and we found no controlled trial of ipamorelin or CJC-1295 for muscle.
@@ -391,7 +391,7 @@ export default function PeptidesForMenPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold leading-[1.15]">How this ranking works</h2>
+        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold">How this ranking works</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           Most peptide studies report men and women together, so this page mixes outcomes men search for, rated on our{" "}
           <Link href="/science/topics/muscle" className="link">
@@ -421,7 +421,7 @@ export default function PeptidesForMenPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The ranking in detail</h2>
+        <h2 className="text-3xl font-bold">The ranking in detail</h2>
         <RankedCards options={OPTIONS} />
         <p className="mt-5 max-w-prose text-sm text-muted">
           Not rated: GLP-1 drugs and erectile function. Two records-based studies point in opposite directions: obese men without
@@ -441,7 +441,7 @@ export default function PeptidesForMenPage() {
 
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">If you are choosing</h2>
+        <h2 className="text-3xl font-bold">If you are choosing</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">Tiredness, low drive or erection problems:</strong> these have many causes, including
@@ -482,7 +482,7 @@ export default function PeptidesForMenPage() {
       <ProductsForGoal areas={["muscle"]} title="Products for muscle" label="muscle" />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

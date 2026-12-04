@@ -8,21 +8,21 @@ export const contentType = "image/png";
 /** Social-share card for every page. Built at build time; colours match the light theme tokens. */
 export default function OpenGraphImage() {
   const beads = [
-    [0, 120, "#14248a"],
-    [1, 156, "#5468d4"],
-    [2, 180, "#14248a"],
-    [3, 190, "#5468d4"],
-    [4, 178, "#14248a"],
-    [5, 148, "#5468d4"],
-    [6, 112, "#14248a"],
-    [7, 80, "#93a2ee"],
-    [8, 60, "#14248a"],
-    [9, 62, "#5468d4"],
-    [10, 84, "#14248a"],
-    [11, 118, "#5468d4"],
-    [12, 150, "#14248a"],
-    [13, 176, "#5468d4"],
-    [14, 190, "#14248a"],
+    [0, 120, "#0f5562"],
+    [1, 156, "#5f9aa3"],
+    [2, 180, "#0f5562"],
+    [3, 190, "#5f9aa3"],
+    [4, 178, "#0f5562"],
+    [5, 148, "#5f9aa3"],
+    [6, 112, "#0f5562"],
+    [7, 80, "#b4d0d4"],
+    [8, 60, "#0f5562"],
+    [9, 62, "#5f9aa3"],
+    [10, 84, "#0f5562"],
+    [11, 118, "#5f9aa3"],
+    [12, 150, "#0f5562"],
+    [13, 176, "#5f9aa3"],
+    [14, 190, "#0f5562"],
   ] as const;
 
   return new ImageResponse(
@@ -35,19 +35,19 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           background: "#ffffff",
-          color: "#0e1433",
+          color: "#13232a",
           padding: "64px 72px",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: 4, color: "#14248a", textTransform: "uppercase" }}>
+          <div style={{ fontSize: 28, fontWeight: 700, color: "#0f5562" }}>
             {SITE.fullName}
           </div>
           <div style={{ marginTop: 24, fontSize: 84, fontWeight: 700, lineHeight: 1.05, maxWidth: 900 }}>
             Peptides, explained by the evidence
           </div>
-          <div style={{ marginTop: 24, fontSize: 32, color: "#2b3258", maxWidth: 860 }}>{SITE.tagline}</div>
+          <div style={{ marginTop: 24, fontSize: 32, color: "#34474e", maxWidth: 860 }}>{SITE.tagline}</div>
         </div>
 
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between" }}>
@@ -67,7 +67,7 @@ export default function OpenGraphImage() {
               />
             ))}
           </div>
-          <div style={{ fontSize: 44, fontWeight: 700, color: "#0e1433" }}>{SITE.name}</div>
+          <div style={{ fontSize: 44, fontWeight: 700, color: "#13232a" }}>{SITE.name}</div>
         </div>
       </div>
     ),

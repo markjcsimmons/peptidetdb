@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CARD } from "@/components/ui";
 import type { ProfileFacts } from "@/lib/profiles";
 import { SIZE } from "@/lib/study-meta";
 import { STUDIES } from "@/lib/studies";
@@ -40,24 +41,24 @@ export function HumanEvidence({ facts }: { facts: ProfileFacts }) {
   }
   const scale = SIZE[SCALE_STUDY].people!;
   return (
-    <section aria-labelledby="people" className="field-band mt-12 py-12">
-      <h2 id="people" className="text-3xl font-bold leading-[1.12] sm:text-4xl">
+    <section aria-labelledby="people" className={`${CARD} mt-6`}>
+      <h2 id="people" className="text-2xl font-bold">
         {heading.replace("{n}", String(people))}
       </h2>
       {people ? (
         <div className="mt-6">
-          <People id="dots-here" n={people} fill="var(--field-fg)" label={`${people} dots, one for each person`} />
+          <People id="dots-here" n={people} fill="var(--accent)" label={`${people} dots, one for each person`} />
         </div>
       ) : null}
-      <p className="mt-3 max-w-prose text-field-soft [text-wrap:pretty]">{note}</p>
+      <p className="mt-3 max-w-prose text-sm text-muted [text-wrap:pretty]">{note}</p>
       {people !== undefined && (
         <>
           <div className="mt-8">
-            <People id="dots-scale" n={scale} fill="var(--field-dot)" label={`${scale.toLocaleString("en-US")} dots, one for each person in one tirzepatide trial`} />
+            <People id="dots-scale" n={scale} fill="var(--mix-uncontrolled)" label={`${scale.toLocaleString("en-US")} dots, one for each person in one tirzepatide trial`} />
           </div>
-          <p className="mt-3 max-w-prose text-field-soft">
+          <p className="mt-3 max-w-prose text-sm text-muted">
             For scale,{" "}
-            <Link href={`/science/${SCALE_STUDY}`} className="underline underline-offset-4">
+            <Link href={`/science/${SCALE_STUDY}`} className="link">
               one trial of tirzepatide
             </Link>
             , an approved weight-loss drug, had {scale.toLocaleString("en-US")} people.

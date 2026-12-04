@@ -76,7 +76,7 @@ export function KeyNumbers({ studies }: { studies: Study[] }) {
       {tiles.map((t) => (
         <div key={t.label} className="border-t border-line pt-3">
           <dt className="sr-only">{t.label}</dt>
-          <dd className="font-heading text-3xl leading-tight">{t.value}</dd>
+          <dd className="text-3xl leading-tight">{t.value}</dd>
           <dd className="mt-1 text-sm leading-snug text-muted">
             {t.href ? (
               <Link href={t.href} className="hover:text-accent hover:underline">

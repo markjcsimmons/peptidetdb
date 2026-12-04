@@ -74,7 +74,7 @@ export default function KpvPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What it is</h2>
+        <h2 className="text-3xl font-bold">What it is</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           KPV is the tripeptide Lys-Pro-Val, a truncated piece of the hormone alpha-MSH. A 2019 review notes that such
           fragments have{" "}
@@ -90,7 +90,7 @@ export default function KpvPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What the studies show</h2>
+        <h2 className="text-3xl font-bold">What the studies show</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-3 pl-6 text-soft">
           <li>
             <strong className="text-fg">Cells and colitis in mice (2008).</strong> KPV reduced inflammatory signalling and
@@ -126,7 +126,7 @@ export default function KpvPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Legal status</h2>
+        <h2 className="text-3xl font-bold">Legal status</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           KPV is not an FDA-approved drug. FDA&rsquo;s Pharmacy Compounding Advisory Committee considered it for wound
           healing and inflammatory conditions in July 2026; news reports say it recommended KPV for the 503A bulks list
@@ -144,7 +144,7 @@ export default function KpvPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Studies behind this page</h2>
+        <h2 className="text-3xl font-bold">Studies behind this page</h2>
         <div className="mt-6 grid gap-5">
           {studies.map((s) => (
             <StudyCard key={s.id} study={s} />
@@ -153,7 +153,7 @@ export default function KpvPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

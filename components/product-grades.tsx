@@ -66,7 +66,7 @@ export function GradeTable({ grades, linkToSheetPage = false }: { grades: Produc
                   </span>
                 </td>
                 <td className="py-4 pr-4 align-top">
-                  <span className="font-heading text-2xl leading-none tabular-nums">
+                  <span className="text-2xl leading-none tabular-nums">
                     {r.total}
                     <span className="sr-only"> of 100</span>
                   </span>
@@ -119,9 +119,9 @@ export function ScoringSheet({ g }: { g: ProductGrade }) {
             <span className="sr-only">: </span>
             <span className="block text-sm text-muted">{g.form}</span>
           </span>
-          <span className="font-heading text-2xl tabular-nums">
+          <span className="text-2xl tabular-nums">
             {r.total}
-            <span className="text-sm text-muted [font-family:var(--font-body)]">/100</span>
+            <span className="text-sm text-muted">/100</span>
           </span>
           <span>
             <BandName band={r.band} />
@@ -249,7 +249,7 @@ export function GradedProducts({ area, ratingNote }: { area: ClaimArea; ratingNo
   const hasPurblack = grades.some(isPurblack);
   return (
     <section className="mt-14">
-      <h2 className="text-3xl font-bold leading-[1.15]">Products that claim {AREA_WORDS[area]}, graded</h2>
+      <h2 className="text-3xl font-bold">Products that claim {AREA_WORDS[area]}, graded</h2>
       {hasPurblack && <DisclosureNote graded />}
       <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
         {grades.length === 1 ? "One product" : `${grades.length} products`} we graded make a claim about {AREA_WORDS[area]}{" "}
@@ -290,7 +290,7 @@ export function SportListedProducts() {
   const groups = [...new Set(grades.map((g) => g.group))];
   return (
     <section className="mt-14">
-      <h2 className="text-3xl font-bold leading-[1.15]">Graded products listed by a sport-testing programme</h2>
+      <h2 className="text-3xl font-bold">Graded products listed by a sport-testing programme</h2>
       {grades.some(isPurblack) && (
         <DisclosureNote graded />
       )}

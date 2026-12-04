@@ -42,7 +42,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Is semax banned in sport?",
-    a: "We have not checked whether WADA's list names semax. WADA bans any substance without approval for human therapeutic use under section S0, even when the List does not name it, so tested athletes should check with their anti-doping organisation.",
+    a: "WADA's 2026 Prohibited List does not name semax. That does not make it allowed: section S0 bans any drug that no health authority has approved for human use, and other sections ban substances similar to those they name. Tested athletes should ask their anti-doping organisation.",
   },
 ];
 
@@ -84,7 +84,7 @@ export default function SemaxPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What it is</h2>
+        <h2 className="text-3xl font-bold">What it is</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           Semax is the synthetic peptide{" "}
           <PaperLink id="ivanikov-2002" via="doi">
@@ -105,7 +105,7 @@ export default function SemaxPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What the studies show</h2>
+        <h2 className="text-3xl font-bold">What the studies show</h2>
 
         <h3 className="mt-6 text-xl font-semibold">Stroke and reduced blood flow to the brain</h3>
         <p className="mt-3 max-w-prose text-soft [text-wrap:pretty]">
@@ -203,7 +203,7 @@ export default function SemaxPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Safety</h2>
+        <h2 className="text-3xl font-bold">Safety</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The abstracts we read say little about side effects. In the 1999 study of patients with brain damage after
           oxygen loss, some had{" "}
@@ -216,7 +216,7 @@ export default function SemaxPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Legal status</h2>
+        <h2 className="text-3xl font-bold">Legal status</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           Semax is not an FDA-approved drug. FDA&rsquo;s compounding page lists it among withdrawn nominations.
           FDA&rsquo;s Pharmacy Compounding Advisory Committee reviewed it for cerebral ischaemia, migraine and
@@ -233,9 +233,13 @@ export default function SemaxPage() {
           .
         </p>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
-          <strong className="text-fg">In sport:</strong> we have not checked whether WADA&rsquo;s list names semax. WADA
-          bans any substance without approval for human therapeutic use under section S0, even when the List does not
-          name it; see{" "}
+          <strong className="text-fg">In sport:</strong> WADA&rsquo;s{" "}
+          <a href="https://www.wada-ama.org/en/prohibited-list" target="_blank" rel="noopener noreferrer" className="link">
+            2026 Prohibited List
+          </a>{" "}
+          does not name semax. That does not make it allowed: section S0 bans any drug that no health authority has approved
+          for human use, and other sections ban substances similar to those they name. Ask your anti-doping organisation, and{" "}
+          see{" "}
           <Link href="/peptides/peptides-for-athletes" className="link">
             peptides for athletes
           </Link>
@@ -244,7 +248,7 @@ export default function SemaxPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Studies behind this page</h2>
+        <h2 className="text-3xl font-bold">Studies behind this page</h2>
         <div className="mt-6 grid gap-5">
           {studies.map((s) => (
             <StudyCard key={s.id} study={s} />
@@ -253,7 +257,7 @@ export default function SemaxPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

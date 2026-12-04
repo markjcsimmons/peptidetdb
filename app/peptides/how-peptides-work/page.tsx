@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 function StepHead({ n, title }: { n: number; title: string }) {
   return (
     <>
-      <p className="mb-2 font-heading text-sm font-bold text-accent">{n}</p>
-      <h2 className="text-3xl font-bold leading-[1.15]">{title}</h2>
+      <p className="mb-2 text-sm font-bold text-accent">{n}</p>
+      <h2 className="text-3xl font-bold">{title}</h2>
     </>
   );
 }
@@ -71,10 +71,10 @@ export default function HowPeptidesWorkPage() {
         / How they work
       </nav>
       <PageKindLabel path="/peptides/how-peptides-work" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">How do peptides work?</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">How do peptides work?</h1>
 
       <ShortAnswer className="mt-7">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           It depends on the peptide and on how it gets into the body. Some peptides act as signals: they attach to a
           receptor on a cell and change what the cell does. Peptides you swallow are mostly handled by digestion, like
           other protein. And for many peptides sold to consumers, the way they are said to work comes from lab and
@@ -233,7 +233,7 @@ export default function HowPeptidesWorkPage() {
 
         <div className="mt-8 overflow-x-auto rounded-card border border-line bg-card p-7">
           <div className="min-w-[720px]">
-            <p className="font-heading text-xl font-bold">Where the evidence sits</p>
+            <p className="text-xl font-bold">Where the evidence sits</p>
             <p className="mb-6 mt-1 text-sm text-muted">
               Each column is a stronger kind of evidence. Each bar shows where our summarised studies sit for that claim.
             </p>

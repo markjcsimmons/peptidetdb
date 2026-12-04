@@ -43,7 +43,7 @@ const FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Is TB-500 banned in sport?",
-    a: "Anti-doping laboratories have developed tests for it, in horses and in blood and urine samples, and describe it as suspected of being used for doping. We could not open the World Anti-Doping Agency's prohibited list to check its current wording, so check with your sport's governing body.",
+    a: "Yes. WADA's 2026 Prohibited List names TB-500 as a derivative of thymosin beta-4 (section S2.3), prohibited at all times, in and out of competition. Anti-doping laboratories have developed tests for it. A new List takes effect on 1 January 2027.",
   },
 ];
 
@@ -118,7 +118,7 @@ export default function Tb500Page() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What it is</h2>
+        <h2 className="text-3xl font-bold">What it is</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           Thymosin beta-4 is a 43-amino-acid protein made in the body (
           <PaperLink id="guarnera-2010" via="doi">
@@ -142,7 +142,7 @@ export default function Tb500Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What has been studied</h2>
+        <h2 className="text-3xl font-bold">What has been studied</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The two are often discussed as one, but the evidence behind them is very different. Each bar counts the studies in our
           registry for that substance.
@@ -164,7 +164,7 @@ export default function Tb500Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What the studies of TB-500 show</h2>
+        <h2 className="text-3xl font-bold">What the studies of TB-500 show</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-3 pl-6 text-soft">
           <li>
             <strong className="text-fg">Tendons in rats (2026).</strong> In 32 rats with a cut and repaired Achilles tendon,
@@ -232,7 +232,7 @@ export default function Tb500Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The thymosin beta-4 trials, and why they do not apply</h2>
+        <h2 className="text-3xl font-bold">The thymosin beta-4 trials, and why they do not apply</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The full 43-amino-acid protein has been tested in people. These are real trials, but of a different substance, given
           in different ways:
@@ -294,7 +294,7 @@ export default function Tb500Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Safety and product quality</h2>
+        <h2 className="text-3xl font-bold">Safety and product quality</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           We found no human safety study of TB-500. The intravenous safety trial above used the full protein for two weeks, so it
           does not cover products sold as TB-500 or months of use. A laboratory that bought products online found that
@@ -317,7 +317,7 @@ export default function Tb500Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Legal status and sport</h2>
+        <h2 className="text-3xl font-bold">Legal status and sport</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           TB-500 is not FDA-approved. FDA&rsquo;s compounding page (current as of 22 April 2026 when we read it) lists{" "}
           <a
@@ -332,7 +332,11 @@ export default function Tb500Page() {
           <Link href="/peptides/legal-status" className="link">
             legal status page
           </Link>
-          . In sport, anti-doping laboratories describe it as suspected of doping use and have built tests for it (
+          . In sport, TB-500 is prohibited at all times: WADA&rsquo;s{" "}
+          <a href="https://www.wada-ama.org/en/prohibited-list" target="_blank" rel="noopener noreferrer" className="link">
+            2026 Prohibited List
+          </a>{" "}
+          names it as a derivative of thymosin beta-4 (section S2.3). Anti-doping laboratories have built tests for it (
           <PaperLink id="esposito-2012" via="doi">
             Esposito 2012
           </PaperLink>
@@ -340,12 +344,12 @@ export default function Tb500Page() {
           <PaperLink id="ho-2012" via="doi">
             Ho 2012
           </PaperLink>
-          ). We could not open the World Anti-Doping Agency&rsquo;s prohibited list to confirm its current wording.
+          ).
         </p>
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Studies behind this page</h2>
+        <h2 className="text-3xl font-bold">Studies behind this page</h2>
         <h3 className="mt-6 text-xl font-bold">Studies of TB-500 ({tb500.length})</h3>
         <div className="mt-4 grid gap-5">
           {tb500.map((s) => (
@@ -364,7 +368,7 @@ export default function Tb500Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

@@ -69,11 +69,11 @@ export default function CollagenBenefitsPage() {
         / Collagen peptide benefits
       </nav>
       <PageKindLabel path="/peptides/collagen-peptides-benefits" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Collagen peptide benefits: what the studies show</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Collagen peptide benefits: what the studies show</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           The best-supported benefit is for skin. Meta-analyses of randomised trials found better skin hydration and
           elasticity from oral collagen peptides than from placebo, though the trials have biases and the size of the
           effect is uncertain. For muscle the evidence is one trial in older men who were also exercising, and for
@@ -85,7 +85,7 @@ export default function CollagenBenefitsPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Skin</h2>
+        <h2 className="text-3xl font-bold">Skin</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           Two meta-analyses of randomised trials point the same way: one pooled{" "}
           <PaperLink id="de-miranda-2021" via="doi">
@@ -118,7 +118,7 @@ export default function CollagenBenefitsPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Muscle</h2>
+        <h2 className="text-3xl font-bold">Muscle</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           In a randomised, double-blind trial of 53 older men with sarcopenia, everyone did resistance training, and the
           group taking 15 g a day of collagen peptides gained more fat-free mass and quadriceps strength than the placebo
@@ -132,7 +132,7 @@ export default function CollagenBenefitsPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Joints</h2>
+        <h2 className="text-3xl font-bold">Joints</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           A meta-analysis of randomised placebo-controlled trials in osteoarthritis found a lower overall WOMAC score
           and lower pain on a visual scale with collagen, and better stiffness, but the WOMAC pain and physical-function
@@ -146,7 +146,7 @@ export default function CollagenBenefitsPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">How each use is rated</h2>
+        <h2 className="text-3xl font-bold">How each use is rated</h2>
         <div className="mt-6 grid gap-5 sm:grid-cols-3">
           <TopicCard slug="skin" compact />
           <TopicCard slug="muscle" compact />
@@ -159,7 +159,7 @@ export default function CollagenBenefitsPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

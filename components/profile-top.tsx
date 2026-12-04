@@ -7,6 +7,7 @@ import { RatingBadge } from "@/components/evidence-meter";
 import { FundingMix } from "@/components/evidence-charts";
 import { HumanEvidence } from "@/components/human-evidence";
 import { PageKindLabel } from "@/components/guide-links";
+import { CARD } from "@/components/ui";
 import { PhoneClamp } from "@/components/phone-clamp";
 import { StatusChip, rating, withTerms } from "@/components/profile-facts";
 import { ROUTE_LABEL } from "@/components/ranked-list";
@@ -14,7 +15,7 @@ import { RouteIcon } from "@/components/route-icon";
 import { StudyMix } from "@/components/study-mix";
 import { StudyTimeline } from "@/components/study-timeline";
 
-const ROW = "border-b border-line py-3 first:pt-0 last:border-b-0";
+const ROW = "border-b border-line py-3 first:pt-0 last:border-b-0 last:pb-0";
 const DT = "text-sm text-muted";
 
 /**
@@ -49,25 +50,26 @@ export function ProfileTop({
         / {name}
       </nav>
       <PageKindLabel path={path} />
-      <div className="mt-2 grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="mt-2 grid grid-cols-1 gap-x-8 gap-y-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div>
-          <h1 className="text-4xl font-bold leading-[1.05] sm:text-5xl [text-wrap:balance]">{title}</h1>
+          <h1 className="text-4xl font-bold sm:text-5xl [text-wrap:balance]">{title}</h1>
           <h2 id="short-answer" className="sr-only">
             Short answer
           </h2>
           <div className="mt-5">
             <PhoneClamp fade="from-bg">
-              <p className="max-w-prose font-heading text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+              <p className="max-w-prose text-lg [text-wrap:pretty]">
                 {children}
               </p>
             </PhoneClamp>
           </div>
+          <HumanEvidence facts={f} />
         </div>
-        <section aria-labelledby="facts">
+        <section aria-labelledby="facts" className={`${CARD} self-start`}>
           <h2 id="facts" className="sr-only">
             Quick facts
           </h2>
-          <dl>
+          <dl className="gap-x-10 md:max-lg:-mt-3 md:max-lg:columns-2 md:max-lg:[&>div]:!pt-3 [&>div]:break-inside-avoid">
             <div className={ROW}>
               <dt className={DT}>What it is</dt>
               <dd>{f.what}</dd>
@@ -106,11 +108,9 @@ export function ProfileTop({
         </section>
       </div>
 
-      <HumanEvidence facts={f} />
-
-      <div className="mt-14 grid gap-x-16 gap-y-12 lg:grid-cols-2">
-        <section aria-labelledby="ratings">
-          <h2 id="ratings" className="text-3xl font-bold leading-[1.15]">
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <section aria-labelledby="ratings" className={CARD}>
+          <h2 id="ratings" className="text-2xl font-bold">
             How each use is rated
           </h2>
           <ul className="mt-4">
@@ -139,8 +139,8 @@ export function ProfileTop({
             )}
           </ul>
         </section>
-        <section aria-labelledby="mix">
-          <h2 id="mix" className="text-3xl font-bold leading-[1.15]">
+        <section aria-labelledby="mix" className={CARD}>
+          <h2 id="mix" className="text-2xl font-bold">
             The {studies.length} studies we summarised
           </h2>
           <div className="mt-6 space-y-8">

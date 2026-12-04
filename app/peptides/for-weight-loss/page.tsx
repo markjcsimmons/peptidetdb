@@ -74,11 +74,11 @@ export default function ForWeightLossPage() {
         / Peptides for weight loss
       </nav>
       <PageKindLabel path="/peptides/for-weight-loss" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Peptides for weight loss: what the studies show</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Peptides for weight loss: what the studies show</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           Yes, for one kind of peptide. The GLP-1-based drugs semaglutide and tirzepatide are peptides, and large
           placebo-controlled trials found average weight loss of about 15% to 21% over 68 to 72 weeks. They are
           prescription medicines with side effects, most of the weight returns after stopping, and they also reduce lean
@@ -95,7 +95,7 @@ export default function ForWeightLossPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Two different things sold as &ldquo;peptides for weight loss&rdquo;</h2>
+        <h2 className="text-3xl font-bold">Two different things sold as &ldquo;peptides for weight loss&rdquo;</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">Prescription GLP-1-based drugs.</strong> Semaglutide acts like the hormone
@@ -111,7 +111,7 @@ export default function ForWeightLossPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What the GLP-1 drug trials show</h2>
+        <h2 className="text-3xl font-bold">What the GLP-1 drug trials show</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-3 pl-6 text-soft">
           <li>
             <strong className="text-fg">Semaglutide, 2.4 mg weekly.</strong> In{" "}
@@ -152,7 +152,7 @@ export default function ForWeightLossPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The trade-offs</h2>
+        <h2 className="text-3xl font-bold">The trade-offs</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-3 pl-6 text-soft">
           <li>
             <strong className="text-fg">Side effects.</strong> Nausea and diarrhoea were the most common problems with
@@ -183,7 +183,7 @@ export default function ForWeightLossPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Unapproved, compounded and &ldquo;research&rdquo; products</h2>
+        <h2 className="text-3xl font-bold">Unapproved, compounded and &ldquo;research&rdquo; products</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           FDA&rsquo;s page on unapproved GLP-1 drugs says compounded drugs are not FDA approved and are not reviewed for
           safety, effectiveness or quality before they are marketed. It reports adverse events, some leading to
@@ -220,7 +220,7 @@ export default function ForWeightLossPage() {
 
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

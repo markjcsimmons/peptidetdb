@@ -327,13 +327,13 @@ export default function BestPeptidesForSkinPage() {
         / Best peptides for skin
       </nav>
       <PageKindLabel path="/peptides/best-peptides-for-skin" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">
         Best peptides for skin, ranked by the evidence
       </h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           Oral collagen peptides have the strongest human evidence of the peptides sold for skin: meta-analyses of
           randomised trials found better hydration and elasticity than placebo, though the trials have biases and the
           size of the benefit is uncertain. Fish-derived collagen, creams with cosmetic peptides such as argireline, and
@@ -347,7 +347,7 @@ export default function BestPeptidesForSkinPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold leading-[1.15]">
+        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold">
           How this ranking works
         </h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
@@ -367,7 +367,7 @@ export default function BestPeptidesForSkinPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The ranking in detail</h2>
+        <h2 className="text-3xl font-bold">The ranking in detail</h2>
         <RankedCards options={OPTIONS} />
         <p className="mt-5 max-w-prose text-sm text-muted">
           Not ranked: injectable peptides such as BPC-157 and TB-500. We have summarised no skin study of them, which is
@@ -376,7 +376,7 @@ export default function BestPeptidesForSkinPage() {
       </section>
 
       <section id="grades" className="mt-14 scroll-mt-6">
-        <h2 className="text-3xl font-bold leading-[1.15]">Topical peptide products: scoring sheets</h2>
+        <h2 className="text-3xl font-bold">Topical peptide products: scoring sheets</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           {cap(numberWord(TOPICAL.length))} peptide creams and serums
           {SCALP.length > 0 && (
@@ -400,7 +400,7 @@ export default function BestPeptidesForSkinPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">If you are choosing</h2>
+        <h2 className="text-3xl font-bold">If you are choosing</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">A collagen supplement:</strong> the trials tested peptides by mouth, and the
@@ -440,7 +440,7 @@ export default function BestPeptidesForSkinPage() {
       <ProductsForGoal areas={["skin"]} title="Products for skin" label="the skin" />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

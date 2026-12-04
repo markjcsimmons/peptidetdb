@@ -273,11 +273,11 @@ export default function NootropicPeptidesPage() {
         / Nootropic peptides
       </nav>
       <PageKindLabel path="/peptides/nootropic-peptides" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Nootropic peptides, ranked by the evidence</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Nootropic peptides, ranked by the evidence</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           No peptide has good evidence as a memory or focus aid for healthy people: we found no trial in healthy adults for any
           of them. Cerebrolysin has the most trials, all in people with stroke, brain injury or dementia, and they disagree. A
           fish hydrolysate helped memory in one small trial in older adults. Semax and Noopept rest on a few Russian studies
@@ -290,7 +290,7 @@ export default function NootropicPeptidesPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold leading-[1.15]">How this ranking works</h2>
+        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold">How this ranking works</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The list is ordered by how strong the human evidence is, using the ratings on our{" "}
           <Link href="/science/topics/brain" className="link">
@@ -305,7 +305,7 @@ export default function NootropicPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The ranking in detail</h2>
+        <h2 className="text-3xl font-bold">The ranking in detail</h2>
         <RankedCards options={OPTIONS} />
         <p className="mt-5 max-w-prose text-sm text-muted">
           Not covered: non-peptide nootropics such as piracetam, caffeine and herbal products, and sleep peptides, which have
@@ -318,7 +318,7 @@ export default function NootropicPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">If you are choosing</h2>
+        <h2 className="text-3xl font-bold">If you are choosing</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">Unapproved compounds sold online:</strong> semax, dihexa and similar products are not
@@ -349,7 +349,7 @@ export default function NootropicPeptidesPage() {
       <ProductsForGoal areas={["brain", "stress"]} title="Products for memory, focus and stress" label="memory, focus or stress" />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

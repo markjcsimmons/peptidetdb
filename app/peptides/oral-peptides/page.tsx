@@ -506,12 +506,12 @@ export default function OralPeptidesPage() {
         / Oral peptides
       </nav>
       <PageKindLabel path="/peptides/oral-peptides" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Oral peptides: do they work? Ranked by the evidence</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Oral peptides: do they work? Ranked by the evidence</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
       <DisclosureNote graded />
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           Peptides can work by mouth, but mostly when they are engineered for it: oral semaglutide needs an absorption enhancer, and
           the prescription gut drugs act inside the gut. Oral collagen has consistent trial evidence for skin, and small trials of
           fish and milk hydrolysates are limited. For capsules of specific &ldquo;targeted&rdquo; peptides sold as supplements,
@@ -525,7 +525,7 @@ export default function OralPeptidesPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Why swallowing a peptide is hard</h2>
+        <h2 className="text-3xl font-bold">Why swallowing a peptide is hard</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           Digestive enzymes break peptides down and the gut wall blocks most of what is left. A review of oral delivery lists these
           hurdles (
@@ -544,7 +544,7 @@ export default function OralPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold leading-[1.15]">How this ranking works</h2>
+        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold">How this ranking works</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The list is ordered by how strong the human evidence is, using the ratings on our{" "}
           <Link href="/science/topics/oral-peptides" className="link">
@@ -575,7 +575,7 @@ export default function OralPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The ranking in detail</h2>
+        <h2 className="text-3xl font-bold">The ranking in detail</h2>
         <RankedCards
           options={OPTIONS.map((o) => ({ ...o, extra: { label: "Safety and product testing.", body: TESTING[o.name] } }))}
         />
@@ -587,7 +587,7 @@ export default function OralPeptidesPage() {
       </section>
 
       <section id="grades" className="mt-14 scroll-mt-6">
-        <h2 className="text-3xl font-bold leading-[1.15]">Oral peptide products, graded</h2>
+        <h2 className="text-3xl font-bold">Oral peptide products, graded</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The ranking above rates ingredients. Here we grade products: Pürblack&rsquo;s {numberWord(GRADE_COUNTS.purblack)} peptide
           capsules and {numberWord(GRADE_COUNTS.oralOther)} other oral peptide supplements ({ORAL_MIX}), each scored out of 100
@@ -615,7 +615,7 @@ export default function OralPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">If you are choosing</h2>
+        <h2 className="text-3xl font-bold">If you are choosing</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">Ask what was tested and in whom.</strong> A trial of one defined peptide, or of a named
@@ -644,7 +644,7 @@ export default function OralPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

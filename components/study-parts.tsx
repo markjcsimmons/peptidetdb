@@ -1,76 +1,32 @@
 import Link from "next/link";
-import {
-  DELIVERY_LABEL,
-  KIND_HINT,
-  KIND_LABEL,
-  PEPTIDE_LABEL,
-  TOPIC_LABEL,
-  shortCite,
-  type Study,
-} from "@/lib/studies";
+import { KIND_LABEL, PEPTIDE_LABEL, shortCite, type Study } from "@/lib/studies";
+import { SIZE } from "@/lib/study-meta";
 import { trimText } from "@/lib/format";
+import { CARD } from "@/components/ui";
 
-export function KindBadge({ kind }: { kind: Study["kind"] }) {
-  return (
-    <span className="chip border-accent text-accent" title={KIND_HINT[kind]}>
-      {KIND_LABEL[kind]}
-    </span>
-  );
-}
-
-/**
- * Chips for a study. `compact` (used on list cards) keeps the design badge, up to two topics and up to two
- * peptides, and folds the rest into "+N more"; the study's own page shows everything.
- */
-export function StudyChips({ study, compact = false }: { study: Study; compact?: boolean }) {
-  const topics = compact ? study.topics.slice(0, 2) : study.topics;
-  const peptides = compact ? study.peptides.slice(0, 2) : study.peptides;
-  const hidden = compact
-    ? study.topics.length - topics.length + (study.peptides.length - peptides.length) + study.delivery.length
-    : 0;
-  return (
-    <div className="flex flex-wrap gap-2">
-      <KindBadge kind={study.kind} />
-      {topics.map((t) => (
-        <Link key={t} href={`/science/topics/${t}`} className="chip hover:text-fg">
-          {TOPIC_LABEL[t]}
-        </Link>
-      ))}
-      {peptides.map((p) => (
-        <span key={p} className="chip">
-          {PEPTIDE_LABEL[p]}
-        </span>
-      ))}
-      {!compact &&
-        study.delivery.map((d) => (
-          <span key={d} className="chip">
-            {DELIVERY_LABEL[d]}
-          </span>
-        ))}
-      {hidden > 0 && <span className="chip">+{hidden} more</span>}
-    </div>
-  );
-}
-
+/** One study in a list: what kind of study, how many people, and what it found in a sentence or two. */
 export function StudyCard({ study }: { study: Study }) {
+  const size = SIZE[study.id];
   return (
-    <article className="rounded-card border border-line bg-card p-6">
-      <StudyChips study={study} compact />
-      <h3 className="mt-3 text-lg font-semibold leading-snug">
-        <Link href={`/science/${study.id}`} className="hover:underline">
+    <article className={CARD}>
+      <p className="text-caption text-muted">
+        <span className="font-medium text-accent">{KIND_LABEL[study.kind]}</span>
+        {size ? ` · ${size.people.toLocaleString("en-US")} ${size.people === 1 ? "person" : "people"}` : ""} ·{" "}
+        {study.peptides
+          .slice(0, 2)
+          .map((p) => PEPTIDE_LABEL[p])
+          .join(", ")}
+        {study.peptides.length > 2 ? ` and ${study.peptides.length - 2} more` : ""}
+      </p>
+      <h3 className="mt-1.5 font-semibold leading-snug">
+        <Link href={`/science/${study.id}`} className="hover:text-accent hover:underline">
           {study.title.replace(/\.$/, "")}
         </Link>
       </h3>
       <p className="mt-1 text-sm text-muted">
         {shortCite(study)} · <em>{study.journal}</em>
-        {study.population ? ` · ${study.population}` : ""}
       </p>
-      <p className="mt-3 text-sm">{trimText(study.finding, 260)}</p>
-      <p className="mt-1 text-sm">
-        <Link href={`/science/${study.id}`} className="link-solo">
-          What it found and what it doesn&apos;t show
-        </Link>
-      </p>
+      <p className="mt-2.5 text-sm text-soft [text-wrap:pretty]">{trimText(study.finding, 260)}</p>
     </article>
   );
 }

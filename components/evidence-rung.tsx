@@ -19,32 +19,18 @@ export function EvidenceRung({ kind }: { kind: StudyKind }) {
   const at = RUNG_OF[kind];
   const off = kind === "lab-analysis" ? "a laboratory analysis tests a product or method, not a treatment" : "a review summarises other studies";
   return (
-    <div className="rounded-tile border border-line bg-card p-5" data-noprint>
-      <p className="text-caption font-semibold text-muted">Where this design sits</p>
-      <ol
-        className="mt-3 grid grid-cols-5 items-end gap-1.5"
-        aria-label={at === null ? `Not on the ladder: ${off}` : `Rung ${at + 1} of 5: ${RUNGS[at]}`}
-      >
-        {RUNGS.map((r, i) => {
-          const on = i === at;
-          return (
-            <li key={r} className="flex flex-col gap-1.5">
-              <span
-                aria-hidden="true"
-                className="block rounded-t-md"
-                style={{
-                  height: 12 + i * 8,
-                  background: on ? "var(--accent)" : "var(--track)",
-                  opacity: at === null ? 0.5 : 1,
-                }}
-              />
-              <span className={`text-caption leading-tight ${on ? "font-semibold text-accent" : "text-muted"}`}>
-                {r}
-                {on && <span className="sr-only"> (this study)</span>}
-              </span>
+    <div data-noprint>
+      <p className="text-sm text-muted">Where this kind of study sits</p>
+      <ol className="mt-2 text-sm" aria-label={at === null ? `Not on the ladder: ${off}` : `Rung ${at + 1} of 5: ${RUNGS[at]}`}>
+        {RUNGS.map((r, i) => ({ r, i }))
+          .reverse()
+          .map(({ r, i }) => (
+            <li key={r} className={`flex items-center gap-2.5 py-0.5 ${i === at ? "font-semibold text-accent" : "text-muted"}`}>
+              <span aria-hidden className={`h-2 w-2 shrink-0 rounded-full ${i === at ? "bg-accent" : "bg-line"}`} />
+              {r}
+              {i === at && <span className="sr-only"> (this study)</span>}
             </li>
-          );
-        })}
+          ))}
       </ol>
       {at === null && (
         <p className="mt-3 text-sm text-soft">

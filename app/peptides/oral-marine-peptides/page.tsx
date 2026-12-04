@@ -107,11 +107,11 @@ export default function OralMarinePeptidesPage() {
         / Oral marine peptides
       </nav>
       <PageKindLabel path="/peptides/oral-marine-peptides" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Do oral marine peptides work?</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Do oral marine peptides work?</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           Partly. Fish-derived collagen peptides have randomised trials for skin, and a few small human studies
           exist for blood pressure, sleep, memory and recovery. Most are small, several report funding ties to a
           company with an interest in the product, and some found no benefit over placebo. For joints and tendons, immune function and

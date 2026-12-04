@@ -241,11 +241,11 @@ export default function PeptidesForHairGrowthPage() {
         / Peptides for hair growth
       </nav>
       <PageKindLabel path="/peptides/peptides-for-hair-growth" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Peptides for hair growth, ranked by the evidence</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Peptides for hair growth, ranked by the evidence</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           No peptide has strong human evidence for hair growth. The best-supported are scalp lotions and serums with cosmetic
           peptides, which have a few small trials and a favourable 2026 systematic review, but most combine the peptide with
           other ingredients. Oral collagen and scalp injections each rest on a few trials. Thymosin beta-4 has only animal
@@ -258,7 +258,7 @@ export default function PeptidesForHairGrowthPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold leading-[1.15]">How this ranking works</h2>
+        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold">How this ranking works</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The list is ordered by how strong the human evidence is, using the ratings on our{" "}
           <Link href="/science/topics/hair" className="link">
@@ -274,7 +274,7 @@ export default function PeptidesForHairGrowthPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The ranking in detail</h2>
+        <h2 className="text-3xl font-bold">The ranking in detail</h2>
         <RankedCards options={OPTIONS} />
         <p className="mt-5 max-w-prose text-sm text-muted">
           Not ranked: copper peptide (GHK-Cu) on its own. We summarise no hair trial of it alone, although the 2026 review
@@ -284,7 +284,7 @@ export default function PeptidesForHairGrowthPage() {
 
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">A peptide drug linked to hair loss</h2>
+        <h2 className="text-3xl font-bold">A peptide drug linked to hair loss</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The reverse question matters to people using GLP-1 weight-loss drugs such as semaglutide and tirzepatide. A 2026
           meta-analysis of 9 interventional studies with 4,114 people found hair loss was{" "}
@@ -302,7 +302,7 @@ export default function PeptidesForHairGrowthPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">If you are choosing</h2>
+        <h2 className="text-3xl font-bold">If you are choosing</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">A scalp product:</strong> look for whether the ingredient and dose match what a
@@ -339,7 +339,7 @@ export default function PeptidesForHairGrowthPage() {
       <ProductsForGoal areas={["hair"]} title="Products for hair" label="hair" />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

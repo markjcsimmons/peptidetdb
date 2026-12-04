@@ -79,11 +79,11 @@ export default function CollagenPeptidesPage() {
         / Collagen peptides
       </nav>
       <PageKindLabel path="/peptides/collagen-peptides" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Collagen peptides: what the evidence shows</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Collagen peptides: what the evidence shows</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           Collagen peptides are collagen broken into short fragments. They are among the best-studied peptide supplements. The
           human evidence is strongest for skin hydration and elasticity, weaker for muscle (they add to the effect of
           resistance training) and mixed for joints. The trials have biases, so how large any benefit is remains
@@ -95,7 +95,7 @@ export default function CollagenPeptidesPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What collagen peptides are</h2>
+        <h2 className="text-3xl font-bold">What collagen peptides are</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           Collagen is the main structural protein in skin, bone and connective tissue. Collagen peptides, also called
           hydrolysed collagen, are collagen that has been broken into much smaller pieces. They are sold as powders,
@@ -114,7 +114,7 @@ export default function CollagenPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What the studies show, use by use</h2>
+        <h2 className="text-3xl font-bold">What the studies show, use by use</h2>
         <div className="mt-6 grid gap-5 sm:grid-cols-3">
           <TopicCard slug="skin" compact />
           <TopicCard slug="muscle" compact />
@@ -177,7 +177,7 @@ export default function CollagenPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Marine, bovine and other sources</h2>
+        <h2 className="text-3xl font-bold">Marine, bovine and other sources</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           Several placebo-controlled trials used fish-derived collagen, but we found no trial that compares marine and
           bovine collagen head to head, so no one can say from the studies which is better. Read{" "}
@@ -192,7 +192,7 @@ export default function CollagenPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Safety</h2>
+        <h2 className="text-3xl font-bold">Safety</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           A 2026 systematic review of 25 randomised trials reports collagen peptides{" "}
           <PaperLink id="bassila-2026" via="doi">
@@ -212,7 +212,7 @@ export default function CollagenPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Checking a product</h2>
+        <h2 className="text-3xl font-bold">Checking a product</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           We found no published study of contaminants in collagen supplements, so a batch-level lab report is the only
           way to check one. Look for a lot number that matches your container, a named lab, and results with numbers
@@ -229,7 +229,7 @@ export default function CollagenPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What we have not covered</h2>
+        <h2 className="text-3xl font-bold">What we have not covered</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>Hair, nails, gut health, bone density and sleep. That is a gap in our coverage, not a finding.</li>
           <li>Differences between collagen types and between brands.</li>
@@ -238,7 +238,7 @@ export default function CollagenPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

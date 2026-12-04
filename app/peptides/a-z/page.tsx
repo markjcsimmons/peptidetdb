@@ -45,7 +45,7 @@ export default function PeptidesAZPage() {
   }));
 
   return (
-    <div className="mx-auto max-w-5xl lg:mx-0">
+    <div>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -63,7 +63,7 @@ export default function PeptidesAZPage() {
         </Link>{" "}
         / A–Z
       </nav>
-      <h1 className="mt-4 text-4xl font-bold leading-[1.05] sm:text-5xl">Peptides A–Z</h1>
+      <h1 className="mt-4 text-4xl font-bold sm:text-5xl">Peptides A–Z</h1>
       <p className="mt-4 max-w-prose text-lg text-soft [text-wrap:pretty]">
         Every peptide, peptide drug and peptide product type in our study registry: {items.length} entries from{" "}
         {STUDIES.length} study summaries. Each entry links to its studies, the rankings that include it and the evidence

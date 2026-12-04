@@ -13,10 +13,10 @@ export async function GET() {
       (
         <div style={{ width: "100%", height: "100%", display: "flex", background: "#ffffff", borderRadius: 8 }}>
           <svg width="32" height="32" viewBox="0 0 32 32">
-            <path d="M8 21 L16 10 L24 21" stroke="#14248a" strokeWidth="2.2" fill="none" strokeLinejoin="round" />
-            <circle cx="8" cy="21" r="5" fill="#14248a" />
-            <circle cx="16" cy="10" r="5" fill="#5468d4" />
-            <circle cx="24" cy="21" r="5" fill="#93a2ee" />
+            <path d="M8 21 L16 10 L24 21" stroke="#0f5562" strokeWidth="2.2" fill="none" strokeLinejoin="round" />
+            <circle cx="8" cy="21" r="5" fill="#0f5562" />
+            <circle cx="16" cy="10" r="5" fill="#5f9aa3" />
+            <circle cx="24" cy="21" r="5" fill="#b4d0d4" />
           </svg>
         </div>
       ),

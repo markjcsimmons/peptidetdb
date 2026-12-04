@@ -80,7 +80,7 @@ export default function ByGoalPage() {
         </Link>{" "}
         / By goal
       </nav>
-      <h1 className="mt-4 text-4xl font-bold leading-[1.05] sm:text-5xl">Peptides by goal</h1>
+      <h1 className="mt-4 text-4xl font-bold sm:text-5xl">Peptides by goal</h1>
       <p className="mt-4 max-w-prose text-lg text-soft [text-wrap:pretty]">
         Pick what you want to know about. Each page ranks peptide types, not products, by how strong the human evidence
         is, and says what the studies do not show. The ratings are the same on every page and come from our{" "}
@@ -98,13 +98,13 @@ export default function ByGoalPage() {
       </details>
 
       <section className="mt-12" aria-labelledby="goals">
-        <h2 id="goals" className="text-3xl font-bold leading-[1.15]">
+        <h2 id="goals" className="text-3xl font-bold">
           Goals
         </h2>
         <p className="mt-2 max-w-prose text-sm text-muted">
           Each card shows the best and the least-supported option on that page, never only the best.
         </p>
-        <ul className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {GOALS.map((g) => (
             <GoalTile key={g.id} goal={g} />
           ))}
@@ -132,7 +132,7 @@ export default function ByGoalPage() {
               {s.title}
             </h2>
             <p className="mt-2 max-w-prose text-sm text-muted">{s.intro}</p>
-            <ul className="mt-5 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {guides.map((g) => (
                 <li key={g.path}>
                   <Link

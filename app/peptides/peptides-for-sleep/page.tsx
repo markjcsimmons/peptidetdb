@@ -229,11 +229,11 @@ export default function PeptidesForSleepPage() {
         / Peptides for sleep
       </nav>
       <PageKindLabel path="/peptides/peptides-for-sleep" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Peptides for sleep, ranked by the evidence</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Peptides for sleep, ranked by the evidence</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           No peptide has strong human evidence for sleep. Casein hydrolysate and collagen taken before bed each have one or two
           small trials with mixed results, and fish hydrolysate did not beat placebo. DSIP, the best-known sleep peptide, has a
           few small injected trials from 1987 to 1992 that disagree with each other, and we found no human sleep trial of
@@ -246,7 +246,7 @@ export default function PeptidesForSleepPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold leading-[1.15]">How this ranking works</h2>
+        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold">How this ranking works</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The list is ordered by how strong the human evidence is, using the ratings on our{" "}
           <Link href="/science/topics/brain" className="link">
@@ -261,7 +261,7 @@ export default function PeptidesForSleepPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The ranking in detail</h2>
+        <h2 className="text-3xl font-bold">The ranking in detail</h2>
         <RankedCards options={OPTIONS} />
         <p className="mt-5 max-w-prose text-sm text-muted">
           Not covered: melatonin, the amino acid glycine, magnesium, herbal sleep aids and sleep medicines, which are not
@@ -275,7 +275,7 @@ export default function PeptidesForSleepPage() {
 
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">If you are choosing</h2>
+        <h2 className="text-3xl font-bold">If you are choosing</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">An oral supplement:</strong> the trials tested specific products, and one combined the
@@ -316,7 +316,7 @@ export default function PeptidesForSleepPage() {
       <ProductsForGoal areas={["sleep"]} title="Products for sleep" label="sleep" />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

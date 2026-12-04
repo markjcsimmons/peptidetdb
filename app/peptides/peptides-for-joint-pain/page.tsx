@@ -309,11 +309,11 @@ export default function PeptidesForJointPainPage() {
         / Peptides for joint pain
       </nav>
       <PageKindLabel path="/peptides/peptides-for-joint-pain" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Peptides for joint pain, ranked by the evidence</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Peptides for joint pain, ranked by the evidence</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           Collagen has the most human evidence of the peptide-type supplements sold for joints, but the results are mixed:
           meta-analyses in osteoarthritis disagree with each other on some measures, trials in people with sports-related knee
           pain split between benefit and no difference, and the placebo groups often improved too. Collagen for tendon
@@ -327,7 +327,7 @@ export default function PeptidesForJointPainPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold leading-[1.15]">How this ranking works</h2>
+        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold">How this ranking works</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The list is ordered by how strong the human evidence is, using the ratings on our{" "}
           <Link href="/science/topics/joints" className="link">
@@ -342,7 +342,7 @@ export default function PeptidesForJointPainPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The ranking in detail</h2>
+        <h2 className="text-3xl font-bold">The ranking in detail</h2>
         <RankedCards options={OPTIONS} />
         <p className="mt-5 max-w-prose text-sm text-muted">
           Not covered: glucosamine, chondroitin, hyaluronic acid and other non-peptide supplements, collagen in joints other
@@ -351,7 +351,7 @@ export default function PeptidesForJointPainPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">If you are choosing</h2>
+        <h2 className="text-3xl font-bold">If you are choosing</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">A collagen supplement:</strong> the trials tested specific products, and the abstracts
@@ -391,7 +391,7 @@ export default function PeptidesForJointPainPage() {
       <ProductsForGoal areas={["joints", "tendons"]} title="Products for joints and tendons" label="joints or tendons" />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

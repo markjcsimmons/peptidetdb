@@ -109,7 +109,7 @@ export default function BestCollagenPeptidesPage() {
         / {COLLAGEN_PAGE_TITLE}
       </nav>
       <PageKindLabel path="/peptides/best-collagen-peptides" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">
         {COLLAGEN_PAGE_TITLE}
       </h1>
       <p className="mt-2 text-sm text-muted">
@@ -118,7 +118,7 @@ export default function BestCollagenPeptidesPage() {
       </p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           We graded {GRADE_COUNTS.collagen} collagen brands out of 100 with our published rubric. <strong>Momentous scored highest (86)</strong>,
           followed by Puori (81) and Transparent Labs (80): the only three that publish lab reports for the lot you buy.
           Without such a report a product cannot rate above &ldquo;Partly documented&rdquo;, and the other {numberWord(GRADE_COUNTS.collagenNoLot)} scored{" "}
@@ -144,7 +144,7 @@ export default function BestCollagenPeptidesPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 id="how-we-checked" className="scroll-mt-6 text-3xl font-bold leading-[1.15]">How we checked, and what this page is not</h2>
+        <h2 id="how-we-checked" className="scroll-mt-6 text-3xl font-bold">How we checked, and what this page is not</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft [text-wrap:pretty]">
           <li>
             <strong className="text-fg">What counts as a batch report.</strong> A lab report for a particular lot, with the
@@ -199,7 +199,7 @@ export default function BestCollagenPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What the science says, and what it cannot say about a brand</h2>
+        <h2 className="text-3xl font-bold">What the science says, and what it cannot say about a brand</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           Human trials of swallowed collagen peptides point the same way for skin hydration and elasticity, though most
           trials have limits and the size of the effect is uncertain (
@@ -225,7 +225,7 @@ export default function BestCollagenPeptidesPage() {
       </section>
 
       <section id="grades" className="mt-14 scroll-mt-6">
-        <h2 className="text-3xl font-bold leading-[1.15]">The grades in detail</h2>
+        <h2 className="text-3xl font-bold">The grades in detail</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The table at the top of the page ranks the grades. Open a product&rsquo;s sheet below for every criterion with its
           points, what we found and a link to the document. &ldquo;Could not check&rdquo; counts as 0; if a brand sends us the
@@ -241,7 +241,7 @@ export default function BestCollagenPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Group 1: publish batch-specific lab reports ({REPORTED.length})</h2>
+        <h2 className="text-3xl font-bold">Group 1: publish batch-specific lab reports ({REPORTED.length})</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The sections below are the documentation record behind the grades, grouped by what we found. For each brand in
           this group we opened the reports ourselves. Each has strengths and gaps, shown side by side.
@@ -314,7 +314,7 @@ export default function BestCollagenPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Group 2: listed by NSF, no batch report found ({CERTIFIED.length})</h2>
+        <h2 className="text-3xl font-bold">Group 2: listed by NSF, no batch report found ({CERTIFIED.length})</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           NSF describes its{" "}
           <a href={NSF_SUPPLEMENT_PAGE} target="_blank" rel="noopener noreferrer" className="link">
@@ -358,7 +358,7 @@ export default function BestCollagenPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Group 3: we could not verify the testing claim ({UNVERIFIED.length})</h2>
+        <h2 className="text-3xl font-bold">Group 3: we could not verify the testing claim ({UNVERIFIED.length})</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           For these brands we did not find a batch report or a matching registry listing, or we could not check the
           certification the brand cites. That is a statement about what we found on {formatDate(COLLAGEN_CHECKED_ON)}, not
@@ -378,7 +378,7 @@ export default function BestCollagenPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Check the tub you are holding</h2>
+        <h2 className="text-3xl font-bold">Check the tub you are holding</h2>
         <ol className="mt-4 max-w-prose list-decimal space-y-2 pl-6 text-soft [text-wrap:pretty]">
           <li>Find the lot (batch) number printed on the container.</li>
           <li>
@@ -404,7 +404,7 @@ export default function BestCollagenPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

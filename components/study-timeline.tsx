@@ -19,7 +19,9 @@ export function StudyTimeline({ studies }: { studies: Study[] }) {
   const step = span > 30 ? 10 : 5;
   const ticks: number[] = [];
   for (let y = Math.ceil(lo / step) * step; y <= hi; y += step) ticks.push(y);
-  if (ticks[ticks.length - 1] !== hi) ticks.push(hi);
+  // Always label the last year, dropping a label it would run into.
+  if (hi - ticks[ticks.length - 1] < span * 0.15) ticks.pop();
+  ticks.push(hi);
 
   const order = (s: Study) => MIX_GROUPS.findIndex((g) => g.kinds.includes(s.kind));
   const byYear = new Map<number, Study[]>();
@@ -63,8 +65,9 @@ export function StudyTimeline({ studies }: { studies: Study[] }) {
           {ticks.map((y) => (
             <span
               key={y}
-              className="absolute top-1 -translate-x-1/2 text-caption text-muted"
-              style={{ left: `${pct(y)}%` }}
+              className="absolute top-1 text-caption text-muted"
+              // The end labels stay inside the chart instead of hanging over its edges.
+              style={{ left: `${pct(y)}%`, transform: `translateX(-${pct(y)}%)` }}
             >
               {y}
             </span>

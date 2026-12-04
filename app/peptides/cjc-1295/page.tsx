@@ -75,7 +75,7 @@ export default function Cjc1295Page() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What it is</h2>
+        <h2 className="text-3xl font-bold">What it is</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The 2006 trials describe CJC-1295 as{" "}
           <PaperLink id="teichman-2006" via="doi">
@@ -91,7 +91,7 @@ export default function Cjc1295Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What the human studies show</h2>
+        <h2 className="text-3xl font-bold">What the human studies show</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-3 pl-6 text-soft">
           <li>
             <strong className="text-fg">Dose-escalation trials (2006).</strong> Two randomised, placebo-controlled
@@ -124,7 +124,7 @@ export default function Cjc1295Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Safety and product quality</h2>
+        <h2 className="text-3xl font-bold">Safety and product quality</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The only safety data are the 28- and 49-day trials, which report no serious adverse reactions. For the class,
           the 2026 reviews describe raised prolactin and cortisol, blood-sugar disturbance, fluid retention, joint pain,
@@ -141,7 +141,7 @@ export default function Cjc1295Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Legal status and sport</h2>
+        <h2 className="text-3xl font-bold">Legal status and sport</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           CJC-1295 is not an approved drug, and it was not one of the seven peptides FDA&rsquo;s advisory committee
           reviewed in July 2026. A 2026 sports-medicine review notes{" "}
@@ -157,7 +157,7 @@ export default function Cjc1295Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Studies behind this page</h2>
+        <h2 className="text-3xl font-bold">Studies behind this page</h2>
         <div className="mt-6 grid gap-5">
           {studies.map((s) => (
             <StudyCard key={s.id} study={s} />
@@ -171,7 +171,7 @@ export default function Cjc1295Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

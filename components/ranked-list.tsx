@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { LEVEL_LABEL, type Level } from "@/lib/topics";
 import { RatingBadge } from "@/components/evidence-meter";
-import { GelTable } from "@/components/gel-table";
+import { CARD } from "@/components/ui";
+import { EvidenceList } from "@/components/evidence-list";
 
 /** How an option is taken. Set only where the page itself makes the route plain; omit it otherwise. */
 export type Route = "oral" | "topical" | "eye" | "injected" | "nasal";
@@ -49,7 +50,7 @@ export function RankedTable({ options, methodHref = "#how-this-ranking-works" }:
 
   return (
     <>
-      <GelTable
+      <EvidenceList
         id="at-a-glance"
         ranked
         rows={options.map((o, i) => ({
@@ -74,18 +75,18 @@ export function RankedTable({ options, methodHref = "#how-this-ranking-works" }:
 export function RankedCards({ options }: { options: RankedOption[] }) {
   checkOrder(options);
   return (
-    <ol className="mt-8">
+    <ol className="mt-6 space-y-4">
       {options.map((o, i) => (
         <li
           key={o.name}
           id={`rank-${i + 1}`}
-          className="grid scroll-mt-6 gap-x-4 border-t border-line py-8 first:border-t-0 first:pt-0 sm:grid-cols-[3rem_minmax(0,1fr)]"
+          className={`${CARD} grid scroll-mt-6 grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3`}
         >
-          <span aria-hidden className="font-heading text-4xl leading-none text-accent max-sm:mb-2">
+          <span aria-hidden className="text-xl tabular-nums text-muted">
             {i + 1}
           </span>
           <div className="min-w-0">
-            <h3 className="text-2xl font-bold leading-tight [text-wrap:balance]">
+            <h3 className="text-xl font-bold leading-snug">
               <span className="sr-only">Rank {i + 1}: </span>
               {o.name}
             </h3>
@@ -100,11 +101,11 @@ export function RankedCards({ options }: { options: RankedOption[] }) {
             </div>
             <div className="mt-5 grid gap-x-8 gap-y-5 md:grid-cols-2">
               <div>
-                <h4 className="font-semibold text-accent">What the studies show</h4>
+                <h4 className="text-sm font-semibold">What the studies show</h4>
                 <p className="mt-1 text-soft [text-wrap:pretty]">{o.shows}</p>
               </div>
               <div>
-                <h4 className="font-semibold text-warn">What they do not show</h4>
+                <h4 className="text-sm font-semibold">What they do not show</h4>
                 <p className="mt-1 text-soft [text-wrap:pretty]">{o.notShown}</p>
               </div>
             </div>

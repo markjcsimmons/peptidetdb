@@ -99,10 +99,10 @@ export default function ArePeptidesSteroidsPage() {
         / Are peptides steroids?
       </nav>
       <PageKindLabel path="/peptides/are-peptides-steroids" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Are peptides steroids?</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Are peptides steroids?</h1>
 
       <ShortAnswer className="mt-7">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           No. Peptides are chains of amino acids. Anabolic steroids are synthetic substances similar to the male sex
           hormone testosterone, a different chemical class with different effects. People mix them up because both come
           up in sport and bodybuilding. &ldquo;Not a steroid&rdquo; does not mean &ldquo;safe&rdquo; or &ldquo;proven&rdquo;,
@@ -113,7 +113,7 @@ export default function ArePeptidesSteroidsPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Two different kinds of substance</h2>
+        <h2 className="text-3xl font-bold">Two different kinds of substance</h2>
         <div className="mt-6 overflow-x-auto rounded-card border border-line bg-card">
           <table className="w-full min-w-[560px] text-left text-base">
             <caption className="sr-only">Peptides compared with anabolic steroids</caption>
@@ -150,7 +150,7 @@ export default function ArePeptidesSteroidsPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Do peptides build muscle?</h2>
+        <h2 className="text-3xl font-bold">Do peptides build muscle?</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The human evidence that exists is modest. In one randomised trial of older men with sarcopenia, collagen
           peptides on top of resistance training were followed by larger strength and muscle gains than training with
@@ -166,7 +166,7 @@ export default function ArePeptidesSteroidsPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Sport and safety</h2>
+        <h2 className="text-3xl font-bold">Sport and safety</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           Not being a steroid does not put a peptide outside the rules of sport: a 2025 systematic review notes that
           BPC-157, for example, is banned in professional sport (
@@ -193,7 +193,7 @@ export default function ArePeptidesSteroidsPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

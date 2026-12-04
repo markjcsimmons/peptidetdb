@@ -26,8 +26,8 @@ type BenefitOption = Option & { areas: string[]; guide: string; guideTitle: stri
 // Buttons on small screens; from `lg` the same buttons become the rows of a side column.
 const CHIP =
   "inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-tile border px-4 text-sm font-medium lg:min-h-9 lg:w-full lg:justify-between lg:whitespace-normal lg:rounded-none lg:border-0 lg:px-2 lg:text-left lg:leading-tight";
-const ON = "border-accent bg-accent text-on-accent lg:bg-gel-on lg:font-semibold lg:text-fg";
-const OFF = "border-line bg-bg hover:border-accent lg:hover:bg-gel";
+const ON = "border-accent bg-accent text-on-accent lg:bg-accent-soft lg:font-semibold lg:text-accent";
+const OFF = "border-line bg-bg hover:border-accent lg:hover:bg-accent-soft";
 const COUNT = "tabular-nums opacity-75";
 const HEAD = "text-sm text-muted";
 
@@ -352,13 +352,13 @@ export function ProductFinder({
         <div
           aria-hidden
           data-md-skip
-          className={`mt-4 hidden gap-x-6 xl:grid ${WIDE_COLUMNS}`}
+          className={`mt-4 hidden gap-x-6 px-5 xl:grid ${WIDE_COLUMNS}`}
         >
           <span className={HEAD}>Product</span>
           <span className={HEAD}>Evidence for its claims</span>
           <span className={`${HEAD} text-right`}>Grade</span>
         </div>
-        <ul className="finder-list mt-2 divide-y divide-line border-y border-line max-xl:mt-4">
+        <ul className="finder-list mt-2 divide-y divide-line rounded-card border border-line bg-card px-5 max-xl:mt-4">
           {ordered.map((r) => (
             <li key={r.id} hidden={!shown.includes(r)} className="py-6">
               {r.node}

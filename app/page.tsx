@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EvidenceGel, GelBands, RATED } from "@/components/evidence-gel";
+import { ALL, COUNTS, DOT, DotRow, EvidenceDots, RATED } from "@/components/evidence-dots";
 import { POPULAR, SEARCHES_DATED } from "@/components/popular-data";
 import { rating } from "@/components/profile-facts";
 import { SITE } from "@/lib/site";
@@ -12,6 +12,8 @@ import { JsonLd } from "@/components/json-ld";
 import { ALL_GRADES } from "@/lib/grades";
 import { BENEFITS, KIND_LABEL, KIND_ORDER, kindOf } from "@/lib/product-finder";
 import { PRODUCT_FACTS } from "@/lib/product-match";
+import { GOALS, goalRatings } from "@/lib/guides";
+import { CARD } from "@/components/ui";
 import { SearchTrigger } from "@/components/site-search";
 import { LATEST_UPDATE, recent, summarise } from "@/lib/updates";
 
@@ -21,7 +23,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/** Most-searched entry points (keyword workbook, US search volume); the gel below covers every goal. */
+/** Most-searched entry points (keyword workbook, US search volume); the goal list below covers the rest. */
 const QUICK = [
   { href: "/peptides/bpc-157", label: "BPC-157" },
   { href: "/peptides/for-weight-loss", label: "Weight loss & GLP-1" },
@@ -66,8 +68,8 @@ const BASICS: { q: string; a: React.ReactNode; href: string; more: string }[] = 
   },
 ];
 
-/** The latest week of updates. */
-const LATEST = recent(7);
+/** The latest month of updates. */
+const LATEST = recent(30);
 
 const FAQ: { q: string; text: string; a: React.ReactNode }[] = [
   {
@@ -129,8 +131,11 @@ const CHECKLIST: { q: string; why: string }[] = [
 
 function FinderLink({ href, label, n }: { href: string; label: string; n: number }) {
   return (
-    <li className="border-t border-line">
-      <Link href={href} className="flex min-h-11 items-center justify-between gap-3 hover:text-accent">
+    <li>
+      <Link
+        href={href}
+        className="flex min-h-11 items-center gap-2 rounded-tile border border-line px-3.5 text-sm hover:border-accent hover:text-accent"
+      >
         {label} <span className="tabular-nums text-muted">{n}</span>
       </Link>
     </li>
@@ -164,118 +169,126 @@ export default function HomePage() {
         }}
       />
 
-      {/* The finding, search and who runs the site */}
-      <section className="grid grid-cols-1 items-end gap-x-16 gap-y-7 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <h1 className="text-4xl font-bold leading-[1.07] sm:text-5xl lg:text-6xl [text-wrap:balance]">
-          {RATED.consistent} of {RATED.uses} peptide uses have consistent results in human trials
-        </h1>
+      {/* First screen: what the site found, search, every goal, the key to the dots and what changed lately */}
+      <section className="grid grid-cols-1 items-center gap-x-12 gap-y-4 md:grid-cols-[minmax(0,1fr)_19rem] lg:grid-cols-[minmax(0,1fr)_25rem]">
         <div>
-          <SearchTrigger variant="hero" />
-          <p className="mt-3 flex flex-wrap gap-x-4" data-md-skip>
-            {QUICK.map((p) => (
-              <Link key={p.href} href={p.href} className="link inline-flex min-h-9 items-center text-sm">
-                {p.label}
-              </Link>
-            ))}
+          <h1 className="text-4xl font-bold">{SITE.tagline}</h1>
+          <p className="mt-2 max-w-[36rem] text-soft [text-wrap:pretty]">
+            We rated {RATED.uses} uses of peptides against the published research. {RATED.consistent} have consistent results in
+            human trials.
           </p>
         </div>
+        <SearchTrigger variant="hero" />
       </section>
-
-      <section id="evidence" aria-labelledby="evidence-title" className="mt-9 scroll-mt-6">
-        <h2 id="evidence-title" className="sr-only">
-          Do peptides work? The evidence for each goal
-        </h2>
-        <EvidenceGel />
-        <p className="mt-4 max-w-[44rem] text-sm text-muted">
-          Each band is one use we rated. The last column is empty because nothing here has large, independent trials that
-          have been repeated.{" "}
-          <Link href="/science/methodology" className="link">
-            How ratings are set
+      <p className="mt-2 flex flex-wrap gap-x-5 md:mt-1" data-md-skip>
+        {QUICK.map((p) => (
+          <Link key={p.href} href={p.href} className="inline-flex min-h-9 items-center text-sm text-accent hover:underline">
+            {p.label}
           </Link>
-        </p>
-        <p className="mt-3 max-w-[44rem] text-sm text-muted">{SITE.disclosure}</p>
-      </section>
+        ))}
+      </p>
 
-      {/* Popularity against evidence */}
-      <section aria-labelledby="popular" className="field-band mt-16 py-14">
-        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[18rem_minmax(0,1fr)]">
-          <div>
-            <h2 id="popular" className="text-3xl font-bold leading-[1.12] sm:text-4xl">
-              Popular does not mean proven
+      <div className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_19rem]">
+        <section id="evidence" aria-labelledby="evidence-title" className="scroll-mt-6 rounded-card border border-line bg-card p-5 md:col-span-2 lg:col-span-1">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 id="evidence-title" className="text-lg font-bold">
+              Do peptides work? Pick a goal
             </h2>
-            <p className="mt-4 text-field-soft [text-wrap:pretty]">
-              The ten most-searched peptides in the US, with a band for each use we rated. Search figures are estimates from{" "}
-              {formatDate(SEARCHES_DATED)}.
-            </p>
-            <p className="mt-2">
-              <Link href="/peptides/most-popular-peptides" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">
-                See all {POPULAR.length}
-              </Link>
-            </p>
+            <Link href="/peptides/by-goal" className="link shrink-0 text-sm">
+              Compare all
+            </Link>
           </div>
-          <div className="gel-wide">
-            <div aria-hidden data-md-skip className="gel-row gel-head items-end pb-2 text-caption leading-tight text-field-soft">
-              <span />
-              <span>No human trials</span>
-              <span>Mostly animals</span>
-              <span>Limited or mixed</span>
-              <span>Consistent</span>
-              <span>Large, repeated</span>
-            </div>
-            <ul>
-              {POPULAR.slice(0, 10).map((e) => {
-                const rs = e.ratings.map(([t, subject]) => rating(t, subject));
-                const good = rs.filter((r) => r.level === "consistent").length;
-                return (
-                  <li key={e.id} className="border-t border-field-line">
-                    <Link href={`/peptides/most-popular-peptides#${e.id}`} className="gel-row min-h-14 py-1.5 hover:bg-field-line">
-                      <span className="leading-tight">
-                        <span className="block font-semibold">{e.name}</span>
-                        <span className="sr-only">: </span>
-                        <span className="block text-caption text-field-soft">
-                          {e.searches.toLocaleString("en-US")}<span className="max-sm:sr-only"> searches a month</span>
-                        </span>
-                      </span>
-                      {rs.length ? <GelBands ratings={rs} className="bg-field-fg" /> : <span className="col-span-5 text-sm text-field-soft">Not rated</span>}
-                      {rs.length ? (
-                        <span className="sr-only">
-                          . {good} of {rs.length} rated uses {good === 1 ? "has" : "have"} consistent human trials
-                        </span>
-                      ) : null}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+          <p className="text-sm text-muted">One dot for each use we rated. The stronger the colour, the stronger the human evidence.</p>
+          <ul className="mt-2 grid grid-cols-1 gap-x-8 md:grid-cols-2">
+            {GOALS.map((g) => (
+              <DotRow key={g.id} href={g.guide} name={g.label} ratings={goalRatings(g)} />
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="all-uses" className="rounded-card border border-line bg-card p-5">
+          <h2 id="all-uses" className="text-lg font-bold">
+            {RATED.uses} uses, one dot each
+          </h2>
+          <div className="mt-3 [&>span]:gap-1.5">
+            <EvidenceDots ratings={ALL} />
           </div>
-        </div>
-      </section>
+          <ul className="mt-3">
+            {COUNTS.map((c) => (
+              <li key={c.label} className="flex items-center gap-2.5 py-1 text-sm">
+                <span aria-hidden className={`${DOT} ${c.dot}`} />
+                <span className="flex-1">{c.label}</span>
+                <span className="sr-only">: </span>
+                <span className="font-semibold tabular-nums">{c.n}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-caption text-muted">
+            Nothing gets our top rating: no use has large, independent trials that have been repeated.{" "}
+            <Link href="/science/methodology" className="link">
+              How ratings are set
+            </Link>
+          </p>
+        </section>
+        <section aria-labelledby="popular" className="rounded-card border border-line bg-card p-5">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 id="popular" className="text-lg font-bold">
+              Most searched
+            </h2>
+            <Link href="/peptides/most-popular-peptides" className="link shrink-0 text-sm">
+              See all {POPULAR.length}
+            </Link>
+          </div>
+          <ul className="mt-2 grid grid-cols-1 gap-x-8 lg:grid-cols-2">
+            {POPULAR.slice(0, 6).map((e) => (
+              <DotRow
+                key={e.id}
+                href={`/peptides/most-popular-peptides#${e.id}`}
+                name={e.name}
+                ratings={e.ratings.map(([t, subject]) => rating(t, subject))}
+              />
+            ))}
+          </ul>
+          <p className="mt-2 text-caption text-muted">Popular does not mean proven. US searches, {formatDate(SEARCHES_DATED)}.</p>
+        </section>
+        <section aria-labelledby="this-week" className="rounded-card border border-line bg-card p-5 md:col-span-2 lg:col-span-1">
+          <h2 id="this-week" className="text-lg font-bold">
+            Latest updates
+          </h2>
+          <p className="mt-1 text-sm text-soft">
+            Month to {formatDate(LATEST_UPDATE)}: {summarise(LATEST)}.{" "}
+            <Link href="/whats-new" className="link">
+              See what&rsquo;s new
+            </Link>
+          </p>
+        </section>
+      </div>
+      <p className="mt-4 max-w-[46rem] px-1 text-sm text-muted">{SITE.disclosure}</p>
 
       {/* Products: each benefit opens the finder with it picked */}
-      <section id="products" className="mt-16 grid scroll-mt-6 gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
-        <div>
-          <h2 className="text-3xl font-bold leading-[1.12] sm:text-4xl">Looking for a product?</h2>
-          <p className="mt-4 text-soft [text-wrap:pretty]">
-            We graded {ALL_GRADES.length} over-the-counter peptide and collagen products on their lab reports, labels and
-            claims, and matched each claim to the human evidence for its ingredient.
-          </p>
-          <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link href="/products" className="inline-flex min-h-12 items-center rounded-tile bg-accent px-6 font-semibold text-on-accent hover:opacity-90">
-              Open the product finder
-            </Link>
-            <Link href="/grading-rubric" className="link-solo">
-              How we grade products
-            </Link>
-          </p>
-          <p className="mt-4 text-sm text-muted [text-wrap:pretty]">
-            A listing is not a recommendation, and no trial has compared these brands with each other. We take no payment or
-            affiliate commission from any brand. The products include Pürblack&rsquo;s, graded by the same rules.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-x-8">
+      <section id="products" className={`${CARD} mt-12 scroll-mt-6`}>
+        <h2 className="text-2xl font-bold">Looking for a product?</h2>
+        <div className="mt-2 grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-2">
           <div>
-            <h3 className="pb-2 font-semibold">By benefit</h3>
-            <ul>
+            <p className="text-soft [text-wrap:pretty]">
+              We graded {ALL_GRADES.length} over-the-counter peptide and collagen products on their lab reports, labels and
+              claims, and matched each claim to the human evidence for its ingredient.
+            </p>
+            <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Link href="/products" className="inline-flex min-h-11 items-center rounded-tile bg-accent px-5 font-medium text-on-accent hover:opacity-90">
+                Open the product finder
+              </Link>
+              <Link href="/grading-rubric" className="link-solo">
+                How we grade products
+              </Link>
+            </p>
+            <p className="mt-5 max-w-prose text-sm text-muted [text-wrap:pretty]">
+              A listing is not a recommendation, and no trial has compared these brands with each other. We take no payment or
+              affiliate commission from any brand. The products include Pürblack&rsquo;s, graded by the same rules.
+            </p>
+          </div>
+          <div>
+            <h3 className="text-sm font-semibold">By benefit</h3>
+            <ul className="mt-2 flex flex-wrap gap-2">
               {BENEFITS.map((b) => (
                 <FinderLink
                   key={b.id}
@@ -285,10 +298,8 @@ export default function HomePage() {
                 />
               ))}
             </ul>
-          </div>
-          <div>
-            <h3 className="pb-2 font-semibold">By type</h3>
-            <ul>
+            <h3 className="mt-5 text-sm font-semibold">By type</h3>
+            <ul className="mt-2 flex flex-wrap gap-2">
               {KIND_ORDER.map((k) => (
                 <FinderLink
                   key={k}
@@ -302,13 +313,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="basics" className="mt-20 scroll-mt-6">
-        <h2 className="text-3xl font-bold leading-[1.12] sm:text-4xl">New to peptides?</h2>
-        <ul className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+      <section id="basics" className="mt-14 scroll-mt-6">
+        <h2 className="text-2xl font-bold">New to peptides?</h2>
+        <ul className="mt-5 grid grid-cols-1 gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
           {BASICS.map((b) => (
             <li key={b.href} className="flex flex-col">
-              <h3 className="text-xl font-bold leading-tight">{b.q}</h3>
-              <p className="mt-2 text-soft [text-wrap:pretty]">{b.a}</p>
+              <h3 className="text-lg font-bold">{b.q}</h3>
+              <p className="mt-1 text-sm text-soft [text-wrap:pretty]">{b.a}</p>
               <p className="mt-auto pt-2">
                 <Link href={b.href} className="link-solo">
                   {b.more}
@@ -319,38 +330,10 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <div className="mt-20 grid grid-cols-1 gap-x-16 gap-y-14 lg:grid-cols-2">
-        <section aria-labelledby="latest">
-          <h2 id="latest" className="text-3xl font-bold leading-[1.12] sm:text-4xl">
-            Latest updates
-          </h2>
-          <p className="mt-3 text-soft">
-            Week to {formatDate(LATEST_UPDATE)}: {summarise(LATEST)}.
-          </p>
-          <ul className="mt-4">
-            {LATEST.filter((u) => u.kind === "page" || u.kind === "grade" || u.kind === "study")
-              .slice(0, 5)
-              .map((u) => (
-                <li key={`${u.kind}-${u.href}-${u.title}`} className="truncate border-t border-line py-2">
-                  <span className="text-muted">{u.kind === "page" ? "New page" : u.kind === "grade" ? "Graded" : "Study"}:</span>{" "}
-                  <Link href={u.href} className="link">
-                    {u.title}
-                  </Link>
-                </li>
-              ))}
-          </ul>
-          <p className="mt-2 flex flex-wrap gap-x-6">
-            <Link href="/whats-new" className="link-solo">
-              Everything that&rsquo;s new
-            </Link>
-            <a href="/feed.xml" className="link-solo">
-              RSS feed
-            </a>
-          </p>
-        </section>
-
-        <section id="legal" aria-labelledby="legal-title" className="scroll-mt-6">
-          <h2 id="legal-title" className="text-3xl font-bold leading-[1.12] sm:text-4xl">
+      <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="flex min-w-0 flex-col gap-6">
+        <section id="legal" aria-labelledby="legal-title" className={`${CARD} scroll-mt-6`}>
+          <h2 id="legal-title" className="text-2xl font-bold">
             Are peptides legal?
           </h2>
           <p className="mt-3 text-soft [text-wrap:pretty]">
@@ -368,14 +351,14 @@ export default function HomePage() {
           </p>
         </section>
 
-        <section aria-labelledby="questions">
-          <h2 id="questions" className="text-3xl font-bold leading-[1.12] sm:text-4xl">
+        <section aria-labelledby="questions" className={`${CARD} min-w-0`}>
+          <h2 id="questions" className="text-2xl font-bold">
             Common questions
           </h2>
           <div className="mt-5 border-b border-line">
           {FAQ.map((f) => (
             <details key={f.q} className="group border-t border-line">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold leading-snug [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold leading-snug [&::-webkit-details-marker]:hidden">
                 <span>{f.q}</span>
                 <svg
                   className="shrink-0 text-muted transition-transform group-open:rotate-180"
@@ -402,9 +385,10 @@ export default function HomePage() {
             </Link>
           </p>
         </section>
+        </div>
 
-        <section aria-labelledby="judge">
-          <h2 id="judge" className="text-3xl font-bold leading-[1.12] sm:text-4xl">
+        <section aria-labelledby="judge" className={`${CARD} min-w-0`}>
+          <h2 id="judge" className="text-2xl font-bold">
             How to judge a peptide claim
           </h2>
           <ul className="mt-5 border-b border-line">

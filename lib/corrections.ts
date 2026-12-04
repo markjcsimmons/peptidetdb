@@ -15,6 +15,12 @@ export type Correction = {
 
 export const CORRECTIONS: Correction[] = [
   {
+    date: "2026-12-04",
+    page: "/peptides/mots-c, /peptides/tb-500 and /peptides/semax",
+    was: "The MOTS-c and semax pages said we had not checked whether WADA's Prohibited List names them, and the TB-500 page said we could not open the List. The MOTS-c page pointed to section S0 (non-approved substances).",
+    now: "We read the 2026 List in full. It names MOTS-c under section S4.4.1 (metabolic modulators) and TB-500 under section S2.3, both prohibited at all times. It does not name semax, and the page explains why that does not make it allowed.",
+  },
+  {
     date: "2026-11-17",
     page: "/ (home page)",
     was: "The 'What are the different types?' and 'Are peptides safe?' sections said skin-care peptides had no controlled trial summarised here, that no safety evidence was summarised for oral collagen or topical peptides, and that the site had not summarised trial evidence for any approved peptide drug. All three had gone out of date as studies were added from 10 November (topical peptide trials, oral collagen safety ratings, semaglutide and tirzepatide trials).",

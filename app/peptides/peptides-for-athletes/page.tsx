@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 };
 
 const REVIEWED = "2026-11-13";
-/** The date we read the Prohibited List on WADA's own website. */
-const WADA_CHECKED = "2026-11-13";
+/** The date we last read WADA's own text of the 2026 Prohibited List (PDF). */
+const WADA_CHECKED = "2026-12-04";
 const WADA_LIST = "https://www.wada-ama.org/en/prohibited-list";
 /** The date we last looked for the next year's List (WADA's 2027 document blocked automated readers). */
 const WADA_2027_SEEN = "2026-11-18";
@@ -413,13 +413,13 @@ export default function PeptidesForAthletesPage() {
         / Peptides for athletes
       </nav>
       <PageKindLabel path="/peptides/peptides-for-athletes" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Peptides for athletes, ranked by the evidence</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Peptides for athletes, ranked by the evidence</h1>
       <p className="mt-2 text-sm text-muted">
-        Last reviewed {formatDate(REVIEWED)}. Anti-doping status read on WADA&rsquo;s website {formatDate(WADA_CHECKED)}.
+        Last reviewed {formatDate(REVIEWED)}. Anti-doping status from WADA&rsquo;s 2026 List, read {formatDate(WADA_CHECKED)}.
       </p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           The best-supported option is collagen peptides taken alongside resistance training, which add a little fat-free mass;
           for joint pain and strength the results are mixed. The injectable peptides sold for recovery and muscle (BPC-157,
           TB-500, ipamorelin, CJC-1295) have little or no human evidence, and{" "}
@@ -433,7 +433,7 @@ export default function PeptidesForAthletesPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold leading-[1.15]">How this ranking works</h2>
+        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold">How this ranking works</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The list is ordered by how strong the human evidence is, using the ratings on our{" "}
           <Link href="/science/topics/muscle" className="link">
@@ -445,7 +445,7 @@ export default function PeptidesForAthletesPage() {
           </Link>{" "}
           evidence pages. It does not measure how big a benefit is, and few of the studies were in competitive athletes. Under each
           entry we give its status on the{" "}
-          <WadaLink>2026 WADA Prohibited List</WadaLink>, read on WADA&rsquo;s own website on {formatDate(WADA_CHECKED)}. The list
+          <WadaLink>2026 WADA Prohibited List</WadaLink>, which we read in full on {formatDate(WADA_CHECKED)}. The list
           changes every year; your sport&rsquo;s anti-doping organisation has the final word.{" "}
           <strong className="text-fg">The 2027 List comes into force on 1 January 2027.</strong> We could not open
           WADA&rsquo;s 2027 document (it blocks automated readers); as of {formatDate(WADA_2027_SEEN)}, the US Anti-Doping
@@ -462,18 +462,18 @@ export default function PeptidesForAthletesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The ranking in detail</h2>
+        <h2 className="text-3xl font-bold">The ranking in detail</h2>
         <RankedCards options={OPTIONS.map((o) => ({ ...o, extra: { label: "Anti-doping status (WADA 2026).", body: WADA[o.name] } }))} />
         <p className="mt-5 max-w-prose text-sm text-muted">
           Not ranked: tesamorelin and sermorelin (both named under S2.2.4 of the 2026 List; our evidence is in people with HIV for
-          tesamorelin and we found no controlled trial of sermorelin), and other substances such as GHRP-2 and GHRP-6, which the
-          List also names. Peptides not named on the List are not automatically allowed: WADA bans any substance without
+          tesamorelin and we found no controlled trial of sermorelin), and other substances such as GHRP-2, GHRP-6 and MOTS-c (S4.4.1),
+          which the List also names. Peptides not named on the List are not automatically allowed: WADA bans any substance without
           approval for human therapeutic use under S0, and substances similar in structure or effect to those listed under S2.
         </p>
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">If you are a tested athlete</h2>
+        <h2 className="text-3xl font-bold">If you are a tested athlete</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">Check every product, every year.</strong> The Prohibited List is updated each year and
@@ -522,7 +522,7 @@ export default function PeptidesForAthletesPage() {
       />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

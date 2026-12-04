@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { KIND_LABEL, STUDIES, type StudyKind } from "@/lib/studies";
-import { TOPIC_SLUGS } from "@/lib/topics";
-import { TopicCard } from "@/components/topic-card";
+import { STUDIES, TOPIC_LABEL } from "@/lib/studies";
+import { TOPICS, TOPIC_SLUGS } from "@/lib/topics";
+import { DotRow } from "@/components/evidence-dots";
 import { StudyExplorer } from "@/components/study-explorer";
 import { JsonLd } from "@/components/json-ld";
 import { SITE } from "@/lib/site";
@@ -15,12 +15,6 @@ export const metadata: Metadata = {
 };
 
 export default function SciencePage() {
-  const counts = STUDIES.reduce<Partial<Record<StudyKind, number>>>((acc, s) => {
-    acc[s.kind] = (acc[s.kind] ?? 0) + 1;
-    return acc;
-  }, {});
-  const kinds = (Object.keys(KIND_LABEL) as StudyKind[]).filter((k) => counts[k]);
-
   return (
     <div>
       <JsonLd
@@ -41,31 +35,29 @@ export default function SciencePage() {
           },
         }}
       />
-      <h1 className="text-3xl font-bold tracking-tight">Peptide studies</h1>
-      <p className="mt-3 max-w-prose text-muted">
-        Each summary is written from the study&apos;s own abstract and says what it found, what it cannot show, and
-        who funded it. Filter by topic, peptide or study design.
+      <h1 className="text-4xl font-bold">Peptide studies</h1>
+      <p className="mt-2 max-w-prose text-soft [text-wrap:pretty]">
+        {STUDIES.length} studies in plain language. Each summary is written from the study&apos;s own abstract and says what it
+        found, what it cannot show, and who funded it.
       </p>
 
-      <div className="mt-5 flex flex-wrap gap-2" aria-label="Studies by design">
-        {kinds.map((k) => (
-          <span key={k} className="chip">
-            {counts[k]} × {KIND_LABEL[k]}
-          </span>
-        ))}
-      </div>
-
-      <section className="mt-8" aria-labelledby="by-topic">
-        <h2 id="by-topic" className="text-2xl font-bold">
+      <section className="mt-6 rounded-card border border-line bg-card p-5" aria-labelledby="by-topic">
+        <h2 id="by-topic" className="text-lg font-bold">
           Evidence by topic
         </h2>
-        <div className="-mx-4 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:-mx-8 sm:px-8 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 lg:grid-cols-3">
-          {TOPIC_SLUGS.map((slug) => (
-            <div key={slug} className="min-w-[260px] snap-start md:min-w-0 [&>a]:h-full">
-              <TopicCard slug={slug} compact />
-            </div>
+        <p className="text-sm text-muted">One dot for each use we rated. The stronger the colour, the stronger the human evidence.</p>
+        <ul className="mt-2 grid grid-cols-1 gap-x-8 md:grid-cols-2">
+          {TOPIC_SLUGS.filter((t) => TOPICS[t].measures === "benefit").map((t) => (
+            <DotRow key={t} href={`/science/topics/${t}`} name={TOPIC_LABEL[t]} ratings={TOPICS[t].ratings} />
           ))}
-        </div>
+        </ul>
+        <p className="mt-3 text-sm text-muted">
+          Safety is rated separately, in words:{" "}
+          <Link href="/science/topics/safety" className="link">
+            safety evidence
+          </Link>
+          .
+        </p>
       </section>
 
       <div id="explore" className="mt-8 scroll-mt-6">

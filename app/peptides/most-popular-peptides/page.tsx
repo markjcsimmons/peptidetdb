@@ -11,7 +11,7 @@ import { PEPTIDE_STATUS, STATUS_CHECKED, STATUS_LABEL } from "@/lib/peptide-stat
 import { LEVEL_ORDER, RatingBadge } from "@/components/evidence-meter";
 import { StatusChip } from "@/components/profile-facts";
 import { PageKindLabel, RelatedGoals } from "@/components/guide-links";
-import { GelTable } from "@/components/gel-table";
+import { EvidenceList } from "@/components/evidence-list";
 import { PageContents } from "@/components/page-contents";
 import { POPULAR, SEARCHES_DATED, type PopularEntry } from "@/components/popular-data";
 
@@ -146,13 +146,13 @@ export default function MostPopularPeptidesPage() {
         / Most popular peptides
       </nav>
       <PageKindLabel path={PATH} />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">The most popular peptides, and what the evidence shows</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">The most popular peptides, and what the evidence shows</h1>
       <p className="mt-2 text-sm text-muted">
         Last reviewed {formatDate(REVIEWED)}. Search figures dated {formatDate(SEARCHES_DATED)}.
       </p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           The three most-searched peptides in the US, tirzepatide, semaglutide and collagen peptides, are also among the best supported: each has consistent results in human trials for at least one use, and the first two
           are prescription drugs. Below them the picture changes. Of the rest of the top ten, {words(weak.length)} (
           {names(weak)}) have only animal evidence or no human trial we could find, {words(middle.length)} ({names(middle)})
@@ -161,8 +161,8 @@ export default function MostPopularPeptidesPage() {
       </ShortAnswer>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The list</h2>
-        <GelTable
+        <h2 className="text-3xl font-bold">The list</h2>
+        <EvidenceList
           ranked
           rows={rows.map((r) => ({
             name: r.name,
@@ -299,7 +299,7 @@ export default function MostPopularPeptidesPage() {
 
 
       <section className="mt-14">
-        <h2 id="how-we-measured" className="scroll-mt-6 text-3xl font-bold leading-[1.15]">How we measured popularity</h2>
+        <h2 id="how-we-measured" className="scroll-mt-6 text-3xl font-bold">How we measured popularity</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           &ldquo;Popular&rdquo; here means searched for. The figures are Semrush estimates of average monthly Google searches in
           the US for each peptide&rsquo;s name, from our keyword research of {formatDate(SEARCHES_DATED)}. They are modelled
@@ -320,7 +320,7 @@ export default function MostPopularPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Searched for, but not covered here</h2>
+        <h2 className="text-3xl font-bold">Searched for, but not covered here</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">IGF-1 LR3</strong> (about 14,800 searches a month) is not in our study registry: we have
@@ -345,7 +345,7 @@ export default function MostPopularPeptidesPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

@@ -79,7 +79,7 @@ export default function Bpc157Page() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What it is</h2>
+        <h2 className="text-3xl font-bold">What it is</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           BPC-157 (body protection compound 157) is a{" "}
           <PaperLink id="mcguire-2025" via="pmc">
@@ -99,7 +99,7 @@ export default function Bpc157Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Animal evidence</h2>
+        <h2 className="text-3xl font-bold">Animal evidence</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           A systematic review found{" "}
           <PaperLink id="vasireddi-2025" via="pmc">
@@ -111,7 +111,7 @@ export default function Bpc157Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Human evidence</h2>
+        <h2 className="text-3xl font-bold">Human evidence</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           A 2026 systematic review that searched to June 2026 found only{" "}
           <PaperLink id="poolton-2026" via="doi">
@@ -157,7 +157,7 @@ export default function Bpc157Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Oral BPC-157</h2>
+        <h2 className="text-3xl font-bold">Oral BPC-157</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The drug-development review notes that BPC-157 is unusually stable in gastric juice and has shown activity by oral,
           injected and topical routes in preclinical work, but that its human pharmacokinetics are critically
@@ -167,7 +167,7 @@ export default function Bpc157Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Safety, dosing and product quality</h2>
+        <h2 className="text-3xl font-bold">Safety, dosing and product quality</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           We do not give doses, because none are validated. Reviews list possible risks including product contamination,
           impurities, inaccurate dosing, effects on blood-vessel growth and cancer, which are mechanisms or possibilities,
@@ -182,7 +182,7 @@ export default function Bpc157Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Legal status and sport</h2>
+        <h2 className="text-3xl font-bold">Legal status and sport</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           BPC-157 is not FDA-approved for any use. In July 2026 FDA&rsquo;s Pharmacy Compounding Advisory Committee
           recommended it for the 503A bulks list for ulcerative colitis (reported 8 to 6 with one abstention), against FDA
@@ -200,7 +200,7 @@ export default function Bpc157Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Studies behind this page</h2>
+        <h2 className="text-3xl font-bold">Studies behind this page</h2>
         <div className="mt-6 grid gap-5">
           {studies.map((s) => (
             <StudyCard key={s.id} study={s} />
@@ -223,7 +223,7 @@ export default function Bpc157Page() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

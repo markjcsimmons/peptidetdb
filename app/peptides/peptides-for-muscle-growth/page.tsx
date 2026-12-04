@@ -70,11 +70,11 @@ export default function PeptidesForMuscleGrowthPage() {
         / Peptides for muscle growth
       </nav>
       <PageKindLabel path="/peptides/peptides-for-muscle-growth" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Peptides for muscle growth: what the studies show</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Peptides for muscle growth: what the studies show</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           The best-supported option is also the least exotic: collagen peptides taken while doing resistance training. A
           2024 meta-analysis of 19 trials found a larger gain in fat-free mass than control, though the strength effect
           was small and everyone in these trials was exercising. For the injectable &ldquo;research&rdquo; peptides sold
@@ -89,7 +89,7 @@ export default function PeptidesForMuscleGrowthPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Three different things people mean</h2>
+        <h2 className="text-3xl font-bold">Three different things people mean</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">Collagen and protein-derived peptides</strong> are supplements you swallow. They
@@ -107,7 +107,7 @@ export default function PeptidesForMuscleGrowthPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Collagen peptides with resistance training</h2>
+        <h2 className="text-3xl font-bold">Collagen peptides with resistance training</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           A meta-analysis of{" "}
           <PaperLink id="bischof-2024" via="pmc">
@@ -158,7 +158,7 @@ export default function PeptidesForMuscleGrowthPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Collagen versus whey protein</h2>
+        <h2 className="text-3xl font-bold">Collagen versus whey protein</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           In a{" "}
           <PaperLink id="jacinto-2022" via="doi">
@@ -172,7 +172,7 @@ export default function PeptidesForMuscleGrowthPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Injectable growth-hormone-axis peptides</h2>
+        <h2 className="text-3xl font-bold">Injectable growth-hormone-axis peptides</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           A 2026 endocrinology review sorts sermorelin, tesamorelin, CJC-1295, ipamorelin and related compounds into
           evidence tiers, from regulatory-grade randomised trial data to no human studies at all, and says the{" "}
@@ -218,7 +218,7 @@ export default function PeptidesForMuscleGrowthPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">MK-677</h2>
+        <h2 className="text-3xl font-bold">MK-677</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           In a{" "}
           <PaperLink id="nass-2008" via="pmc">
@@ -237,7 +237,7 @@ export default function PeptidesForMuscleGrowthPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Fava bean peptides (PeptiStrong)</h2>
+        <h2 className="text-3xl font-bold">Fava bean peptides (PeptiStrong)</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           A plant peptide ingredient sold in capsules for muscle. In a{" "}
           <PaperLink id="kerr-2023" via="pmc">
@@ -255,7 +255,7 @@ export default function PeptidesForMuscleGrowthPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">BPC-157</h2>
+        <h2 className="text-3xl font-bold">BPC-157</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           BPC-157 is promoted for recovery rather than size. Reviews describe mostly animal evidence and say the claimed
           benefits are not substantiated by human trials; see the{" "}
@@ -273,7 +273,7 @@ export default function PeptidesForMuscleGrowthPage() {
 
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Before you buy anything</h2>
+        <h2 className="text-3xl font-bold">Before you buy anything</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             Most injectable muscle peptides are unapproved; see{" "}
@@ -308,7 +308,7 @@ export default function PeptidesForMuscleGrowthPage() {
       <ProductsForGoal areas={["muscle"]} title="Products for muscle" label="muscle" />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

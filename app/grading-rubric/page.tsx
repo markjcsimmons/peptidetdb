@@ -43,7 +43,7 @@ export default function GradingRubricPage() {
         </Link>{" "}
         / Grading rubric
       </nav>
-      <h1 className="mt-4 text-4xl font-bold leading-[1.05] sm:text-5xl">How we grade products</h1>
+      <h1 className="mt-4 text-4xl font-bold sm:text-5xl">How we grade products</h1>
       <p className="mt-2 text-sm text-muted">
         Version {RUBRIC_VERSION}, updated {formatDate(RUBRIC_DATE)} (first published as a draft {formatDate(RUBRIC_FIRST_PUBLISHED)}; version 1.0 confirmed 13 November 2026; changes are listed below).
         Graded so far: {GRADE_COUNTS.collagen} collagen products, on{" "}
@@ -73,7 +73,7 @@ export default function GradingRubricPage() {
       </Callout>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Why this comes first</h2>
+        <h2 className="text-3xl font-bold">Why this comes first</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The studies section of this site summarises what research shows. Products are a different question: a study of
           one collagen peptide says nothing about the powder in a particular tub. The checks below are the ones our
@@ -94,7 +94,7 @@ export default function GradingRubricPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The criteria ({TOTAL_POINTS} points)</h2>
+        <h2 className="text-3xl font-bold">The criteria ({TOTAL_POINTS} points)</h2>
         <div className="mt-6 grid gap-5">
           {RUBRIC.map((c) => {
             const pts = c.criteria.reduce((n, k) => n + k.points, 0);
@@ -121,7 +121,7 @@ export default function GradingRubricPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Deductions</h2>
+        <h2 className="text-3xl font-bold">Deductions</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           Taken off after the points above are added up; a total cannot go below zero. Each deduction needs a dated source in
           the scoring sheet.
@@ -139,7 +139,7 @@ export default function GradingRubricPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Grade bands and caps</h2>
+        <h2 className="text-3xl font-bold">Grade bands and caps</h2>
         <div className="mt-4 overflow-x-auto rounded-tile border border-line">
           <table className="w-full min-w-[30rem] text-left text-sm">
             <thead className="bg-card text-muted">
@@ -168,7 +168,7 @@ export default function GradingRubricPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What a grade cannot tell you</h2>
+        <h2 className="text-3xl font-bold">What a grade cannot tell you</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">Whether the product works.</strong> That is a question for human trials; see the{" "}
@@ -193,7 +193,7 @@ export default function GradingRubricPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Our commitments</h2>
+        <h2 className="text-3xl font-bold">Our commitments</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           {COMMITMENTS.map((c) => (
             <li key={c}>{c}</li>
@@ -202,7 +202,7 @@ export default function GradingRubricPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Version history</h2>
+        <h2 className="text-3xl font-bold">Version history</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           {VERSIONS.map((v) => (
             <li key={v.version}>

@@ -233,11 +233,11 @@ export default function PeptidesForEyeHealthPage() {
         / Peptides for eye health
       </nav>
       <PageKindLabel path="/peptides/peptides-for-eye-health" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">Peptides for eye health, ranked by the evidence</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Peptides for eye health, ranked by the evidence</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           The best-studied peptide for the eyes is cyclosporine, a prescription eye drop for dry eye with many trials and mixed
           results. Insulin and thymosin beta-4 eye drops have small studies for corneal healing and dry eye. Russian peptide
           drugs for glaucoma and optic nerve disease rest on weak studies, and we found no human trial of peptides taken by mouth
@@ -250,7 +250,7 @@ export default function PeptidesForEyeHealthPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold leading-[1.15]">How this ranking works</h2>
+        <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold">How this ranking works</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The list is ordered by how strong the human evidence is, using the ratings on our{" "}
           <Link href="/science/topics/eye" className="link">
@@ -265,7 +265,7 @@ export default function PeptidesForEyeHealthPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">The ranking in detail</h2>
+        <h2 className="text-3xl font-bold">The ranking in detail</h2>
         <RankedCards options={OPTIONS} />
         <p className="mt-5 max-w-prose text-sm text-muted">
           Not covered: nerve growth factor drops and anti-VEGF injections, which are proteins rather than peptides, and lacritin,
@@ -279,7 +279,7 @@ export default function PeptidesForEyeHealthPage() {
       />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">If you are choosing</h2>
+        <h2 className="text-3xl font-bold">If you are choosing</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">Dry eye:</strong> cyclosporine drops are a prescription medicine; an eye doctor can say
@@ -297,7 +297,7 @@ export default function PeptidesForEyeHealthPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

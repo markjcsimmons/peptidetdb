@@ -101,10 +101,10 @@ export default function PeptidesPillarPage() {
         }}
       />
 
-      <h1 className="text-4xl font-bold leading-[1.05] sm:text-5xl">What are peptides?</h1>
+      <h1 className="text-4xl font-bold sm:text-5xl">What are peptides?</h1>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           Peptides are short chains of amino acids, the same building blocks that make up proteins. The word covers
           very different things: prescription drugs such as insulin and GLP-1 medicines, collagen supplements,
           skin-care ingredients, and unapproved compounds sold for injury recovery. What the evidence shows depends

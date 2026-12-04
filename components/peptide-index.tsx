@@ -40,71 +40,57 @@ export function PeptideIndex({
 
   return (
     <>
-      <div data-md-skip className="mt-8">
-        <p id="az-filter-label" className="text-sm font-medium">
-          Show peptides studied for:
-        </p>
-        <div role="group" aria-labelledby="az-filter-label" className="mt-2 flex flex-wrap gap-2">
-          {[{ slug: "", label: "Everything" }, ...topics].map((t) => (
-            <button
-              key={t.slug || "all"}
-              type="button"
-              aria-pressed={topic === t.slug}
-              onClick={() => setTopic(t.slug)}
-              className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium ${
-                topic === t.slug ? "border-accent bg-accent text-on-accent" : "border-line bg-card hover:border-accent"
-              }`}
-            >
-              {t.label}
-            </button>
+      <div data-md-skip className="mt-6 rounded-card border border-line bg-card p-5">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:max-w-2xl">
+          {[
+            { label: "Studied for", all: "Everything", value: topic, set: setTopic, options: topics },
+            { label: "US status", all: "Any status", value: status, set: setStatus, options: statuses },
+          ].map((f) => (
+            <label key={f.label} className="block text-sm">
+              <span className="mb-1 block text-muted">{f.label}</span>
+              <select
+                value={f.value}
+                onChange={(e) => f.set(e.target.value)}
+                className="min-h-11 w-full rounded-tile border border-line bg-bg px-3 text-sm text-fg"
+              >
+                <option value="">{f.all}</option>
+                {f.options.map((o) => (
+                  <option key={o.slug} value={o.slug}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </label>
           ))}
         </div>
-        <p id="az-status-label" className="mt-5 text-sm font-medium">
-          US status:
-        </p>
-        <div role="group" aria-labelledby="az-status-label" className="mt-2 flex flex-wrap gap-2">
-          {[{ slug: "", label: "Any" }, ...statuses].map((t) => (
-            <button
-              key={t.slug || "any"}
-              type="button"
-              aria-pressed={status === t.slug}
-              onClick={() => setStatus(t.slug)}
-              className={`inline-flex min-h-11 items-center rounded-full border px-4 text-sm font-medium ${
-                status === t.slug ? "border-accent bg-accent text-on-accent" : "border-line bg-card hover:border-accent"
-              }`}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
-        <p className="mt-3 text-sm text-muted" aria-live="polite">
-          {shown.length} of {items.length} peptides
-        </p>
-        <nav aria-label="Jump to letter" className="mt-4 flex flex-wrap gap-1">
+        <nav aria-label="Jump to letter" className="-ml-2 mt-3 flex flex-wrap">
           {letters.map((l) => (
             <a
               key={l}
               href={`#letter-${l}`}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-tile border border-line bg-card font-semibold hover:border-accent"
+              className="inline-flex h-11 w-9 items-center justify-center rounded-tile font-medium text-accent hover:bg-accent-soft"
             >
               {l}
             </a>
           ))}
         </nav>
+        <p className="mt-1 text-sm text-muted" aria-live="polite">
+          {shown.length} of {items.length} peptides
+        </p>
       </div>
 
-      <div className="mt-8 space-y-10">
+      <div className="mt-8 space-y-8">
         {letters.map((l) => (
           <section key={l} aria-labelledby={`letter-${l}`}>
-            <h2 id={`letter-${l}`} className="scroll-mt-6 border-b border-line pb-2 text-2xl font-bold">
+            <h2 id={`letter-${l}`} className="scroll-mt-6 text-xl font-bold text-muted">
               {l}
             </h2>
-            <ul className="mt-4 grid gap-4 md:grid-cols-2">
+            <ul className="mt-3 grid grid-cols-1 gap-4 md:grid-cols-2">
               {shown
                 .filter((i) => i.label[0].toUpperCase() === l)
                 .map((i) => (
                   <li key={i.id} className="rounded-card border border-line bg-card p-5">
-                    <h3 className="text-lg font-bold leading-tight">
+                    <h3 className="text-lg font-bold">
                       {i.profile ? (
                         <Link href={i.profile} className="hover:text-accent hover:underline">
                           {i.label}
@@ -114,7 +100,7 @@ export function PeptideIndex({
                       )}
                     </h3>
                     <p className="mt-2">
-                      <span className={`inline-flex items-center rounded-full px-3 py-0.5 text-caption font-semibold ${STATUS_TONE[i.status.kind] ?? "bg-line text-fg"}`}>
+                      <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-caption font-semibold ${STATUS_TONE[i.status.kind] ?? "bg-line text-fg"}`}>
                         {i.status.label}
                       </span>
                     </p>

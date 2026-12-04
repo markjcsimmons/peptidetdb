@@ -75,7 +75,7 @@ export default function SelankPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What the human studies show</h2>
+        <h2 className="text-3xl font-bold">What the human studies show</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-3 pl-6 text-soft">
           <li>
             <strong className="text-fg">Versus medazepam (2008).</strong> In{" "}
@@ -111,7 +111,7 @@ export default function SelankPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Safety, legal status and product quality</h2>
+        <h2 className="text-3xl font-bold">Safety, legal status and product quality</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           We found no standalone safety data for selank. It is not an approved drug in the sources we reviewed. FDA&rsquo;s
           compounding page lists it among substances whose nominations were withdrawn, and it was not one of the seven
@@ -132,7 +132,7 @@ export default function SelankPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Studies behind this page</h2>
+        <h2 className="text-3xl font-bold">Studies behind this page</h2>
         <div className="mt-6 grid gap-5">
           {studies.map((s) => (
             <StudyCard key={s.id} study={s} />
@@ -141,7 +141,7 @@ export default function SelankPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>

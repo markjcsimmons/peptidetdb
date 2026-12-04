@@ -4,6 +4,11 @@ const defaultTheme = require("tailwindcss/defaultTheme");
 module.exports = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
+    /**
+     * Breakpoints in rem, not px: type and columns grow with the reader's browser text size, so the layout must switch
+     * with them too. With px breakpoints, large text squeezed two columns into the room for one.
+     */
+    screens: { sm: "40rem", md: "48rem", lg: "64rem", xl: "80rem", "2xl": "96rem" },
     extend: {
       colors: {
         bg: "var(--bg)",
@@ -20,34 +25,28 @@ module.exports = {
         "on-accent": "var(--on-accent)",
         warn: "var(--warn)",
         "warn-soft": "var(--warn-soft)",
-        ink: "var(--ink)",
-        "ink-fg": "var(--ink-fg)",
-        "ink-link": "var(--ink-link)",
-        field: "var(--field)",
-        "field-fg": "var(--field-fg)",
-        "field-soft": "var(--field-soft)",
-        "field-line": "var(--field-line)",
-        "field-dot": "var(--field-dot)",
-        gel: "var(--gel)",
-        "gel-on": "var(--gel-on)",
-        band: "var(--band)",
       },
       fontFamily: {
         sans: ["var(--font-body)", ...defaultTheme.fontFamily.sans],
-        heading: ["var(--font-heading)", "var(--font-body)", ...defaultTheme.fontFamily.sans],
       },
       /**
-       * Type scale: Tailwind's defaults (xs 12, sm 14, base 16, lg 18, xl 20, 2xl 24, 3xl 30, 4xl 36, 5xl 48,
-       * 6xl 60) plus one caption size for eyebrows, pills and captions. Use these, not arbitrary px values.
+       * Type scale, kept small on purpose: page titles are 5xl (34px at the browser's default text size). Use these,
+       * not arbitrary px values.
        */
       fontSize: {
         caption: ["0.8125rem", { lineHeight: "1.25rem" }],
+        lg: ["1.0625rem", { lineHeight: "1.65rem" }],
+        xl: ["1.125rem", { lineHeight: "1.65rem" }],
+        "2xl": ["1.25rem", { lineHeight: "1.65rem" }],
+        "3xl": ["1.5rem", { lineHeight: "1.9rem" }],
+        "4xl": ["1.75rem", { lineHeight: "2.1rem" }],
+        "5xl": ["2.125rem", { lineHeight: "2.5rem" }],
       },
-      /** Radius scale: tile (small cards, controls), card (cards), panel (hero and feature panels). */
+      /** Radius scale: tile (controls, small boxes), card (panels). */
       borderRadius: {
-        tile: "4px",
-        card: "6px",
-        panel: "6px",
+        tile: "8px",
+        card: "12px",
+        panel: "12px",
       },
       maxWidth: { prose: "68ch" },
     },

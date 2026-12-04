@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { OpenOnHash } from "@/components/open-on-hash";
 
-const body = Source_Sans_3({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const heading = Source_Serif_4({ subsets: ["latin"], axes: ["opsz"], variable: "--font-heading", display: "swap" });
+const body = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -22,7 +21,7 @@ const THEME_SCRIPT = `document.documentElement.dataset.js="1";try{var t=localSto
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${body.variable} ${heading.variable}`} suppressHydrationWarning>
+    <html lang="en" className={body.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="alternate" type="application/rss+xml" title={`${SITE.name}: what's new`} href="/feed.xml" />
@@ -35,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" tabIndex={-1} className="mx-auto max-w-[1120px] px-4 py-10 sm:px-8">
+        <main id="main" tabIndex={-1} className="mx-auto max-w-[70rem] px-4 py-8 sm:px-8 sm:py-10">
           {children}
         </main>
         <SiteFooter />

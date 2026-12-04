@@ -143,11 +143,11 @@ export default function PeptideCoaPage() {
         / How to read a peptide COA
       </nav>
       <PageKindLabel path="/peptides/how-to-read-a-peptide-coa" />
-      <h1 className="mt-2 text-4xl font-bold leading-[1.05] sm:text-5xl">How to read a peptide COA</h1>
+      <h1 className="mt-2 text-4xl font-bold sm:text-5xl">How to read a peptide COA</h1>
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">
-        <p className="max-w-prose text-lg leading-relaxed sm:text-xl sm:leading-relaxed [text-wrap:pretty]">
+        <p className="max-w-prose text-lg [text-wrap:pretty]">
           A certificate of analysis (COA) is a lab report for one batch. Check that the lot number matches your container,
           that a named lab ran the tests, and that the report shows numbers, not just &ldquo;pass&rdquo;: identity by mass
           spectrometry, purity by HPLC, how much of the powder is actually peptide, and contaminant tests. A COA cannot
@@ -158,7 +158,7 @@ export default function PeptideCoaPage() {
       <PageContents />
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">A checklist, line by line</h2>
+        <h2 className="text-3xl font-bold">A checklist, line by line</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           The explanations of HPLC, mass spectrometry and content are standard analytical chemistry rather than findings
           of a study on this site. Where a source is linked, it is linked; the rest is general background that a chemist
@@ -178,7 +178,7 @@ export default function PeptideCoaPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">&ldquo;Third-party tested&rdquo; is a claim, not a result</h2>
+        <h2 className="text-3xl font-bold">&ldquo;Third-party tested&rdquo; is a claim, not a result</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           Ask four questions of any product that says it: which lab, which tests, which batch, and can I see the whole
           report? If the full report for the batch you hold is not available, the claim cannot be checked. If you doubt a
@@ -187,7 +187,7 @@ export default function PeptideCoaPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">What a COA cannot tell you</h2>
+        <h2 className="text-3xl font-bold">What a COA cannot tell you</h2>
         <ul className="mt-4 max-w-prose list-disc space-y-2 pl-6 text-soft">
           <li>
             <strong className="text-fg">Whether the compound works.</strong> That is a question for human trials; see the{" "}
@@ -218,7 +218,7 @@ export default function PeptideCoaPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Oral supplements such as collagen</h2>
+        <h2 className="text-3xl font-bold">Oral supplements such as collagen</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
           For collagen and other swallowed products the useful lines are identity, contaminants (heavy metals, microbes)
           and the amount per serving. We found no published study of contaminants in collagen supplements, so a
@@ -239,7 +239,7 @@ export default function PeptideCoaPage() {
       </section>
 
       <section className="mt-14">
-        <h2 className="text-3xl font-bold leading-[1.15]">Common questions</h2>
+        <h2 className="text-3xl font-bold">Common questions</h2>
         <div className="mt-5 space-y-6">
           {FAQ.map((f) => (
             <div key={f.q}>
