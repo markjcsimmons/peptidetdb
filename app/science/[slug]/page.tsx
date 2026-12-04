@@ -99,7 +99,7 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
         / {shortCite(s)}
       </nav>
 
-      <p className="mt-5 text-caption font-semibold text-accent">{KIND_LABEL[s.kind]}</p>
+      <p className="mt-5 eyebrow text-accent">{KIND_LABEL[s.kind]}</p>
       <h1 className="mt-1 max-w-[52rem] text-2xl font-bold sm:text-3xl">{s.title.replace(/\.$/, "")}</h1>
       <p className="mt-2 max-w-[52rem] text-sm text-muted">
         {s.authors.split(",").length > 6 ? `${s.authors.split(",").slice(0, 6).join(",")}, et al` : s.authors}.{" "}

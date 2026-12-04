@@ -66,7 +66,7 @@ export function GradeTable({ grades, linkToSheetPage = false }: { grades: Produc
                   </span>
                 </td>
                 <td className="py-4 pr-4 align-top">
-                  <span className="text-2xl leading-none tabular-nums">
+                  <span className="text-2xl font-bold leading-none tabular-nums">
                     {r.total}
                     <span className="sr-only"> of 100</span>
                   </span>
@@ -119,7 +119,7 @@ export function ScoringSheet({ g }: { g: ProductGrade }) {
             <span className="sr-only">: </span>
             <span className="block text-sm text-muted">{g.form}</span>
           </span>
-          <span className="text-2xl tabular-nums">
+          <span className="text-2xl font-bold tabular-nums">
             {r.total}
             <span className="text-sm text-muted">/100</span>
           </span>

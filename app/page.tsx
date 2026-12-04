@@ -198,7 +198,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="rounded-panel border border-line bg-bg p-5 sm:p-7">
-            <p className="flex flex-wrap items-end gap-x-4 gap-y-2">
+            <p className="flex items-end gap-x-4 gap-y-2" style={{ flexWrap: "wrap" }}>
               <span className="whitespace-nowrap">
                 <span className="text-stat font-extrabold tracking-[-0.05em] text-accent">{RATED.consistent}</span>{" "}
                 <span className="text-4xl font-bold tracking-[-0.03em] text-muted">/ {RATED.uses}</span>
@@ -282,7 +282,9 @@ export default function HomePage() {
                 <li key={e.id} className="border-t border-line-soft">
                   <Link
                     href={`/peptides/most-popular-peptides#${e.id}`}
-                    className="group flex min-h-14 flex-wrap items-center gap-x-4 gap-y-1 py-3"
+                    className="group flex min-h-14 items-center gap-x-4 gap-y-1 py-3"
+                    // Inline, because the markdown versions turn the flex-wrap class into a comma list.
+                    style={{ flexWrap: "wrap" }}
                   >
                     <span aria-hidden data-md-skip className="w-6 font-mono text-caption text-muted">
                       {String(i + 1).padStart(2, "0")}

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function GlossaryPage() {
   const terms = [...GLOSSARY].sort((a, b) => a.term.localeCompare(b.term));
   return (
-    <div className="mx-auto max-w-3xl lg:mx-0">
+    <div className="mx-auto max-w-3xl md:mx-0">
       <JsonLd
         data={{
           "@context": "https://schema.org",

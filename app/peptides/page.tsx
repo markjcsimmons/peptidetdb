@@ -78,7 +78,7 @@ const FAQ: { q: string; a: React.ReactNode; text: string }[] = [
 
 export default function PeptidesPillarPage() {
   return (
-    <article className="mx-auto max-w-3xl lg:mx-0">
+    <article className="mx-auto max-w-3xl md:mx-0">
       <JsonLd
         data={{
           "@context": "https://schema.org",

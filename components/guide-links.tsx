@@ -56,7 +56,7 @@ export function GoalTile({ goal, headingLevel = "h3" }: { goal: Goal; headingLev
   const H = headingLevel;
   return (
     <li className={`${CARD} flex flex-col`}>
-      <p className="text-caption font-medium text-accent">{goal.label}</p>
+      <p className="eyebrow text-accent">{goal.label}</p>
       <H className="mt-1 text-xl font-bold leading-tight">
         <Link href={guide.path} className="hover:text-accent hover:underline">
           {guide.title}

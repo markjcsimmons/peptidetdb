@@ -52,7 +52,7 @@ const MARKERS: { name: string; note: string; col: string; tone: Tone }[] = [
 
 export default function HowPeptidesWorkPage() {
   return (
-    <article className="mx-auto max-w-[880px] lg:mx-0">
+    <article className="mx-auto max-w-[880px] md:mx-0">
       <JsonLd
         data={{
           "@context": "https://schema.org",

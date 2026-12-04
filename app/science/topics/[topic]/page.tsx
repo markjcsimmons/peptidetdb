@@ -40,7 +40,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
   const studies = studiesForTopic(t.slug);
 
   return (
-    <article className="relative mx-auto max-w-3xl lg:mx-0">
+    <article className="relative mx-auto max-w-3xl md:mx-0">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -57,7 +57,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
         </Link>{" "}
         / {TOPIC_LABEL[t.slug]}
       </nav>
-      <p className="mt-5 text-caption font-semibold text-accent">
+      <p className="mt-5 eyebrow text-accent">
         {t.measures === "safety" ? "Safety evidence" : "Evidence page"}
       </p>
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl">{t.title}</h1>

@@ -168,7 +168,7 @@ export function ProductRow({ g, areas, wide = false }: { g: ProductGrade; areas:
         }`}
       >
         <span className="sr-only">Documentation grade: </span>
-        <span className="whitespace-nowrap text-3xl leading-none tabular-nums">
+        <span className="whitespace-nowrap text-3xl font-extrabold leading-none tracking-[-0.02em] tabular-nums">
           {r.total}
           <span className="text-sm text-muted">/100</span>
         </span>{" "}

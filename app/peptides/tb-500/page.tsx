@@ -142,8 +142,8 @@ export default function Tb500Page() {
       <section className="mt-14">
         <h2 className="text-3xl font-bold">What has been studied</h2>
         <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
-          The two are often discussed as one, but the evidence behind them is very different. Each bar counts the studies in our
-          registry for that substance.
+          The two are often discussed as one, but the evidence behind them is very different. Each square is one
+          study in our registry of that substance.
         </p>
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <div className="rounded-card border border-line bg-card p-5">

@@ -74,7 +74,7 @@ function Links({ links }: { links: Ref[] }) {
 
 export default function BestCollagenPeptidesPage() {
   return (
-    <article className="relative mx-auto max-w-3xl lg:mx-0">
+    <article className="relative mx-auto max-w-3xl md:mx-0">
       <JsonLd
         data={{
           "@context": "https://schema.org",

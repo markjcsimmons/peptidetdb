@@ -111,7 +111,7 @@ export default function ProductsPage() {
           ],
         }}
       />
-      <p className="text-caption font-semibold text-accent">Product finder</p>
+      <p className="eyebrow text-accent">Product finder</p>
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl [text-wrap:balance]">
         Peptide products, graded and matched to the evidence
       </h1>

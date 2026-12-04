@@ -14,13 +14,6 @@ export function EvidenceDot({ tier, size = "md", title }: { tier: Tier; size?: D
   return <span aria-hidden title={title} className={`inline-block shrink-0 rounded-full ${DOT_SIZE[size]} ${tier.dot}`} />;
 }
 
-/** A tier in words, on its own colour. */
-export function EvidencePill({ tier, children }: { tier: Tier; children?: React.ReactNode }) {
-  return (
-    <span className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold ${tier.pill}`}>{children ?? tier.label}</span>
-  );
-}
-
 /** Every benefit rating on the site (safety is not a benefit, so it is left out). */
 export const ALL = TOPIC_SLUGS.filter((t) => TOPICS[t].measures === "benefit").flatMap((t) => TOPICS[t].ratings);
 export const COUNTS = TIERS.map((s) => ({ ...s, n: ALL.filter((r) => s.levels.includes(r.level)).length }));

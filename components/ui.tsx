@@ -11,7 +11,7 @@ const PILL: Record<Tone, string> = {
 
 /** Small uppercase label above a heading. */
 export function Eyebrow({ children, className = "text-accent" }: { children: ReactNode; className?: string }) {
-  return <p className={`font-mono text-xs font-medium uppercase tracking-[0.02em] sm:text-caption sm:tracking-[0.07em] ${className}`}>{children}</p>;
+  return <p className={`eyebrow ${className}`}>{children}</p>;
 }
 
 /** A dated caution: "Status checked November 18, 2026". */
@@ -60,7 +60,7 @@ export function Callout({
     <section className={`rounded-card p-5 sm:p-6 ${CALLOUT[tone]} ${className}`}>
       {label && (
         <Heading
-          className={`mb-2 font-mono text-caption !font-medium uppercase !tracking-[0.07em] ${CALLOUT_LABEL[tone]}`}
+          className={`mb-2 eyebrow ${CALLOUT_LABEL[tone]}`}
         >
           {label}
         </Heading>
@@ -99,7 +99,7 @@ export function ShortAnswer({ children, className = "" }: { children: ReactNode;
       <h2 id="short-answer" className="sr-only">
         Short answer
       </h2>
-      <p aria-hidden className="mb-2 font-mono text-caption font-medium uppercase tracking-[0.07em] text-accent">
+      <p aria-hidden className="mb-2 eyebrow text-accent">
         Short answer
       </p>
       <PhoneClamp fade="from-card">{children}</PhoneClamp>

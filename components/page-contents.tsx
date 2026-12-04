@@ -93,7 +93,7 @@ export function PageContents({ side = false }: { side?: boolean }) {
     return (
       <div ref={ref} data-md-skip data-noprint className="mb-8">
         <nav aria-label="On this page">
-          <p className="mb-2 font-mono text-caption font-medium uppercase tracking-[0.07em] text-muted">On this page</p>
+          <p className="mb-2 eyebrow text-muted">On this page</p>
           <ol className="max-md:columns-2 max-md:gap-x-4">
             {headings.map((h) => (
               <li key={h.id} className="break-inside-avoid">
@@ -119,7 +119,7 @@ export function PageContents({ side = false }: { side?: boolean }) {
       {/* Wide screens: sticky in the right margin, beside the article. */}
       <div className="absolute left-full top-0 ml-8 hidden h-full w-48 xl:block">
         <nav aria-label="On this page" className="sticky top-8 max-h-[calc(100vh-4rem)] overflow-y-auto">
-          <p className="mb-2 text-caption font-semibold text-muted">On this page</p>
+          <p className="mb-2 eyebrow text-muted">On this page</p>
           {links()}
         </nav>
       </div>

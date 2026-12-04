@@ -20,25 +20,25 @@ import { ROUTE_LABEL } from "@/components/ranked-list";
 import { StudyMix } from "@/components/study-mix";
 import { StudyTimeline } from "@/components/study-timeline";
 
-const PILL = "inline-flex items-center gap-2.5 rounded-full border border-line bg-bg px-4 py-2 text-sm font-semibold leading-snug text-soft";
+const PILL = "inline-flex items-center gap-2.5 rounded-full px-4 py-2 text-sm font-semibold leading-snug";
+const PLAIN = "border border-line bg-bg text-soft";
 const ROW = "border-t border-line-soft py-4";
 const AREA = "block font-mono text-xs font-medium uppercase tracking-[0.06em] text-muted";
 
 /** Every rating this peptide has, as a range from the weakest to the strongest: never only the best one. */
-function EvidenceRange({ levels }: { levels: Level[] }) {
+function EvidenceRange({ levels, label }: { levels: Level[]; label: string }) {
   const sorted = levels.filter((l) => l !== "unassessed").sort((a, b) => LEVEL_ORDER.indexOf(b) - LEVEL_ORDER.indexOf(a));
   if (!sorted.length) return null;
   const ends = [...new Set([sorted[0], sorted[sorted.length - 1]])];
   const text = ends.map((l, i) => LEVEL_LABEL[l].toLowerCase()).join(" to ");
   return (
-    <li className={`${PILL} !text-fg`}>
+    <li className={`${PILL} ${ends.length === 1 ? tierOf(ends[0])!.pill : "border border-line bg-bg text-fg"}`}>
       <span aria-hidden className="flex gap-1">
         {ends.map((l) => (
           <EvidenceDot key={l} tier={tierOf(l)!} size="lg" />
         ))}
       </span>
-      {/* "By use", because a profile can have human studies and still have uses with no trial. */}
-      By use: {text}
+      {label}: {text}
     </li>
   );
 }
@@ -94,15 +94,19 @@ export function ProfileTop({
               )}
             </h1>
             <ul aria-label="At a glance" className="mt-6 flex flex-wrap gap-2">
-              <EvidenceRange levels={f.ratings.map(([t, subject]) => rating(t, subject).level)} />
-              <li className={PILL}>{STATUS_LABEL[PEPTIDE_STATUS[f.peptide].kind]}</li>
-              {f.routes?.length ? <li className={PILL}>{f.routes.map((r) => ROUTE_LABEL[r]).join(" · ")}</li> : null}
+              {/* Says which use is meant: a profile can have human studies and still have a use with no trial. */}
+              <EvidenceRange
+                label={new Set(f.ratings.map(([t]) => t)).size === 1 ? TOPIC_LABEL[f.ratings[0][0]] : "By use"}
+                levels={f.ratings.map(([t, subject]) => rating(t, subject).level)}
+              />
+              <li className={`${PILL} ${PLAIN}`}>{STATUS_LABEL[PEPTIDE_STATUS[f.peptide].kind]}</li>
+              {f.routes?.length ? <li className={`${PILL} ${PLAIN}`}>{f.routes.map((r) => ROUTE_LABEL[r]).join(" · ")}</li> : null}
             </ul>
             <section aria-labelledby="short-answer" className="mt-8 border-t-2 border-fg pt-5">
               <h2 id="short-answer" className="sr-only">
                 Short answer
               </h2>
-              <p aria-hidden className="font-mono text-caption font-medium uppercase tracking-[0.07em] text-muted">
+              <p aria-hidden className="eyebrow text-muted">
                 Short answer
               </p>
               <div className="mt-2">
@@ -113,7 +117,7 @@ export function ProfileTop({
             </section>
           </div>
           <section aria-labelledby="numbers" className="self-start rounded-panel bg-band p-6 text-white lg:p-7">
-            <h2 id="numbers" className="font-mono text-caption !font-medium uppercase !tracking-[0.07em] text-band-accent">
+            <h2 id="numbers" className="eyebrow text-band-accent">
               By the numbers
             </h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-5 gap-y-5">
