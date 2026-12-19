@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { ShortAnswer } from "@/components/ui";
 import { TOPICS, type Level } from "@/lib/topics";
@@ -376,6 +377,7 @@ export default function PeptidesForMenPage() {
       </nav>
       <PageKindLabel path="/peptides/peptides-for-men" />
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Peptides for men, ranked by the evidence</h1>
+      <Byline path="/peptides/peptides-for-men" />
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">

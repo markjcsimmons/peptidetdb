@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { DigestionDiagram, SignalDiagram } from "@/components/diagrams";
 import { Pill, type Tone, ShortAnswer } from "@/components/ui";
@@ -72,6 +73,7 @@ export default function HowPeptidesWorkPage() {
       </nav>
       <PageKindLabel path="/peptides/how-peptides-work" />
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl">How do peptides work?</h1>
+      <Byline path="/peptides/how-peptides-work" />
 
       <ShortAnswer className="mt-7">
         <p className="max-w-prose text-lg [text-wrap:pretty]">

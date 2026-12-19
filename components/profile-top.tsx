@@ -12,6 +12,7 @@ import { EvidenceDot } from "@/components/evidence-dots";
 import { FundingMix } from "@/components/evidence-charts";
 import { HumanEvidence } from "@/components/human-evidence";
 import { KIND_LABEL, guideFor } from "@/lib/guides";
+import { Byline } from "@/components/byline";
 import { CARD, Eyebrow } from "@/components/ui";
 import { PageContents } from "@/components/page-contents";
 import { PhoneClamp } from "@/components/phone-clamp";
@@ -93,6 +94,7 @@ export function ProfileTop({
                 </>
               )}
             </h1>
+            <Byline path={path} className="mt-4" />
             <ul aria-label="At a glance" className="mt-6 flex flex-wrap gap-2">
               {/* Says which use is meant: a profile can have human studies and still have a use with no trial. */}
               <EvidenceRange

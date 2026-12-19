@@ -3,25 +3,28 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { ShortAnswer } from "@/components/ui";
 import { TOPICS, type Level } from "@/lib/topics";
 import { RelatedGoals, PageKindLabel } from "@/components/guide-links";
 import { RankedCards, RankedTable, type Route } from "@/components/ranked-list";
 import { PageContents } from "@/components/page-contents";
-import { GradeTable, ScoringRules, ScoringSheet } from "@/components/product-grades";
+import { BandName, ScoringRules, ScoringSheet } from "@/components/product-grades";
 import { ProductsForGoal } from "@/components/products-for-goal";
-import { ranked } from "@/lib/grades";
+import { ranked, result } from "@/lib/grades";
 import { numberWord } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Best peptides for skin: ranked by the evidence",
   description:
-    "Which peptides have human evidence for skin? Oral collagen, fish-derived collagen, topical cosmetic peptides, copper peptide (GHK-Cu) and KPV, ranked by the strength of the studies, with what each does not show.",
+    "Which peptides have human evidence for skin? Oral collagen, fish-derived collagen, topical cosmetic peptides, copper peptide (GHK-Cu) and KPV, ranked by the studies, plus which peptide serums document what they sell.",
   alternates: { canonical: "/peptides/best-peptides-for-skin" },
 };
 
 const REVIEWED = "2026-11-11";
+/** The serum answer and table near the top were added. Not a review date. */
+const SERUMS_ADDED = "2026-12-18";
 
 type Option = {
   name: string;
@@ -227,7 +230,25 @@ const STATES_CONCENTRATION: Record<string, string> = {
     );
   }
 }
-const SKIN_TOPICALS = TOPICAL.length - SCALP.length;
+const SKIN_PRODUCTS = TOPICAL.filter((g) => g.claimAreas.includes("skin"));
+const SKIN_TOPICALS = SKIN_PRODUCTS.length;
+/** The same facts as STATES_CONCENTRATION, short enough for the table. */
+const CONCENTRATION_SHORT: Record<string, string> = {
+  "niod-cais3": "Yes, for two: 1% GHK-Cu and 1% GHK",
+  "the-ordinary-multi-peptide-copper": "Yes, for one: 1% copper peptides",
+  "the-ordinary-argireline": "Only the supplier’s solution: 10%",
+  "ptr-peptide-skinjection": "Only suppliers’ solutions: 2% to 10% each",
+  "medik8-liquid-peptides": "Only the blend: 30%",
+};
+if (Object.keys(CONCENTRATION_SHORT).sort().join() !== Object.keys(STATES_CONCENTRATION).sort().join()) {
+  throw new Error("best-peptides-for-skin: CONCENTRATION_SHORT and STATES_CONCENTRATION list different products");
+}
+// The serum answer says none can rate above "Partly documented" because none publishes a lot report.
+for (const g of SKIN_PRODUCTS) {
+  if (g.scores["coa-batch"].points) throw new Error(`best-peptides-for-skin: ${g.id} has a lot report; reword the serum answer`);
+}
+const TOP = SKIN_PRODUCTS[0];
+if (result(SKIN_PRODUCTS[1]).total === result(TOP).total) throw new Error("best-peptides-for-skin: the top grade is tied; reword the serum answer");
 // The FAQ says no graded skin product cites a published trial of its own formula: every sheet must say "none cited"
 // (5) or "unnamed study" (2) on that criterion.
 for (const g of TOPICAL) {
@@ -236,6 +257,9 @@ for (const g of TOPICAL) {
     throw new Error(`best-peptides-for-skin: ${g.id} cites a study; reword the "worth buying" answer`);
   }
 }
+
+const SERUM_QUESTION = "Which peptide serum is worth buying?";
+const SERUM_ANSWER = `Published research cannot pick one. The trials tested peptides, not branded serums, and their abstracts do not give the concentration used, so no product can be matched to a trial. None of the ${numberWord(SKIN_TOPICALS)} skin serums and creams we graded cites a published trial of its own formula.`;
 
 const FAQ: { q: string; a: string }[] = [
   {
@@ -249,10 +273,6 @@ const FAQ: { q: string; a: string }[] = [
   {
     q: "Copper peptides or other peptides: which is better for lines around the mouth?",
     a: "No trial we found compares them, and none tested lines around the mouth specifically: the argireline trial treated the area around the eyes, and the GHK-Cu trial treated skin after laser resurfacing. We rate both topical cosmetic peptides and topical GHK-Cu as limited human evidence, so neither can be called better.",
-  },
-  {
-    q: "Which peptide serum is worth buying, based on published research?",
-    a: `Research cannot pick one. The trials tested peptides, not branded serums, and their abstracts do not give the concentration used, so no product can be matched to a trial. None of the ${numberWord(SKIN_TOPICALS)} skin creams and serums we graded cites a published trial of its own formula. What you can check is how well a product documents itself: a full ingredient list, a stated peptide concentration, and claims about appearance rather than biology. Our scoring sheets on this page grade exactly that.`,
   },
   {
     q: "Which peptide serums state their peptide concentration?",
@@ -297,7 +317,7 @@ export default function BestPeptidesForSkinPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: FAQ.map((f) => ({
+          mainEntity: [{ q: SERUM_QUESTION, a: SERUM_ANSWER }, ...FAQ].map((f) => ({
             "@type": "Question",
             name: f.q,
             acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -330,7 +350,10 @@ export default function BestPeptidesForSkinPage() {
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl">
         Best peptides for skin, ranked by the evidence
       </h1>
-      <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
+      <Byline path="/peptides/best-peptides-for-skin" modified={SERUMS_ADDED} />
+      <p className="mt-2 text-sm text-muted">
+        Last reviewed {formatDate(REVIEWED)}. Serum answer added {formatDate(SERUMS_ADDED)}.
+      </p>
 
       <ShortAnswer className="mt-6">
         <p className="max-w-prose text-lg [text-wrap:pretty]">
@@ -341,10 +364,81 @@ export default function BestPeptidesForSkinPage() {
           and animal data.
         </p>
       </ShortAnswer>
+      <p className="mt-4 max-w-prose">
+        Choosing a serum?{" "}
+        <a href="#which-serum" className="link font-semibold">
+          See what the research can and cannot tell you
+        </a>
+        , with {numberWord(SKIN_TOPICALS)} products compared.
+      </p>
 
       <RankedTable options={OPTIONS} />
 
       <PageContents />
+
+      <section className="mt-14">
+        <h2 id="which-serum" className="scroll-mt-6 text-3xl font-bold">
+          {SERUM_QUESTION}
+        </h2>
+        <p className="mt-4 max-w-prose text-lg [text-wrap:pretty]">{SERUM_ANSWER}</p>
+        <p className="mt-4 max-w-prose text-soft [text-wrap:pretty]">
+          What you can compare is how well each product documents itself. {TOP.brand} {TOP.product} scored highest, with{" "}
+          {result(TOP).total} out of 100. None publishes a lab report for the lot you buy, so none can rate above
+          &ldquo;Partly documented&rdquo;.{" "}
+          <strong className="text-fg">
+            A grade measures documentation, not results. A higher grade does not mean a serum works better.
+          </strong>
+        </p>
+        <table className="mt-6 w-full border-b border-line text-left">
+          <caption className="pb-1 text-left text-sm text-muted">
+            {cap(numberWord(SKIN_TOPICALS))} peptide serums and creams for skin, best documented first
+          </caption>
+          <thead className="text-sm text-muted">
+            <tr>
+              <th scope="col" className="py-2 pr-4 font-normal">
+                Product
+              </th>
+              <th scope="col" className="hidden w-[36%] py-2 pr-4 font-normal sm:table-cell">
+                States how much peptide?
+              </th>
+              <th scope="col" className="w-[8.5rem] py-2 font-normal">
+                Grade, out of 100
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {SKIN_PRODUCTS.map((g) => {
+              const stated = CONCENTRATION_SHORT[g.id] ?? "No";
+              const r = result(g);
+              return (
+                <tr key={g.id} className="border-t border-line">
+                  <td className="py-3 pr-4 align-top">
+                    <a href={`#grade-${g.id}`} className="link font-semibold">
+                      {g.brand} {g.product}
+                    </a>
+                    {/* Small screens: the middle column is hidden, so its answer sits here. Skipped in markdown. */}
+                    <span className="mt-1 block text-sm text-muted sm:hidden" data-md-skip>
+                      States how much peptide? {stated}
+                    </span>
+                  </td>
+                  <td className="hidden py-3 pr-4 align-top text-sm text-soft sm:table-cell">{stated}</td>
+                  <td className="py-3 align-top">
+                    <span className="font-bold tabular-nums">{r.total}</span>
+                    <span className="sr-only">: </span>
+                    <span className="block">
+                      <BandName band={r.band} />
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p className="mt-3 max-w-prose text-sm text-muted [text-wrap:pretty]">
+          Product pages checked {gradedOn}. Each name links to its scoring sheet, with a source for every point. A higher
+          concentration has not been shown to work better, because the trials do not report the concentrations they used.
+        </p>
+      </section>
 
       <section className="mt-14">
         <h2 id="how-this-ranking-works" className="scroll-mt-6 text-3xl font-bold">
@@ -390,7 +484,6 @@ export default function BestPeptidesForSkinPage() {
           can rate above &ldquo;Partly documented&rdquo;. A grade is about what can be checked, not whether a product
           works.
         </p>
-        <GradeTable grades={TOPICAL} />
         <ScoringRules />
         <div className="mt-6 border-b border-line">
           {TOPICAL.map((g) => (

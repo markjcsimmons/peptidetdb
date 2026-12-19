@@ -35,6 +35,7 @@ export default function MethodologyPage() {
 
       <section>
         <h2 className="text-xl font-semibold">How summaries are written</h2>
+        <p className="mt-3 max-w-prose">{SITE.method}</p>
         <p className="mt-3 max-w-prose">
           Each summary is written from the study&apos;s own abstract and is never pasted from it. A summary can only
           say what the abstract supports. When a claim circulates that the abstract does not support, it is recorded
@@ -71,7 +72,7 @@ export default function MethodologyPage() {
         <h2 className="text-xl font-semibold">How topic verdicts are set</h2>
         <p className="mt-3 max-w-prose">
           Each topic page rates the evidence for each peptide or use separately, using only the studies summarised
-          here. The rating is a judgement written by hand, not a score, and it carries a review date.
+          here. The rating is a judgement, not a calculated score, and it carries a review date.
         </p>
         <dl className="mt-4 space-y-3">
           {levels.map((l) => (

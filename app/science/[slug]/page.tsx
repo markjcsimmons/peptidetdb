@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { STUDIES, STUDY_BY_ID, relatedStudies, shortCite, DELIVERY_LABEL, KIND_HINT, KIND_LABEL, PEPTIDE_LABEL, TOPIC_LABEL, type Study } from "@/lib/studies";
 import { absoluteUrl, formatDate, trimText } from "@/lib/format";
 import { SITE } from "@/lib/site";
+import { AUTHOR_LD } from "@/lib/authorship";
 import { PaperLink } from "@/components/paper-link";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { CARD } from "@/components/ui";
 import { EvidenceRung } from "@/components/evidence-rung";
@@ -62,11 +64,13 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
   const ld = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: trimText(s.title.replace(/\.$/, ""), 110),
+    // "Summary of": the author below wrote this page, not the paper, which is under `citation` with its own authors.
+    headline: trimText(`Summary of: ${s.title.replace(/\.$/, "")}`, 110),
     description: trimText(s.finding, 200),
     url: absoluteUrl(`/science/${s.id}`),
     dateModified: s.verifiedOn,
-    publisher: { "@type": "Organization", name: SITE.name },
+    author: AUTHOR_LD,
+    publisher: { "@type": "Organization", name: SITE.name, url: absoluteUrl("/") },
     about: s.peptides.map((p) => ({ "@type": "Thing", name: PEPTIDE_LABEL[p] })),
     citation: {
       "@type": "ScholarlyArticle",
@@ -121,6 +125,8 @@ export default async function StudyPage({ params }: { params: Promise<{ slug: st
           </>
         )}
       </p>
+
+      <Byline path={`/science/${s.id}`} summary />
 
       <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_18rem] lg:grid-cols-[minmax(0,1fr)_21rem]">
         <div className="space-y-4">

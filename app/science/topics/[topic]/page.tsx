@@ -6,6 +6,7 @@ import { TOPICS, TOPIC_SLUGS } from "@/lib/topics";
 import { MeterLegend, RatingBadge } from "@/components/evidence-meter";
 import { absoluteUrl, formatDate, trimText } from "@/lib/format";
 import { SITE } from "@/lib/site";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { StudyCard } from "@/components/study-parts";
 import { TopicGuides } from "@/components/guide-links";
@@ -61,6 +62,7 @@ export default async function TopicPage({ params }: { params: Promise<{ topic: s
         {t.measures === "safety" ? "Safety evidence" : "Evidence page"}
       </p>
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl">{t.title}</h1>
+      <Byline path={`/science/topics/${t.slug}`} headline={t.title} />
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(t.reviewedOn)}.</p>
       <p className="mt-5 max-w-prose text-lg text-soft [text-wrap:pretty]">{t.intro}</p>
 

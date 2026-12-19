@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { ShortAnswer } from "@/components/ui";
 import { TOPICS, type Level } from "@/lib/topics";
@@ -414,6 +415,7 @@ export default function PeptidesForAthletesPage() {
       </nav>
       <PageKindLabel path="/peptides/peptides-for-athletes" />
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Peptides for athletes, ranked by the evidence</h1>
+      <Byline path="/peptides/peptides-for-athletes" />
       <p className="mt-2 text-sm text-muted">
         Last reviewed {formatDate(REVIEWED)}. Anti-doping status from WADA&rsquo;s 2026 List, read {formatDate(WADA_CHECKED)}.
       </p>

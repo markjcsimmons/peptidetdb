@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { ShortAnswer } from "@/components/ui";
 import { TopicCard } from "@/components/topic-card";
@@ -80,6 +81,7 @@ export default function CollagenPeptidesPage() {
       </nav>
       <PageKindLabel path="/peptides/collagen-peptides" />
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Collagen peptides: what the evidence shows</h1>
+      <Byline path="/peptides/collagen-peptides" />
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">

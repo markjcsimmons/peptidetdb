@@ -19,6 +19,9 @@ export const SITE = {
     "Plain-language summaries of the scientific studies on peptides: what was tested, what it found, what it cannot show, and who paid for it.",
   disclosure:
     "This site is run by an employee of Pürblack, a peptide supplement brand, in a personal capacity. Pürblack does not fund, review or direct the site, and its costs are paid by its operator.",
+  /** How pages are made. Keep it true: change it first if an outside reviewer is ever added. */
+  method:
+    "Pages are prepared with the help of AI tools. They have not been reviewed by a clinician or scientist. Every study is linked so that you can check it yourself.",
   disclaimer:
     "Educational information only. It is not medical or legal advice, and nothing here is a recommendation to use any peptide. Talk to a clinician before starting a supplement or treatment.",
   /** One line for pages whose own text mentions Pürblack. Must say the same thing as `disclosure`. */

@@ -15,6 +15,12 @@ export type Correction = {
 
 export const CORRECTIONS: Correction[] = [
   {
+    date: "2026-12-18",
+    page: "Every guide, evidence page and study summary, /about, /editorial-policy and /science/methodology",
+    was: "No page said that AI tools are used to prepare the site, and the editorial policy and methodology described the ratings as written by hand.",
+    now: "Each of these pages says it was prepared with AI assistance and links to how pages are made. The About page names the person who runs the site, the site says that no clinician or scientist has reviewed its pages, and 'by hand' is gone.",
+  },
+  {
     date: "2026-12-04",
     page: "/peptides/how-peptides-work",
     was: "Said no controlled trial of a peptide product applied to the skin was summarised on this site.",

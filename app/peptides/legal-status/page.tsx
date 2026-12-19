@@ -4,6 +4,7 @@ import { COMMITTEE, LEGAL_REVIEWED, SOURCES, TIMELINE, type Source } from "@/lib
 import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { ShortAnswer } from "@/components/ui";
 import { VerticalTimeline } from "@/components/timeline";
@@ -42,16 +43,6 @@ export default function LegalStatusPage() {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "Article",
-          headline: "Are peptides legal in the US?",
-          url: absoluteUrl("/peptides/legal-status"),
-          dateModified: LEGAL_REVIEWED,
-          publisher: { "@type": "Organization", name: SITE.name },
-        }}
-      />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Peptides", item: absoluteUrl("/peptides") },
@@ -68,6 +59,7 @@ export default function LegalStatusPage() {
       </nav>
       <PageKindLabel path="/peptides/legal-status" />
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Are peptides legal in the US?</h1>
+      <Byline path="/peptides/legal-status" headline="Are peptides legal in the US?" modified={LEGAL_REVIEWED} />
       <p className="mt-2 text-sm text-muted">
         Last reviewed {formatDate(LEGAL_REVIEWED)}. This area is changing quickly, so check the linked FDA pages
         for anything newer.

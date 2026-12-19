@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { CARD, ShortAnswer } from "@/components/ui";
 import { LEVEL_LABEL, TOPICS, type Level, type TopicRating } from "@/lib/topics";
@@ -147,6 +148,7 @@ export default function MostPopularPeptidesPage() {
       </nav>
       <PageKindLabel path={PATH} />
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl">The most popular peptides, and what the evidence shows</h1>
+      <Byline path={PATH} />
       <p className="mt-2 text-sm text-muted">
         Last reviewed {formatDate(REVIEWED)}. Search figures dated {formatDate(SEARCHES_DATED)}.
       </p>

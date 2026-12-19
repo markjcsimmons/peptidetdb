@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate, numberWord } from "@/lib/format";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { CARD, Pill, ShortAnswer } from "@/components/ui";
 import { PageContents } from "@/components/page-contents";
@@ -112,6 +113,7 @@ export default function BestCollagenPeptidesPage() {
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl">
         {COLLAGEN_PAGE_TITLE}
       </h1>
+      <Byline path="/peptides/best-collagen-peptides" />
       <p className="mt-2 text-sm text-muted">
         Grades checked {formatDate(GRADES_CHECKED_ON)} ({numberWord(ADDED_LATER)} brands added by {formatDate(LATEST_CHECK)}); lab reports
         and registries first read {formatDate(COLLAGEN_CHECKED_ON)}. Page last reviewed {formatDate(LATEST_CHECK)}.

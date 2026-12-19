@@ -15,7 +15,7 @@ export function GET() {
     `All pages in one file: ${SITE.url}/llms-full.txt`,
     "",
   );
-  lines.push("## About", "", SITE.disclosure, "", SITE.disclaimer, "");
+  lines.push("## About", "", SITE.disclosure, "", SITE.method, "", SITE.disclaimer, "");
   lines.push(
     "## Evidence by topic",
     "",

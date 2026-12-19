@@ -138,6 +138,10 @@ function main() {
       problems.push(`${path}: no prerendered HTML at ${file}`);
       continue;
     }
+    // Every guide, topic and study page names its author (components/byline.tsx).
+    if (/^\/peptides(\/|$)|^\/science\/(?!methodology$)/.test(path) && !/<a[^>]*rel="author"/.test(readFileSync(file, "utf8"))) {
+      problems.push(`${path}: no byline (add <Byline path="${path}" /> under the title)`);
+    }
     try {
       const md = toMarkdown(path, readFileSync(file, "utf8"), pageSet);
       const bodyLength = md.slice(md.indexOf("\n---\n", 4) + 5).trim().length;

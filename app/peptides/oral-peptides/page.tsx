@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate, numberWord } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { ShortAnswer } from "@/components/ui";
 import { DisclosureNote } from "@/components/disclosure-note";
@@ -507,6 +508,7 @@ export default function OralPeptidesPage() {
       </nav>
       <PageKindLabel path="/peptides/oral-peptides" />
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Oral peptides: do they work? Ranked by the evidence</h1>
+      <Byline path="/peptides/oral-peptides" />
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
       <DisclosureNote graded />
 

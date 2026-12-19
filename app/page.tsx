@@ -174,7 +174,7 @@ export default function HomePage() {
       <section className={`band -mt-8 border-b border-line bg-card sm:-mt-10`}>
         <div className={`${TWO} items-center gap-x-14 gap-y-10 py-10 lg:py-14`}>
           <div>
-            <Eyebrow>Evidence ratings · Updated {formatDate(LATEST_UPDATE)}</Eyebrow>
+            <Eyebrow>Evidence ratings · Site updated {formatDate(LATEST_UPDATE)}</Eyebrow>
             <h1 className="mt-4 text-display font-bold">
               {before}
               <span className="text-accent">actually</span>

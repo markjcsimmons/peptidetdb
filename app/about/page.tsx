@@ -27,8 +27,45 @@ export default function AboutPage() {
         <p className="mt-3 max-w-prose">{SITE.disclosure}</p>
         <p className="mt-3 max-w-prose">
           That connection matters when you read anything here that touches a supplement brand, so it is stated
-          openly, on every page footer and wherever a Pürblack product is named.
+          openly, on every page footer and wherever a Pürblack product is named. The person who runs it is Mark Simmons.
         </p>
+      </section>
+
+      <section>
+        <h2 className="text-xl font-semibold">Why it exists</h2>
+        <p className="mt-3 max-w-prose">
+          Peptides are sold with many claims, and the studies behind them are hard to find and easy to misread. This
+          site puts the studies in plain language, with their limits and who paid for them, so that you can check a
+          claim before you act on it.
+        </p>
+        <p className="mt-3 max-w-prose">
+          There is also a commercial interest: Pürblack could gain customers from people who read about peptides here.
+          That is why the ratings, the grading rules and the corrections are published for anyone to check.
+        </p>
+      </section>
+
+      <section id="how-pages-are-made" className="scroll-mt-6">
+        <h2 className="text-xl font-semibold">How pages are researched and checked</h2>
+        <p className="mt-3 max-w-prose">{SITE.method}</p>
+        <ul className="mt-3 list-disc space-y-1 pl-5">
+          <li>Studies are found by searching PubMed, and included whatever they found.</li>
+          <li>
+            Summaries are written from each study&rsquo;s abstract, so they can miss detail that appears only in the full
+            paper.
+          </li>
+          <li>
+            A script compares each study&rsquo;s authors, year and links with PubMed. It checks that the link is right, not
+            that the summary is.
+          </li>
+          <li>Ratings rest only on the studies summarised here, and each one shows its reasons.</li>
+          <li>
+            Mistakes are fixed and listed in the{" "}
+            <Link href="/corrections" className="link">
+              corrections log
+            </Link>
+            .
+          </li>
+        </ul>
       </section>
 
       <section>

@@ -4,6 +4,7 @@ import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { SITE } from "@/lib/site";
 import { absoluteUrl } from "@/lib/format";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { GoalTile } from "@/components/guide-links";
 import { TopicCard } from "@/components/topic-card";
@@ -81,6 +82,7 @@ export default function ByGoalPage() {
         / By goal
       </nav>
       <h1 className="mt-4 text-4xl font-bold sm:text-5xl">Peptides by goal</h1>
+      <Byline path="/peptides/by-goal" />
       <p className="mt-4 max-w-prose text-lg text-soft [text-wrap:pretty]">
         Pick what you want to know about. Each page ranks peptide types, not products, by how strong the human evidence
         is, and says what the studies do not show. The ratings are the same on every page and come from our{" "}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { Callout, ShortAnswer } from "@/components/ui";
 import { TOPICS, type Level } from "@/lib/topics";
@@ -358,6 +359,7 @@ export default function PeptidesForImmuneSystemPage() {
       </nav>
       <PageKindLabel path="/peptides/peptides-for-immune-system" />
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Peptides for the immune system, ranked by the evidence</h1>
+      <Byline path="/peptides/peptides-for-immune-system" />
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">

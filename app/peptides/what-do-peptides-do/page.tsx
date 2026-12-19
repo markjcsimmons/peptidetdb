@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { ShortAnswer } from "@/components/ui";
 import { TopicCard } from "@/components/topic-card";
@@ -70,6 +71,7 @@ export default function WhatDoPeptidesDoPage() {
       </nav>
       <PageKindLabel path="/peptides/what-do-peptides-do" />
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl">What do peptides do?</h1>
+      <Byline path="/peptides/what-do-peptides-do" />
 
       <ShortAnswer className="mt-7">
         <p className="max-w-prose text-lg [text-wrap:pretty]">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { absoluteUrl } from "@/lib/format";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { PeptideIndex, type IndexItem } from "@/components/peptide-index";
 import { GUIDES, listsCovering } from "@/lib/guides";
@@ -64,6 +65,7 @@ export default function PeptidesAZPage() {
         / A–Z
       </nav>
       <h1 className="mt-4 text-4xl font-bold sm:text-5xl">Peptides A–Z</h1>
+      <Byline path="/peptides/a-z" />
       <p className="mt-4 max-w-prose text-lg text-soft [text-wrap:pretty]">
         Every peptide, peptide drug and peptide product type in our study registry: {items.length} entries from{" "}
         {STUDIES.length} study summaries. Each entry links to its studies, the rankings that include it and the evidence

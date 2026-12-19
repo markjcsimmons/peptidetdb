@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { ShortAnswer } from "@/components/ui";
 import { StudyCard } from "@/components/study-parts";
@@ -71,6 +72,7 @@ export default function MarineVsBovinePage() {
       </nav>
       <PageKindLabel path="/peptides/marine-vs-bovine-collagen" />
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Marine vs bovine collagen: what the studies show</h1>
+      <Byline path="/peptides/marine-vs-bovine-collagen" />
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">

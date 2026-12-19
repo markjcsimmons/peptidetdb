@@ -6,6 +6,7 @@ import { ShortAnswer } from "@/components/ui";
 import { STUDY_BY_ID, shortCite } from "@/lib/studies";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { PageContents } from "@/components/page-contents";
 import { PageKindLabel } from "@/components/guide-links";
@@ -77,16 +78,6 @@ export default function OralMarinePeptidesPage() {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "Article",
-          headline: "Do oral marine peptides work? What the studies show",
-          url: absoluteUrl("/peptides/oral-marine-peptides"),
-          dateModified: REVIEWED,
-          publisher: { "@type": "Organization", name: SITE.name },
-        }}
-      />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Peptides", item: absoluteUrl("/peptides") },
@@ -108,6 +99,7 @@ export default function OralMarinePeptidesPage() {
       </nav>
       <PageKindLabel path="/peptides/oral-marine-peptides" />
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Do oral marine peptides work?</h1>
+      <Byline path="/peptides/oral-marine-peptides" headline="Do oral marine peptides work? What the studies show" modified={REVIEWED} />
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">

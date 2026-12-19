@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { ShortAnswer } from "@/components/ui";
 import { PageContents } from "@/components/page-contents";
@@ -69,6 +70,7 @@ export default function CollagenSideEffectsPage() {
       </nav>
       <PageKindLabel path="/peptides/collagen-peptides-side-effects" />
       <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Collagen peptide side effects: what is known</h1>
+      <Byline path="/peptides/collagen-peptides-side-effects" />
       <p className="mt-2 text-sm text-muted">Last reviewed {formatDate(REVIEWED)}.</p>
 
       <ShortAnswer className="mt-6">

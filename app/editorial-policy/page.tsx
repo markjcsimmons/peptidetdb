@@ -27,6 +27,14 @@ const sections: { h: string; body: React.ReactNode }[] = [
     ),
   },
   {
+    h: "Who writes and reviews pages",
+    body: (
+      <p>
+        {SITE.method} If a qualified outside reviewer ever checks a page, that page will name them and give the date.
+      </p>
+    ),
+  },
+  {
     h: "Choosing studies",
     body: (
       <p>
@@ -72,7 +80,7 @@ const sections: { h: string; body: React.ReactNode }[] = [
     h: "Evidence verdicts",
     body: (
       <p>
-        Topic pages rate the evidence for each peptide or use with a hand-written verdict and a review date. A verdict
+        Topic pages rate the evidence for each peptide or use with a written verdict and a review date. A verdict
         reflects only the studies summarised on this site. The levels are explained on the{" "}
         <Link href="/science/methodology" className="link">
           methodology page

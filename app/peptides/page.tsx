@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { absoluteUrl, formatDate } from "@/lib/format";
 import { PaperLink } from "@/components/paper-link";
+import { Byline } from "@/components/byline";
 import { JsonLd } from "@/components/json-ld";
 import { ShortAnswer } from "@/components/ui";
 import { SizeScale } from "@/components/size-scale";
@@ -102,6 +103,7 @@ export default function PeptidesPillarPage() {
       />
 
       <h1 className="text-4xl font-bold sm:text-5xl">What are peptides?</h1>
+      <Byline path="/peptides" headline="What are peptides?" />
 
       <ShortAnswer className="mt-6">
         <p className="max-w-prose text-lg [text-wrap:pretty]">
