@@ -59,6 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     stat("/science", SITE.lastReviewed),
     stat("/science/methodology", SITE.lastReviewed),
     stat("/about", SITE.lastReviewed),
+    stat("/privacy", "2026-12-18"),
     stat("/editorial-policy", SITE.lastReviewed),
     stat("/corrections", SITE.lastReviewed),
     stat("/data", SITE.lastReviewed),

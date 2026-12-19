@@ -49,4 +49,5 @@ export const FOOTER_LINKS = [
   { href: "/editorial-policy", label: "Editorial policy" },
   { href: "/glossary", label: "Glossary" },
   { href: "/about", label: "About" },
+  { href: "/privacy", label: "Privacy" },
 ];
