@@ -21,10 +21,20 @@ export const metadata: Metadata = {
 /** Applies a saved light/dark choice before first paint so there is no flash. Own constant, no user input. */
 const THEME_SCRIPT = `document.documentElement.dataset.js="1";try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
+/** Google Analytics 4 (gtag.js). Sets cookies, unlike Vercel Web Analytics below. */
+const GA_ID = "G-TJ0CVG6M86";
+const GA_SCRIPT = `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_ID}');`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
+        {/* Google tag (gtag.js) */}
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+        <script dangerouslySetInnerHTML={{ __html: GA_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="alternate" type="application/rss+xml" title={`${SITE.name}: what's new`} href="/feed.xml" />
       </head>
