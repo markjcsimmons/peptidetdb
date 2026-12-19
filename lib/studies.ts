@@ -76,6 +76,12 @@ export type Delivery = "oral" | "injectable" | "topical";
 export type Study = {
   /** Stable id, first-author-year; used in URLs and <PaperLink>. */
   id: string;
+  /**
+   * Keeps this page out of Google and the sitemap; it stays live and linked. Set 2026-12-18 on every study Google had
+   * never shown (growth brief, Task 3). To put a page back, delete the line. Do that once its summary is written from
+   * the full paper, gives effect sizes, says how it changed our rating and compares it with the other studies.
+   */
+  googleNoindex?: true;
   authors: string;
   year: number;
   title: string;
@@ -300,6 +306,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "garcia-coronado-2019",
+    googleNoindex: true,
     authors: "García-Coronado JM, Martínez-Olvera L, Elizondo-Omaña RE, Acosta-Olivo CA, Vilchez-Cavazos F, Simental-Mendía LE, Simental-Mendía M",
     year: 2019,
     title: "Effect of collagen supplementation on osteoarthritis symptoms: a meta-analysis of randomized placebo-controlled trials.",
@@ -323,6 +330,7 @@ export const STUDIES: Study[] = [
   // ── BPC-157 and other injectable / research peptides ───────────────────────
   {
     id: "vasireddi-2025",
+    googleNoindex: true,
     authors: "Vasireddi N, Hahamyan H, Salata MJ, Karns M, Calcei JG, Voos JE, Apostolakos JM",
     year: 2025,
     title: "Emerging Use of BPC-157 in Orthopaedic Sports Medicine: A Systematic Review.",
@@ -347,6 +355,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "mcguire-2025",
+    googleNoindex: true,
     authors: "McGuire FP, Martinez R, Lenz A, Skinner L, Cushman DM",
     year: 2025,
     title: "Regeneration or Risk? A Narrative Review of BPC-157 for Musculoskeletal Healing.",
@@ -456,6 +465,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "pickart-2015",
+    googleNoindex: true,
     authors: "Pickart L, Vasquez-Soltero JM, Margolina A",
     year: 2015,
     title: "GHK Peptide as a Natural Modulator of Multiple Cellular Pathways in Skin Regeneration.",
@@ -549,6 +559,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "raikou-2017",
+    googleNoindex: true,
     authors: "Raikou V, Varvaresou A, Panderi I, Papageorgiou E",
     year: 2017,
     title: "The efficacy study of the combination of tripeptide-10-citrulline and acetyl hexapeptide-3. A prospective, randomized controlled study.",
@@ -571,6 +582,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "miller-2006",
+    googleNoindex: true,
     authors: "Miller TR, Wagner JD, Baack BR, Eisbach KJ",
     year: 2006,
     title: "Effects of topical copper tripeptide complex on CO2 laser-resurfaced skin.",
@@ -593,6 +605,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "mortazavi-2025",
+    googleNoindex: true,
     authors: "Mortazavi SM, Mohammadi Vadoud SA, Moghimi HR",
     year: 2025,
     title: "Topically applied GHK as an anti-wrinkle peptide: Advantages, problems and prospective.",
@@ -637,6 +650,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "chan-2024",
+    googleNoindex: true,
     authors: "Chan LKW, Lee KWA, Lee CH, Lam KWP, Lee KFV, Wu R, Wan J, Shivananjappa S, Sky WTH, Choi H, Yi KH",
     year: 2024,
     title: "Cosmeceuticals in photoaging: A review.",
@@ -749,6 +763,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "gold-2025",
+    googleNoindex: true,
     authors: "Gold M, Zaman UMSM, Chouksey V, Gosavi M",
     year: 2025,
     title: "Evaluation of the efficacy of a biomimetic peptide solution for rejuvenation of donor scalp and as storage media for hair follicle grafts during FUE hair transplantation.",
@@ -846,6 +861,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "cheng-2026",
+    googleNoindex: true,
     authors: "Cheng PL, Chang HC",
     year: 2026,
     title: "Glucagon-like peptide-1 receptor agonists and hair loss: A systematic review and meta-analysis.",
@@ -956,6 +972,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "yuenyongviwat-2025",
+    googleNoindex: true,
     authors: "Yuenyongviwat V, Anusitviwat C, Tuntarattanapong P, Hongnaparak T, Iamthanaporn K",
     year: 2025,
     title: "Efficacy of combined undenatured type II collagen and hydrolysed collagen supplementation in knee osteoarthritis: a randomised controlled trial.",
@@ -980,6 +997,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "schulze-2024",
+    googleNoindex: true,
     authors: "Schulze C, Schunck M, Zdzieblik D, Oesser S",
     year: 2024,
     title: "Impact of Specific Bioactive Collagen Peptides on Joint Discomforts in the Lower Extremity during Daily Activities: A Randomized Controlled Trial.",
@@ -1030,6 +1048,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "bongers-2020",
+    googleNoindex: true,
     authors: "Bongers CCWG, Ten Haaf DSM, Catoire M, Kersten B, Wouters JA, Eijsvogels TMH, Hopman MTE",
     year: 2020,
     title: "Effectiveness of collagen supplementation on pain scores in healthy individuals with self-reported knee pain: a randomized controlled trial.",
@@ -1077,6 +1096,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "praet-2019",
+    googleNoindex: true,
     authors: "Praet SFE, Purdam CR, Welvaert M, Vlahovich N, Lovell G, Burke LM, Gaida JE, Manzanero S, Hughes D, Waddington G",
     year: 2019,
     title: "Oral Supplementation of Specific Collagen Peptides Combined with Calf-Strengthening Exercises Enhances Function and Reduces Pain in Achilles Tendinopathy Patients.",
@@ -1124,6 +1144,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "hijlkema-2022",
+    googleNoindex: true,
     authors: "Hijlkema A, Roozenboom C, Mensink M, Zwerver J",
     year: 2022,
     title: "The impact of nutrition on tendon health and tendinopathy: a systematic review.",
@@ -1172,6 +1193,7 @@ export const STUDIES: Study[] = [
   // ── Sleep: DSIP trials, casein hydrolysate, collagen before bed, epitalon (added 2026-11-11) ──
   {
     id: "bes-1992",
+    googleNoindex: true,
     authors: "Bes F, Hofman W, Schuur J, Van Boxtel C",
     year: 1992,
     title: "Effects of delta sleep-inducing peptide on sleep of chronic insomniac patients. A double-blind study.",
@@ -1195,6 +1217,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "monti-1987",
+    googleNoindex: true,
     authors: "Monti JM, Debellis J, Alterwain P, Pellejero T, Monti D",
     year: 1987,
     title: "Study of delta sleep-inducing peptide efficacy in improving sleep on short-term administration to chronic insomniacs.",
@@ -1217,6 +1240,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "schneider-helmert-1987",
+    googleNoindex: true,
     authors: "Schneider-Helmert D",
     year: 1987,
     title: "Effects of delta-sleep-inducing peptide on 24-hour sleep-wake behaviour in severe chronic insomnia.",
@@ -1355,6 +1379,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "jain-2026",
+    googleNoindex: true,
     authors: "Jain A, Gallacher DM, Issa MA, Deer TR, Yong RJ, Diwan S, Lee W, Sayed D, Amirdelfan K, Robinson CL",
     year: 2026,
     title: "Epitalon and Epithalamin: A Narrative Review of Mechanistic, Preclinical, and Clinical Evidence.",
@@ -1403,6 +1428,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "clayton-2022",
+    googleNoindex: true,
     authors: "Clayton AH, Kingsberg SA, Portman D, Sadiq A, Krop J, Jordan R, Lucas J, Simon JA",
     year: 2022,
     title: "Safety Profile of Bremelanotide Across the Clinical Development Program.",
@@ -1445,6 +1471,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "toledo-2026",
+    googleNoindex: true,
     authors: "Toledo RG, Winkelman WD, Reyes-Gonzalez D, Bergeron S, Fladger A, Hacker MR, Anand M",
     year: 2026,
     title: "Female Sexual Desire, Arousal, and Orgasmic Dysfunctions: A Systematic Review and Meta-Analysis of Treatment Options.",
@@ -1466,6 +1493,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "konig-2018",
+    googleNoindex: true,
     authors: "König D, Oesser S, Scharla S, Zdzieblik D, Gollhofer A",
     year: 2018,
     title: "Specific Collagen Peptides Improve Bone Mineral Density and Bone Markers in Postmenopausal Women-A Randomized Controlled Study.",
@@ -1515,6 +1543,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "cuneo-2010",
+    googleNoindex: true,
     authors: "Cúneo F, Costa-Paiva L, Pinto-Neto AM, Morais SS, Amaya-Farfan J",
     year: 2010,
     title: "Effect of dietary supplementation with collagen hydrolysates on bone metabolism of postmenopausal women with low mineral density.",
@@ -1560,6 +1589,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "duangjai-2025",
+    googleNoindex: true,
     authors: "Duangjai A, Srivilai J, Nangola S, Amornlerdpison D",
     year: 2025,
     title: "Calcium and Vitamin D Supplementation with and Without Collagen on Bone Density and Skin Elasticity in Menopausal Women-A Randomized Controlled Study.",
@@ -1585,6 +1615,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "forslund-2026",
+    googleNoindex: true,
     authors: "Forslund M, Wändell P, Forsberg L, Österberg M, Dagerhamn J, Wernersson E, Kärrman Fredriksson M, Ringborg A, Lindén Hirschberg A",
     year: 2026,
     title: "GLP-1 receptor agonist treatment in women with polycystic ovary syndrome-a systematic review and meta-analysis.",
@@ -1607,6 +1638,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "elkind-hirsch-2022",
+    googleNoindex: true,
     authors: "Elkind-Hirsch KE, Chappell N, Shaler D, Storment J, Bellanger D",
     year: 2022,
     title: "Liraglutide 3 mg on weight, body composition, and hormonal and metabolic parameters in women with obesity and polycystic ovary syndrome: a randomized placebo-controlled-phase 3 study.",
@@ -1657,6 +1689,7 @@ export const STUDIES: Study[] = [
   // ── GHK-Cu ─────────────────────────────────────────────────────────────────
   {
     id: "bishop-1992",
+    googleNoindex: true,
     authors: "Bishop JB, Phillips LG, Mustoe TA, VanderZee AJ, Wiersema L, Roach DE, Heggers JP, Hill DP, Taylor EL, Robson MC",
     year: 1992,
     title: "A prospective randomized evaluator-blinded trial of two potential wound healing agents for the treatment of venous stasis ulcers.",
@@ -1723,6 +1756,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "mateescu-2026-ghk",
+    googleNoindex: true,
     authors: "Mateescu DM, Gavrilescu DM, Mincioaga RI, Pah AM, Toma AO, Serban DV, Avram CA, Craciun ML, Enache B, Muresan CO",
     year: 2026,
     title: "GHK-Cu as a Bioactive Metallopeptide and Drug-Delivery Cargo: Coordination Chemistry, Formulation Science, Therapeutic Evidence, and a Translational Roadmap.",
@@ -1745,6 +1779,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "pickart-2018",
+    googleNoindex: true,
     authors: "Pickart L, Margolina A",
     year: 2018,
     title: "Regenerative and Protective Actions of the GHK-Cu Peptide in the Light of the New Gene Data.",
@@ -1767,6 +1802,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "wang-2017",
+    googleNoindex: true,
     authors: "Wang X, Liu B, Xu Q, Sun H, Shi M, Wang D, Guo M, Yu J, Zhao C, Feng B",
     year: 2017,
     title: "GHK-Cu-liposomes accelerate scald wound healing in mice by promoting cell proliferation and angiogenesis.",
@@ -1831,6 +1867,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "adibi-1997",
+    googleNoindex: true,
     authors: "Adibi SA",
     year: 1997,
     title: "The oligopeptide transporter (Pept-1) in human intestine: biology and function.",
@@ -1850,6 +1887,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "dubey-2021",
+    googleNoindex: true,
     authors: "Dubey SK, Parab S, Dabholkar N, Agrawal M, Singhvi G, Alexander A, Bapat RA, Kesharwani P",
     year: 2021,
     title: "Oral peptide delivery: challenges and the way ahead.",
@@ -1869,6 +1907,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "tran-2022",
+    googleNoindex: true,
     authors: "Tran H, ElSayed MEH",
     year: 2022,
     title: "Progress and limitations of oral peptide delivery as a potentially transformative therapy.",
@@ -1955,6 +1994,7 @@ export const STUDIES: Study[] = [
   // ── Men's health ────────────────────────────────────────────────────────────
   {
     id: "deameh-2026",
+    googleNoindex: true,
     authors: "Deameh MG, Ramez M, Rowaiee R, Bani Irshid BA, Mohamed H, Abdelshafi A, Al-Osoufi MA, Mohamed T, Hegazin SB, Raheem O",
     year: 2026,
     title: "Effects of glucagon-like peptide-1 receptor agonists on male reproductive hormones, semen parameters, and metabolic outcomes: a systematic review.",
@@ -1976,6 +2016,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "la-vignera-2026",
+    googleNoindex: true,
     authors: "La Vignera S, Condorelli R",
     year: 2026,
     title: "Effects of Incretin-Based Therapies on Testosterone Levels and Incretin Response in Men with Hypogonadism: A Systematic Literature Review Following PRISMA 2020 Guidelines.",
@@ -2024,6 +2065,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "yeung-2026",
+    googleNoindex: true,
     authors: "Yeung AC, Phylactou M, Koysombat K, Tsoutsouki J, Nyunt SW, Young M, Patel AH, Daniels E, Pierret ACS, Mills EG, Comninos AN, Abbara A, Dhillo WS",
     year: 2026,
     title: "Chronic subcutaneous kisspeptin-10 stimulates gonadotropin secretion for 12 days in healthy men.",
@@ -2048,6 +2090,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "molinoff-2003",
+    googleNoindex: true,
     authors: "Molinoff PB, Shadiack AM, Earle D, Diamond LE, Quon CY",
     year: 2003,
     title: "PT-141: a melanocortin agonist for the treatment of sexual dysfunction.",
@@ -2067,6 +2110,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "safarinejad-2008",
+    googleNoindex: true,
     authors: "Safarinejad MR, Hosseini SY",
     year: 2008,
     title: "Salvage of sildenafil failures with bremelanotide: a randomized, double-blind, placebo controlled study.",
@@ -2133,6 +2177,7 @@ export const STUDIES: Study[] = [
   // ── Gut health ──────────────────────────────────────────────────────────────
   {
     id: "atluri-2014",
+    googleNoindex: true,
     authors: "Atluri DK, Chandar AK, Bharucha AE, Falck-Ytter Y",
     year: 2014,
     title: "Effect of linaclotide in irritable bowel syndrome with constipation (IBS-C): a systematic review and meta-analysis.",
@@ -2222,6 +2267,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "sabra-2024",
+    googleNoindex: true,
     authors: "Sabra HK, Remeih GS, Kereet IM, Hamad M, Ahmed YA, Jahangir K, Bakr MA, Alagelli FA, Sherif H, Elsaid M",
     year: 2024,
     title: "Efficacy and safety of glucagon-like peptide 2 in patients with short bowel syndrome: a systematic review and network meta-analysis.",
@@ -2245,6 +2291,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "bioletto-2022",
+    googleNoindex: true,
     authors: "Bioletto F, D'Eusebio C, Merlo FD, Aimasso U, Ossola M, Pellegrini M, Ponzo V, Chiarotto A, De Francesco A, Ghigo E, Bo S",
     year: 2022,
     title: "Efficacy of Teduglutide for Parenteral Support Reduction in Patients with Short Bowel Syndrome: A Systematic Review and Meta-Analysis.",
@@ -2268,6 +2315,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "hoilat-2022",
+    googleNoindex: true,
     authors: "Hoilat GJ, Altowairqi AK, Ayas MF, Alhaddab NT, Alnujaidi RA, Alharbi HA, Alyahyawi N, Kamal A, Alhabeeb H, Albazee E, Almustanyir S, Abu-Zaid A",
     year: 2022,
     title: "Larazotide acetate for treatment of celiac disease: A systematic review and meta-analysis of randomized controlled trials.",
@@ -2360,6 +2408,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "sikiric-2012",
+    googleNoindex: true,
     authors: "Sikiric P, Seiwerth S, Rucman R, Turkovic B, Rokotov DS, Brcic L, Sever M, Klicek R, Radic B, Drmic D, Ilic S, Kolenc D, Stambolija V, Zoricic Z, Vrcic H, Sebecic B",
     year: 2012,
     title: "Focus on ulcerative colitis: stable gastric pentadecapeptide BPC 157.",
@@ -2381,6 +2430,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "bajramagic-2024",
+    googleNoindex: true,
     authors: "Bajramagic S, Sever M, Rasic F, Staresinic M, Skrtic A, Beketic Oreskovic L, Oreskovic I, Strbe S, Loga Zec S, Hrabar J, Coric L, Prenc M, Blagaic V, Brcic K, Boban Blagaic A, Seiwerth S, Sikiric P",
     year: 2024,
     title: "Stable Gastric Pentadecapeptide BPC 157 and Intestinal Anastomoses Therapy in Rats-A Review.",
@@ -2403,6 +2453,7 @@ export const STUDIES: Study[] = [
   // ── Oral marine (fish-derived) peptides ────────────────────────────────────
   {
     id: "evans-2021",
+    googleNoindex: true,
     authors: "Evans M, Lewis ED, Zakaria N, Pelipyagina T, Guthrie N",
     year: 2021,
     title:
@@ -2453,6 +2504,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "kawasaki-2000",
+    googleNoindex: true,
     authors: "Kawasaki T, Seki E, Osajima K, Yoshida M, Asada K, Matsui T, Osajima Y",
     year: 2000,
     title:
@@ -2477,6 +2529,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "zhu-2010",
+    googleNoindex: true,
     authors: "Zhu CF, Li GZ, Peng HB, Zhang F, Chen Y, Li Y",
     year: 2010,
     title:
@@ -2576,6 +2629,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "mjos-2019",
+    googleNoindex: true,
     authors: "Mjøs I, Thorsen E, Hausken T, Lied E, Nilsen RM, Brønstad I, Edvardsen E, Frisk B",
     year: 2019,
     title:
@@ -2603,6 +2657,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "cordeiro-2020",
+    googleNoindex: true,
     authors: "Cordeiro EM, de Oliveira GV, Volino-Souza M, Velozo ODC, Alvares TS",
     year: 2020,
     title:
@@ -2627,6 +2682,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "oddoux-2022",
+    googleNoindex: true,
     authors: "Oddoux S, Violette P, Cornet J, Akkoyun-Farinez J, Besnier M, Noël A, Rouillon F",
     year: 2022,
     title:
@@ -2679,6 +2735,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "cordero-1999",
+    googleNoindex: true,
     authors: "Cordero OJ, Piñeiro A, Nogueira M",
     year: 1999,
     title: "Thymic peptides and preparations: an update.",
@@ -2746,6 +2803,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "wu-2025",
+    googleNoindex: true,
     authors:
       "Wu J, Pei F, Zhou L, Li W, Sun R, Li Y, Wang Z, He Z, Zhang X, Jin X, Long Y, Cui W, Wang C, Chen E, Zeng J, Yan J, Lin Q, Zhou F, Huang L, Shang Y, Duan M, Zheng W, Zhu D, Kou Q, Zhang S, Liu Y, Yao C, Shang M, Peng S, Zhou Q, Cheng KK, Guan X, TESTS study collaborator group",
     year: 2025,
@@ -2773,6 +2831,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "wu-2013",
+    googleNoindex: true,
     authors: "Wu J, Zhou L, Liu J, Ma G, Kou Q, He Z, Chen J, Ou-Yang B, Chen M, Li Y, Wu X, Gu B, Chen L, Zou Z, Qiang X, Chen Y, Lin A, Zhang G, Guan X",
     year: 2013,
     title: "The efficacy of thymosin alpha 1 for severe sepsis (ETASS): a multicenter, single-blind, randomized and controlled trial.",
@@ -2824,6 +2883,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "soeroto-2023",
+    googleNoindex: true,
     authors: "Soeroto AY, Suryadinata H, Yanto TA, Hariyanto TI",
     year: 2023,
     title: "The efficacy of thymosin alpha-1 therapy in moderate to critical COVID-19 patients: a systematic review, meta-analysis, and meta-regression.",
@@ -2845,6 +2905,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "dinetz-2024",
+    googleNoindex: true,
     authors: "Dinetz E, Lee E",
     year: 2024,
     title: "Comprehensive Review of the Safety and Efficacy of Thymosin Alpha 1 in Human Clinical Trials.",
@@ -2867,6 +2928,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "cao-2024",
+    googleNoindex: true,
     authors: "Cao A, Feng F, Zhou X",
     year: 2024,
     title: "Thymosin Alpha 1 Plus Routine Treatment for the Acute Exacerbation of Chronic Obstructive Pulmonary Disease: A Systematic Review and Meta-Analysis.",
@@ -3004,6 +3066,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "ueno-2020",
+    googleNoindex: true,
     authors: "Ueno R, Takaoka Y, Shimojo N, Ohno F, Yamaguchi T, Matsunaga K, Kameda M",
     year: 2020,
     title: "A case of pediatric anaphylaxis caused by gummy tablets containing fish collagen.",
@@ -3027,6 +3090,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "kobayashi-2016",
+    googleNoindex: true,
     authors: "Kobayashi Y, Kuriyama T, Nakagawara R, Aihara M, Hamada-Sato N",
     year: 2016,
     title: "Allergy to fish collagen: Thermostability of collagen and IgE reactivity of patients' sera with extracts of 11 species of bony and cartilaginous fish.",
@@ -3070,6 +3134,7 @@ export const STUDIES: Study[] = [
   // ── Muscle: collagen with training, a ghrelin mimetic, GH-axis peptide reviews (added 2026-11-10) ──
   {
     id: "bischof-2024",
+    googleNoindex: true,
     authors: "Bischof K, Moitzi AM, Stafilidis S, König D",
     year: 2024,
     title:
@@ -3121,6 +3186,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "jendricke-2019",
+    googleNoindex: true,
     authors: "Jendricke P, Centner C, Zdzieblik D, Gollhofer A, König D",
     year: 2019,
     title:
@@ -3223,6 +3289,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "dominikowski-2026",
+    googleNoindex: true,
     authors: "Dominikowski A, Rękoś Z, Olejarz M, Szczepanek-Parulska E, Domin R, Ruchała M",
     year: 2026,
     title:
@@ -3341,6 +3408,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "ershler-2007",
+    googleNoindex: true,
     authors: "Ershler WB, Gravenstein S, Geloo ZS",
     year: 2007,
     title: "Thymosin alpha 1 as an adjunct to influenza vaccination in the elderly: rationale and trial summaries.",
@@ -3388,6 +3456,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "russo-2024",
+    googleNoindex: true,
     authors: "Russo SC, Ockene MW, Arpante AK, Johnson JE, Lee H, Toribio M, Stanley TL, Hadigan CM, Grinspoon SK, Erlandson KM, Fourman LT",
     year: 2024,
     title: "Efficacy and safety of tesamorelin in people with HIV on integrase inhibitors.",
@@ -3462,6 +3531,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "adunsky-2011",
+    googleNoindex: true,
     authors: "Adunsky A, Chandler J, Heyden N, Lutkiewicz J, Scott BB, Berd Y, Liu N, Papanicolaou DA",
     year: 2011,
     title:
@@ -3510,6 +3580,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "liu-2007",
+    googleNoindex: true,
     authors: "Liu H, Bravata DM, Olkin I, Nayak S, Roberts B, Garber AM, Hoffman AR",
     year: 2007,
     title: "Systematic review: the safety and efficacy of growth hormone in the healthy elderly.",
@@ -3554,6 +3625,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "teichman-2006",
+    googleNoindex: true,
     authors: "Teichman SL, Neale A, Lawrence B, Gagnon C, Castaigne JP, Frohman LA",
     year: 2006,
     title:
@@ -3579,6 +3651,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "ionescu-2006",
+    googleNoindex: true,
     authors: "Ionescu M, Frohman LA",
     year: 2006,
     title: "Pulsatile secretion of growth hormone (GH) persists during continuous stimulation by CJC-1295, a long-acting GH-releasing hormone analog.",
@@ -3603,6 +3676,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "gobburu-1999",
+    googleNoindex: true,
     authors: "Gobburu JV, Agersø H, Jusko WJ, Ynddal L",
     year: 1999,
     title: "Pharmacokinetic-pharmacodynamic modeling of ipamorelin, a growth hormone releasing peptide, in human volunteers.",
@@ -3724,6 +3798,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "qi-2026",
+    googleNoindex: true,
     authors: "Qi H, Gao Q, Chen H, Du X, Pan B",
     year: 2026,
     title:
@@ -3796,6 +3871,7 @@ export const STUDIES: Study[] = [
   // ── BPC-157, selank and KPV profile evidence (added 2026-11-10) ───────────
   {
     id: "poolton-2026",
+    googleNoindex: true,
     authors: "Poolton JT, Minett J, Kazmi A",
     year: 2026,
     title: "Human evidence for BPC-157 in orthopaedic and regenerative medicine: a systematic review of efficacy and safety.",
@@ -3861,6 +3937,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "zozulia-2008",
+    googleNoindex: true,
     authors: "Zozulia AA, Neznamov GG, Siuniakov TS, Kost NV, Gabaeva MV, Sokolov OIu, Serebriakova EV, Siranchieva OA, Andriushenko AV, Telesheva ES, Siuniakov SA, Smulevich AB, Miasoedov NF, Seredenin SB",
     year: 2008,
     title: "Efficacy and possible mechanisms of action of a new peptide anxiolytic selank in the therapy of generalized anxiety disorders and neurasthenia.",
@@ -3903,6 +3980,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "medvedev-2015",
+    googleNoindex: true,
     authors: "Medvedev VE, Tereshchenko ON, Kost NV, Ter-Israelyan AY, Gushanskaya EV, Chobanu IK, Sokolov OY, Myasoedov NF",
     year: 2015,
     title: "Optimization of the treatment of anxiety disorders with selank.",
@@ -3925,6 +4003,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "dalmasso-2008",
+    googleNoindex: true,
     authors: "Dalmasso G, Charrier-Hisamuddin L, Nguyen HT, Yan Y, Sitaraman S, Merlin D",
     year: 2008,
     title: "PepT1-mediated tripeptide KPV uptake reduces intestinal inflammation.",
@@ -3947,6 +4026,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "viennois-2016",
+    googleNoindex: true,
     authors: "Viennois E, Ingersoll SA, Ayyadurai S, Zhao Y, Wang L, Zhang M, Han MK, Garg P, Xiao B, Merlin D",
     year: 2016,
     title: "Critical role of PepT1 in promoting colitis-associated cancer and therapeutic benefits of the anti-inflammatory PepT1-mediated tripeptide KPV in a murine model.",
@@ -3991,6 +4071,7 @@ export const STUDIES: Study[] = [
   // --- TB-500 and thymosin beta-4 (added 2026-11-12 for the TB-500 profile) ---
   {
     id: "delcourt-2023",
+    googleNoindex: true,
     authors: "Delcourt V, Garcia P, Chabot B, Barnabé A, Bouscarel M, Loup B, Popot MA, Bailly-Chouriberry L",
     year: 2023,
     title: "TB500/TB1000 and SGF1000: A scientific approach for a better understanding of misbranded and adulterated drugs.",
@@ -4034,6 +4115,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "ho-2012",
+    googleNoindex: true,
     authors: "Ho EN, Kwok WH, Lau MY, Wong AS, Wan TS, Lam KK, Schiff PJ, Stewart BD",
     year: 2012,
     title: "Doping control analysis of TB-500, a synthetic version of an active region of thymosin β₄, in equine urine and plasma by liquid chromatography-mass spectrometry.",
@@ -4055,6 +4137,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "rahaman-2024",
+    googleNoindex: true,
     authors: "Rahaman KA, Muresan AR, Min H, Son J, Han HS, Kang MJ, Kwon OS",
     year: 2024,
     title: "Simultaneous quantification of TB-500 and its metabolites in in-vitro experiments and rats by UHPLC-Q-Exactive orbitrap MS/MS and their screening by wound healing activities in-vitro.",
@@ -4077,6 +4160,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "ruff-2010",
+    googleNoindex: true,
     authors: "Ruff D, Crockford D, Girardi G, Zhang Y",
     year: 2010,
     title: "A randomized, placebo-controlled, single and multiple dose study of intravenous thymosin beta4 in healthy volunteers.",
@@ -4100,6 +4184,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "guarnera-2010",
+    googleNoindex: true,
     authors: "Guarnera G, DeRosa A, Camerini R, 8 European sites",
     year: 2010,
     title: "The effect of thymosin treatment of venous ulcers.",
@@ -4121,6 +4206,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "sosne-2015",
+    googleNoindex: true,
     authors: "Sosne G, Dunn SP, Kim C",
     year: 2015,
     title: "Thymosin β4 significantly improves signs and symptoms of severe dry eye in a phase 2 randomized trial.",
@@ -4258,6 +4344,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "amelin-2011",
+    googleNoindex: true,
     authors: "Amelin AV, Iliukhina AIu, Shmonin AA",
     year: 2011,
     title: "[Noopept in the treatment of mild cognitive impairment in patients with stroke].",
@@ -4280,6 +4367,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "wells-2024",
+    googleNoindex: true,
     authors: "Wells RG, Azzam AF, Hiller AL, Sardinia MF",
     year: 2024,
     title: "Effects of an Angiotensin IV Analog on 3-Nitropropionic Acid-Induced Huntington's Disease-Like Symptoms in Rats.",
@@ -4302,6 +4390,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "ziganshina-2023",
+    googleNoindex: true,
     authors: "Ziganshina LE, Abakumova T, Nurkhametova D, Ivanchenko K",
     year: 2023,
     title: "Cerebrolysin for acute ischaemic stroke.",
@@ -4325,6 +4414,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "cui-2019",
+    googleNoindex: true,
     authors: "Cui S, Chen N, Yang M, Guo J, Zhou M, Zhu C, He L",
     year: 2019,
     title: "Cerebrolysin for vascular dementia.",
@@ -4372,6 +4462,7 @@ export const STUDIES: Study[] = [
   // --- Blood pressure (added 2026-11-13 for /peptides/peptides-for-blood-pressure) ---
   {
     id: "qin-2013",
+    googleNoindex: true,
     authors: "Qin LQ, Xu JY, Dong JY, Zhao Y, van Bladeren P, Zhang W",
     year: 2013,
     title: "Lactotripeptides intake and blood pressure management: a meta-analysis of randomised controlled clinical trials.",
@@ -4393,6 +4484,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "cicero-2013",
+    googleNoindex: true,
     authors: "Cicero AF, Aubin F, Azais-Braesco V, Borghi C",
     year: 2013,
     title: "Do the lactotripeptides isoleucine-proline-proline and valine-proline-proline reduce systolic blood pressure in European subjects? A meta-analysis of randomized controlled trials.",
@@ -4415,6 +4507,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "chanson-rolle-2015",
+    googleNoindex: true,
     authors: "Chanson-Rolle A, Aubin F, Braesco V, Hamasaki T, Kitakaze M",
     year: 2015,
     title: "Influence of the Lactotripeptides Isoleucine-Proline-Proline and Valine-Proline-Proline on Systolic Blood Pressure in Japanese Subjects: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
@@ -4461,6 +4554,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "kanbay-2023",
+    googleNoindex: true,
     authors: "Kanbay M, Copur S, Siriopol D, Yildiz AB, Gaipov A, van Raalte DH, Tuttle KR",
     year: 2023,
     title: "Effect of tirzepatide on blood pressure and lipids: A meta-analysis of randomized controlled trials.",
@@ -4529,6 +4623,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "dasrilsyah-2023",
+    googleNoindex: true,
     authors: "Dasrilsyah AM, Wan Abdul Halim WH, Mustapha M, Tang SF, Kaur B, Ong EY, Bastion MLC",
     year: 2023,
     title: "Randomized Clinical Trial of Topical Insulin Versus Artificial Tears for Healing Rates of Iatrogenic Corneal Epithelial Defects Induced During Vitreoretinal Surgery in Diabetics.",
@@ -4551,6 +4646,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "strakhov-2020",
+    googleNoindex: true,
     authors: "Strakhov VV, Egorov EA, Erichev VP, Yartsev AV, Petrov SY, Dorofeev DA",
     year: 2020,
     title: "[The influence of long-term retinal protective therapy on glaucoma progression according to structural and functional tests].",
@@ -4573,6 +4669,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "dorofeev-2025",
+    googleNoindex: true,
     authors: "Dorofeev DA, Kozlova IV, Vereshchagina AI",
     year: 2025,
     title: "[Neuroprotective therapy in advanced primary open-angle glaucoma].",
@@ -4596,6 +4693,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "malakhova-2024",
+    googleNoindex: true,
     authors: "Malakhova AI, Strakhov VV, Malakhova YA",
     year: 2024,
     title: "[Objective structural and functional monitoring of polypeptide retinal neuroprotective therapy in diabetic retinopathy].",
@@ -4616,6 +4714,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "polunin-2000",
+    googleNoindex: true,
     authors: "Polunin GS, Nurieva SM, Baiandin DL, Sheremet NL, Andreeva LA",
     year: 2000,
     title: "[Evaluation of therapeutic effect of new Russian drug semax in optic nerve disease].",
@@ -4635,6 +4734,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "serdiuk-2007",
+    googleNoindex: true,
     authors: "Serdiuk AV, Levitskiĭ GN, Miasoedov NF, Skvortsova VI",
     year: 2007,
     title: "[The study of chronic partial denervation and quality of life in patients with motor neuron disease treated with semax].",
@@ -4701,6 +4801,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "alekseeva-1999",
+    googleNoindex: true,
     authors: "Alekseeva GV, Bottaev NA, Goroshkova VV",
     year: 1999,
     title: "[Use of semax at a follow-up of patients with posthypoxic encephalopathy].",
@@ -4740,6 +4841,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "lapochkin-2026",
+    googleNoindex: true,
     authors: "Lapochkin OL, Zykov VP, Zavadenko NN, Goryunov AV, Chutko LS, Barhatova AN, Koren EV, Kupriyanova TA, Skoromets AP, Grechany SV, Nesterovsky YE, Goryunova AV, Komarova IB, Barkhatov MV, Sulimov AV, Tsotsonava ZM, Makarov IV",
     year: 2026,
     title: "[Expert Council resolution: adjunctive pharmacotherapy for hyperkinetic disorders (attention deficit hyperactivity disorder) in children and adolescents].",
@@ -4760,6 +4862,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "filippenkov-2020",
+    googleNoindex: true,
     authors: "Filippenkov IB, Stavchansky VV, Denisova AE, Yuzhakov VV, Sevan'kaeva LE, Sudarkina OY, Dmitrieva VG, Gubsky LV, Myasoedov NF, Limborska SA, Dergunova LV",
     year: 2020,
     title: "Novel Insights into the Protective Properties of ACTH(4-7)PGP (Semax) Peptide at the Transcriptome Level Following Cerebral Ischaemia-Reperfusion in Rats.",
@@ -4783,6 +4886,7 @@ export const STUDIES: Study[] = [
   // --- Ageing and longevity (added 2026-11-13 for /peptides/peptides-for-anti-aging) ---
   {
     id: "khavinson-2003",
+    googleNoindex: true,
     authors: "Khavinson VKh, Morozov VG",
     year: 2003,
     title: "Peptides of pineal gland and thymus prolong human life.",
@@ -4804,6 +4908,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "korkushko-2006",
+    googleNoindex: true,
     authors: "Korkushko OV, Khavinson VKh, Shatilo VB, Antonyuk-Shcheglova IA",
     year: 2006,
     title: "Geroprotective effect of epithalamine (pineal gland peptide preparation) in elderly subjects with accelerated aging.",
@@ -4894,6 +4999,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "zhou-2024",
+    googleNoindex: true,
     authors: "Zhou Q, Yin S, Lei X, Tian Y, Lin D, Wang L, Chen Q",
     year: 2024,
     title: "The correlation between mitochondrial derived peptide (MDP) and metabolic states: a systematic review and meta-analysis.",
@@ -4917,6 +5023,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "ayubi-2026",
+    googleNoindex: true,
     authors: "Ayubi N, Wibawa JC, Kurnaz M, Komaini A",
     year: 2026,
     title: "Mitochondrial-derived peptides (MDPs) activated by physical exercise as therapeutic targets for metabolic disorders: A systematic review.",
@@ -4936,6 +5043,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "von-walden-2021",
+    googleNoindex: true,
     authors: "von Walden F, Fernandez-Gonzalo R, Norrbom J, Emanuelsson EB, Figueiredo VC, Gidlund EK, Norrbrand L, Liu C, Sandström P, Hansson B, Wan J, Cohen P, Alkner B",
     year: 2021,
     title: "Acute endurance exercise stimulates circulating levels of mitochondrial-derived peptides in humans.",
@@ -4959,6 +5067,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "ozkaya-2025",
+    googleNoindex: true,
     authors: "Ozkaya DY, Haymana C, Demirci I, Duman UG, Küpçük E, Koç GE, Tasci I, Sonmez YA",
     year: 2025,
     title: "MOTS-C levels in individuals with and without obesity and its association with inflammation, insulin resistance and endothelial dysfunction.",
@@ -4981,6 +5090,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "fang-2025",
+    googleNoindex: true,
     authors: "Fang T, Han JC, Taberner A, Pham T",
     year: 2025,
     title: "MOTS-c in type 2 diabetes mellitus: From risk factors to cardiac complications and potential treatment.",
@@ -5026,6 +5136,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "thompson-2024",
+    googleNoindex: true,
     authors: "Thompson WR, Manuel R, Abbruscato A, Carr J, Campbell J, Hornby B, Vaz FM, Vernon HJ",
     year: 2024,
     title: "Long-term efficacy and safety of elamipretide in patients with Barth syndrome: 168-week open-label extension results of TAZPOWER.",
@@ -5049,6 +5160,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "mavrych-2026",
+    googleNoindex: true,
     authors: "Mavrych V, Shypilova I, Bolgova O",
     year: 2026,
     title: "Therapeutic peptides in gerontology: mechanisms and applications for healthy aging.",
@@ -5115,6 +5227,7 @@ export const STUDIES: Study[] = [
   },
   {
     id: "weijzen-2023",
+    googleNoindex: true,
     authors: "Weijzen MEG, Holwerda AM, Jetten GHJ, Houben LHP, Kerr A, Davis H, Keogh B, Khaldi N, Verdijk LB, van Loon LJC",
     year: 2023,
     title: "Vicia faba Peptide Network Supplementation Does Not Differ From Milk Protein in Modulating Changes in Muscle Size During Short-Term Immobilization and Subsequent Remobilization, but Increases Muscle Protein Synthesis Rates During Remobilization in Healthy Young Men.",

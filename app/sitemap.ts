@@ -65,6 +65,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     stat("/data", SITE.lastReviewed),
     stat("/glossary", SITE.lastReviewed),
     ...TOPIC_SLUGS.map((t) => stat(`/science/topics/${t}`, TOPICS[t].reviewedOn)),
-    ...STUDIES.map((s) => stat(`/science/${s.id}`, s.verifiedOn)),
+    ...STUDIES.filter((s) => !s.googleNoindex).map((s) => stat(`/science/${s.id}`, s.verifiedOn)),
   ];
 }

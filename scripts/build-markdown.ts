@@ -127,9 +127,16 @@ function main() {
   for (const f of walk(PUBLIC_DIR)) if (f.endsWith(".md")) rmSync(f);
   rmSync(join(PUBLIC_DIR, "llms-full.txt"), { force: true });
 
-  const paths = sitemapPaths();
+  // The sitemap's pages, plus live pages deliberately kept out of Google (those still get a markdown version).
+  const listed = sitemapPaths();
+  const isNoindex = (file: string) => /<meta name="googlebot" content="[^"]*noindex/.test(readFileSync(file, "utf8"));
+  const hidden = walk(APP_DIR)
+    .filter((f) => f.startsWith(join(APP_DIR, "science") + "/") && f.endsWith(".html") && isNoindex(f))
+    .map((f) => "/" + f.slice(APP_DIR.length + 1).replace(/\.html$/, ""));
+  const paths = [...listed, ...hidden.filter((p) => !listed.includes(p))];
   const pageSet = new Set(paths);
   const problems: string[] = [];
+  for (const p of hidden) if (listed.includes(p)) problems.push(`${p}: is in the sitemap but tells Google not to index it`);
   const written: { path: string; md: string }[] = [];
 
   for (const path of paths) {

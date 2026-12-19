@@ -40,6 +40,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${firstAuthorSurname(s)} ${s.year}: ${subject} ${noun[s.kind]}`,
     description: trimText(s.finding, 155),
     alternates: { canonical: `/science/${s.id}` },
+    ...(s.googleNoindex ? { robots: { googleBot: { index: false, follow: true } } } : {}),
   };
 }
 

@@ -1,10 +1,15 @@
+import type { NextConfig } from "next";
+import { STUDIES } from "./lib/studies";
+
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://peptidetdb.com").replace(/\/$/, "");
 
 // Request headers that mean "send me markdown" (what AI agents send: Accept: text/markdown).
-const WANTS_MARKDOWN = [{ type: "header", key: "accept", value: "(.*)text/markdown(.*)" }];
+const WANTS_MARKDOWN = [{ type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" }];
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+/** Studies kept out of Google (see `googleNoindex` in lib/studies.ts); their markdown copies are kept out too. */
+const NOINDEX_IDS = STUDIES.filter((s) => s.googleNoindex).map((s) => s.id);
+
+const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   async redirects() {
@@ -52,6 +57,9 @@ const nextConfig = {
           { key: "Link", value: `<${SITE_URL}/:path>; rel="canonical"` },
         ],
       },
+      ...(NOINDEX_IDS.length
+        ? [{ source: `/science/:id(${NOINDEX_IDS.join("|")})\\.md`, headers: [{ key: "X-Robots-Tag", value: "googlebot: noindex" }] }]
+        : []),
       // After the rule above, because the last matching rule wins for a repeated header.
       {
         source: "/index.md",
